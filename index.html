@@ -40,8 +40,8 @@
   --border: rgba(160, 190, 230, .14);
   --border-2: rgba(160, 190, 230, .28);
   --wash: rgba(160, 190, 230, .08);
-  --chaud: #FF3F62;  --chaud-1: #D0146A;  --chaud-2: #FF9A78;  --chaud-0: #5A0D4B;  --chaud-m: #D0146A;  --chaud-vif: #FF9DAE;  --chaud-eclat: #FFC2CB;
-  --froid: #38A3FF;  --froid-1: #2F4BFF;  --froid-2: #86E3FF;  --froid-0: #1B1C78;  --froid-m: #2F4BFF;  --froid-vif: #8FD0FF;  --froid-eclat: #BDE7FF;
+  --chaud: #FF2E51;  --chaud-1: #EE1463;  --chaud-2: #FF8A4A;  --chaud-0: #5A0D4B;  --chaud-m: #D0146A;  --chaud-vif: #FF9DAE;  --chaud-eclat: #FFC2CB;
+  --froid: #1A8CFF;  --froid-1: #3A5BFF;  --froid-2: #3DD0FF;  --froid-0: #1B1C78;  --froid-m: #2F4BFF;  --froid-vif: #8FD0FF;  --froid-eclat: #BDE7FF;
   --neutre: #7F8EA8; --neutre-vif: #C4CFE0; --neutre-eclat: #C4CFE0;
   --vdf: #00BDD0;    --vdf-vif: #8FF1F8;    --vdf-eclat: #C9FAFD;
   --gel: #8F6DFF;    --gel-vif: #CBBBFF;    --gel-eclat: #E0D6FF;
@@ -80,7 +80,7 @@
   --border-2: rgba(30, 60, 110, .30);
   --wash: rgba(30, 60, 110, .06);
   --chaud: #EC1246;  --chaud-1: #BE0A5E;  --chaud-2: #FF5A2E;  --chaud-0: #FFC9DA;  --chaud-m: #F5749E;  --chaud-vif: #A50D2C;  --chaud-eclat: #FFB9C5;
-  --froid: #1F5BFF;  --froid-1: #2F45DC;  --froid-2: #0095E8;  --froid-0: #C9D4FF;  --froid-m: #7C95FF;  --froid-vif: #0A549F;  --froid-eclat: #B5DCFF;
+  --froid: #0A6CF5;  --froid-1: #2F45DC;  --froid-2: #0095E8;  --froid-0: #C9D4FF;  --froid-m: #7C95FF;  --froid-vif: #0A549F;  --froid-eclat: #B5DCFF;
   --neutre: #66758D; --neutre-vif: #3B4A61; --neutre-eclat: #CBD5E3;
   --vdf: #007F90;    --vdf-vif: #005C69;    --vdf-eclat: #A9E9F0;
   --gel: #6A45E0;    --gel-vif: #4B2BB3;    --gel-eclat: #D6CAFF;
@@ -897,9 +897,9 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
 .ec-haut { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 30px; margin: 2px 0 12px; }
 .temps { display: flex; align-items: center; gap: 12px; }
 .pas-temps { display: inline-flex; align-items: center; min-width: 0; padding: 4px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--o) 78%, transparent); background: color-mix(in srgb, var(--o) 17%, var(--surface-2)); box-shadow: 0 0 calc(20px * var(--lueur)) -8px var(--o); }
-.temps .rond-btn, .temps .lire { background: var(--o); border-color: var(--o); color: var(--nav-texte); } .temps .rond-btn { flex: none; width: 44px; height: 44px; } .temps .rond-btn svg { width: 21px; height: 21px; stroke-width: 3; } .temps .rond-btn:hover:not(:disabled), .temps .lire:hover { background: color-mix(in srgb, var(--o) 82%, var(--fort)); border-color: color-mix(in srgb, var(--o) 82%, var(--fort)); }
+.temps .rond-btn, :is(.temps, .cj-menu) .lire { background: var(--o); border-color: var(--o); color: var(--nav-texte); } .temps .rond-btn { flex: none; width: 44px; height: 44px; } .temps .rond-btn svg { width: 21px; height: 21px; stroke-width: 3; } .temps .rond-btn:hover:not(:disabled), :is(.temps, .cj-menu) .lire:hover { background: color-mix(in srgb, var(--o) 82%, var(--fort)); border-color: color-mix(in srgb, var(--o) 82%, var(--fort)); }
 .temps select { min-width: 0; border: 0; background-color: transparent; font: 700 1.125rem/1.2 var(--titre); color: var(--fort); padding: 10px 36px 10px 18px; }
-.temps .lire { margin: 0; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 7.8rem; min-height: 55px; padding: 0 22px; border-radius: 999px; font: 700 1.0625rem/1 var(--titre); box-shadow: 0 0 calc(22px * var(--lueur)) -5px var(--o); } .temps .lire svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; } .temps .lire[aria-pressed="true"] { background: var(--fort); border-color: var(--fort); color: var(--page); }
+:is(.temps, .cj-menu) .lire { margin: 0; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 7.8rem; min-height: 55px; padding: 0 22px; border-radius: 999px; font: 700 1.0625rem/1 var(--titre); box-shadow: 0 0 calc(22px * var(--lueur)) -5px var(--o); } :is(.temps, .cj-menu) .lire svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; } :is(.temps, .cj-menu) .lire[aria-pressed="true"] { background: var(--fort); border-color: var(--fort); color: var(--page); }
 .ec-bilan { display: flex; gap: 34px; } .ec-bilan > div { display: grid; grid-template-columns: auto auto; column-gap: 16px; align-items: center; } .ec-bilan b { grid-row: 1 / 3; font: 750 2.5rem/1 var(--titre); letter-spacing: -.01em; color: var(--e); text-shadow: 0 0 calc(7px * var(--lueur)) color-mix(in srgb, var(--c) 85%, transparent), 0 0 calc(26px * var(--lueur)) var(--c); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ec-bilan span { font-size: .875rem; line-height: 1.35; color: var(--ink-2); } .ec-bilan span:last-child { color: var(--ink); font-weight: 600; }
 .ruban { position: relative; height: 64px; } .egal { display: flex; align-items: center; height: 100%; } .egal i { flex: 1; height: var(--k); margin: 0 clamp(1px, .22vw, 4px); border-radius: 99px; background: var(--c); box-shadow: 0 0 calc(14px * var(--lueur) * var(--a)) var(--c); transition: opacity .2s; } .egal i.la { box-shadow: 0 0 calc(20px * var(--lueur)) var(--c); } 
@@ -919,8 +919,8 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
 .extremes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; margin-top: 22px; } .extremes h4 { grid-column: 1 / -1; margin: 0; font: 700 1.0625rem/1.2 var(--titre); color: var(--fort); } .extremes h5 { margin: 0 0 4px; font: 600 .875rem/1.3 Inter, system-ui, sans-serif; color: var(--ink-2); }
 .extremes button { display: grid; grid-template-columns: 1fr auto; width: 100%; gap: 7px 8px; padding: 9px 0; border: 0; background: none; color: var(--ink); font: 500 .9375rem/1.2 Inter, system-ui, sans-serif; text-align: left; cursor: pointer; } .extremes button b { color: var(--e); font-variant-numeric: tabular-nums; text-shadow: 0 0 calc(12px * var(--lueur)) var(--c); } .extremes button:hover span { color: var(--fort); }
 .extremes .jauge { grid-column: 1 / -1; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--c) 40%, var(--e)); box-shadow: 0 0 calc(9px * var(--lueur)) color-mix(in srgb, var(--c) 60%, transparent); transition: width .3s; } #note-ecarts { margin: 20px 0 0; font-size: .875rem; line-height: 1.5; color: var(--ink-2); } #vers-carte { flex: none; }
-@media (max-width: 720px) { .temps { width: 100%; gap: 9px; } .pas-temps { flex: 1; } .temps select { flex: 1; width: 100%; text-align: center; text-align-last: center; padding: 10px 28px 10px 14px; } .temps .lire { min-width: 0; } .ec-bilan { flex-wrap: wrap; gap: 12px 24px; } .ec-bilan b { font-size: 2.125rem; } .ruban, .ruban input, .ruban input::-webkit-slider-thumb { height: 54px; } .ruban input::-moz-range-thumb { height: 54px; } }
-@media (max-width: 480px) { .temps .lire { flex: none; font-size: 0; gap: 0; width: 55px; padding: 0; } .temps .lire svg { width: 21px; height: 21px; } .f-v b { font-size: 2.375rem; } .f-corps { gap: 12px 24px; } .extremes { gap: 6px 18px; } }
+@media (max-width: 720px) { .temps { width: 100%; gap: 9px; } .pas-temps { flex: 1; } .temps select { flex: 1; width: 100%; text-align: center; text-align-last: center; padding: 10px 28px 10px 14px; } :is(.temps, .cj-menu) .lire { min-width: 0; } .ec-bilan { flex-wrap: wrap; gap: 12px 24px; } .ec-bilan b { font-size: 2.125rem; } .ruban, .ruban input, .ruban input::-webkit-slider-thumb { height: 54px; } .ruban input::-moz-range-thumb { height: 54px; } }
+@media (max-width: 480px) { :is(.temps, .cj-menu) .lire { flex: none; font-size: 0; gap: 0; width: 55px; padding: 0; } :is(.temps, .cj-menu) .lire svg { width: 21px; height: 21px; } .f-v b { font-size: 2.375rem; } .f-corps { gap: 12px 24px; } .extremes { gap: 6px 18px; } }
 
 /* Hivers : Tn, Tm ou Tx, dans la barre du haut et sous le graphique */
 #seg-vj { flex: none; } #seg-vj button { min-width: 48px; font-weight: 700; }
@@ -955,9 +955,6 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
 .releve .v.ext { box-shadow: inset 0 0 0 2px var(--c), 0 0 calc(16px * var(--lueur)) -2px var(--c); background: color-mix(in srgb, var(--c) 34%, var(--surface)); }
 .releve .e { display: inline-block; min-width: 3.4rem; padding: 4px 0; border-radius: 8px; font-size: .875rem; font-weight: 650; line-height: 1.15; color: var(--e); background: color-mix(in srgb, var(--c) calc(26% * var(--a)), transparent); }
 .releve .amp { padding: 0 10px; } .releve .amp div { position: relative; height: 22px; } .releve thead .amp div { height: 14px; } .releve thead .amp span { position: absolute; transform: translateX(-50%); font: 500 .75rem/14px Inter, system-ui, sans-serif; color: var(--muted); }
-.releve td.amp { background: none !important; padding: 0; vertical-align: top; border-bottom-color: var(--axis); } .ruban-t { display: block; overflow: visible; } .r-vf { fill: var(--vdf); fill-opacity: .09; }
-.r-norme { fill: color-mix(in srgb, var(--fort) 10%, transparent); } .r-bord { fill: none; stroke: color-mix(in srgb, var(--fort) 26%, transparent); stroke-width: 1; } .r-zero { stroke: color-mix(in srgb, var(--fort) 42%, transparent); stroke-width: 1.4; stroke-dasharray: 2 5; stroke-linecap: round; }
-.r-halo { opacity: calc(.85 * var(--lueur)); } .r-nappe { fill-opacity: .5; } .r-lueur { fill: none; stroke-width: 5; opacity: calc(.95 * var(--lueur)); } .r-trait { fill: none; stroke-width: 2.8; stroke-linejoin: round; stroke-linecap: round; } .r-coeur { fill: none; stroke: var(--coeur); stroke-width: 1; stroke-opacity: .75; } .r-point { fill: var(--coeur); stroke: var(--surface); stroke-width: 1; }
 .releve .vf th::before { content: ""; position: absolute; left: 0; top: 0; bottom: -1px; width: 3.5px; background: var(--vdf-vif); box-shadow: 0 0 calc(10px * var(--lueur)) var(--vdf); } .releve .vf th, .releve .vf td { background: color-mix(in srgb, var(--vdf) 9%, transparent); }
 #legend-releve { margin: 16px 0 0; } .k-norme { width: 20px; height: 12px; border-radius: 4px; background: color-mix(in srgb, var(--fort) 18%, transparent); } .k-ruban { width: 22px; height: 10px; border-radius: 99px; background: linear-gradient(90deg, #A74FFF, #27B0FF, #1BF3B2); box-shadow: 0 0 calc(9px * var(--lueur)) #27B0FF; } .k-zero { width: 2px; height: 14px; background: color-mix(in srgb, var(--fort) 45%, transparent); } .k-vf { width: 4px; height: 14px; border-radius: 2px; background: var(--vdf-vif); }
 .rel-bas { display: none; justify-content: space-between; gap: 10px; margin-top: 14px; } .rel-bas .voir { display: inline-flex; align-items: center; gap: 7px; } .rel-bas .voir[hidden] { display: none; } .rel-bas .voir:last-child { margin-left: auto; } .rel-bas svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -966,9 +963,6 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
 #card-carte.charge > :not(.card-head) { display: none; }
 .cj-menu { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 4px 0 20px; } .cj-menu .seg.grand button { min-height: 46px; padding: 8px 20px; font-weight: 650; }
 .cj-menu .temps { margin-left: auto; } .pas-temps.dates select { padding: 10px 22px 10px 13px; background-position: right 4px center; cursor: pointer; } .pas-temps.dates #cj-j { padding-left: 16px; } .pas-temps.dates select[hidden] { display: none; } .pas-temps.dates #cj-j[hidden] + select { padding-left: 16px; } .pas-temps.dates #cj-a { margin-right: 8px; }
-.ruban.brut { height: 84px; } .ruban.brut input, .ruban.brut input::-webkit-slider-thumb { height: 84px; } .ruban.brut input::-moz-range-thumb { height: 84px; }
-.ruban.brut .egal { display: block; } .ruban.brut svg { display: block; overflow: visible; } .cu-halo { opacity: calc(.55 * var(--lueur)); } .cu-aire { fill-opacity: .34; } .cu-zero { stroke: var(--axis); } .cu-trait { fill: none; stroke-width: 2.8; stroke-linejoin: round; stroke-linecap: round; } .cu-point { fill: var(--fort); stroke: var(--c); stroke-width: 3; filter: drop-shadow(0 0 6px var(--c)); }
-.ruban.brut input::-webkit-slider-thumb { background: color-mix(in srgb, var(--fort) 7%, transparent); border-color: color-mix(in srgb, var(--fort) 45%, transparent); }
 .cj-mois { display: flex; gap: 5px; margin: 8px 0 16px; } .cj-mois button { min-width: 0; min-height: 40px; padding: 6px 8px; border-radius: 11px; cursor: pointer; border: 1px solid color-mix(in srgb, var(--o) 34%, transparent); background: color-mix(in srgb, var(--o) 9%, transparent); font: 600 .9375rem/1.1 var(--titre); color: var(--ink-2); white-space: nowrap; }
 .cj-mois button:hover { border-color: var(--o); color: var(--fort); } .cj-mois button[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 34%, transparent); border-color: var(--o); color: var(--fort); }
 .reperes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; } .reperes button { display: flex; align-items: baseline; gap: 9px; min-height: 40px; padding: 7px 15px; border-radius: 999px; cursor: pointer; border: 1px solid var(--border-2); background: var(--surface-2); color: var(--ink-2); font: 500 .875rem/1.25 Inter, system-ui, sans-serif; }
@@ -1124,6 +1118,45 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
 #note-top { margin: 16px 0 0; text-align: left; max-width: none; }
 @media (max-width: 860px) { .top-deux { gap: 18px; } .tab-top :is(th, td) { padding-left: 8px; padding-right: 8px; } .tab-top :is(th, td):first-child { width: 46px; } }
 @media (max-width: 720px) { .top-deux { grid-template-columns: 1fr; gap: 26px; } .top-rang { gap: 14px; } .top-rang > b { font-size: 2.875rem; } .top-tete .seg { width: 100%; } .top-tete .seg button { flex: 1; } .top-jauge div { gap: 1.5px; height: 30px; } .top-jauge b { transform: none; border-radius: 1px; } .top-jauge b.la { height: 30px; } .tab-top td { height: 42px; } }
+
+/* Relevé du mois : un seul tableau, sans ruban */
+.releve { display: block; } .releve table { width: 100%; max-width: 920px; margin: 0 auto; } .releve th, .releve td { height: 42px; padding: 0 8px; } .releve thead th { height: 40px; font-size: 1rem; background: var(--surface); }
+.releve th:first-child, .releve table tr:first-child th:first-child { width: 24%; } .releve th:nth-child(2), .releve th:nth-child(4), .releve th:nth-child(5), .releve .ec { width: auto; } .releve th button, .releve .jj { font-size: 1rem; padding: 9px 8px 9px 14px; gap: 10px; } .releve th button span, .releve .jj span { width: 2.2rem; } .releve thead th:first-child { padding-left: 14px; }
+.releve .v { max-width: 108px; margin: 0 auto; font-size: 1.0313rem; } .releve .e { background: none; font-size: 1rem; } .releve tbody tr:hover :is(th, td) { background: color-mix(in srgb, var(--fort) 4%, transparent); } .releve .vf:hover :is(th, td) { background: color-mix(in srgb, var(--vdf) 15%, transparent); }
+#legend-releve { justify-content: center; } .rel-bas { max-width: 920px; margin-left: auto; margin-right: auto; } @media (min-width: 1021px) { .rel-bas { display: flex; } }
+
+/* Carte : la date et la température dans la barre fixe */
+.nav-date { display: flex; align-items: center; gap: 8px; min-width: 0; } .nav-date[hidden], .nav-hiver[hidden] { display: none; }
+.date-btn { display: flex; align-items: center; gap: 11px; min-width: 292px; min-height: 46px; padding: 6px 16px; border-radius: 14px; border: 2px solid color-mix(in srgb, var(--o) 62%, transparent); background: var(--surface); color: var(--fort); font: 700 1.125rem/1 var(--titre); cursor: pointer; white-space: nowrap; } .date-btn:hover { border-color: var(--o); } .date-btn svg { flex: none; width: 21px; height: 21px; fill: none; stroke: var(--o); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .date-btn .bas { width: 18px; height: 18px; margin-left: auto; stroke: var(--ink-2); stroke-width: 2.6; } .date-btn .ct { display: none; }
+.cj-menu { margin-bottom: 18px; } .cj-menu .lire { min-height: 46px; } .cj-ecart { display: flex; align-items: baseline; gap: 10px; margin: 0 0 0 auto; font-size: .9688rem; color: var(--ink-2); } .cj-ecart b { font: 700 1.625rem/1 var(--titre); color: var(--tv); white-space: nowrap; }
+.bandes-t { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; margin: 0 0 9px; font-size: .9375rem; color: var(--ink-2); } .bandes-e { display: flex; align-items: center; gap: 8px; } .bandes-e i { width: 120px; height: 9px; border-radius: 3px; } .bandes-e small { font: 600 .8125rem/1 var(--titre); font-variant-numeric: tabular-nums; }
+.bandes { position: relative; height: 104px; cursor: pointer; touch-action: pan-y; -webkit-user-select: none; user-select: none; } .b-fond { position: absolute; inset: 0; border-radius: 12px; background-color: var(--surface-2); } .b-marque { position: absolute; top: -7px; bottom: -7px; min-width: 7px; box-sizing: border-box; border: 2.5px solid var(--fort); border-radius: 5px; box-shadow: 0 0 0 1.5px var(--surface), 0 0 14px -2px rgba(0, 0, 0, .8); transition: left .16s ease-out; pointer-events: none; }
+.b-bulle { position: absolute; bottom: calc(100% + 11px); transform: translateX(-50%); padding: 6px 11px; border-radius: 9px; background: var(--fort); color: var(--surface); font: 650 .875rem/1.2 var(--titre); white-space: nowrap; pointer-events: none; z-index: 3; } .b-bulle[hidden] { display: none; }
+.bandes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; } .bandes:has(input:focus-visible) { outline: 2px solid var(--o); outline-offset: 10px; border-radius: 12px; } .cj-mois { margin-top: 13px; } .cj-mois button { min-height: 42px; }
+@media (prefers-reduced-motion: reduce) { .b-marque { transition: none; } }
+
+/* Le choix de la date */
+dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width: min(980px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; --o: var(--nav-hivers); } dialog.cdate::backdrop { background: rgba(2, 4, 9, .66); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+.cdate-b { border-radius: 24px; border: 1px solid var(--border-2); background: var(--surface); padding: 20px 24px 18px; } .cdate-t { display: flex; align-items: center; justify-content: space-between; gap: 14px; } .cdate-t h2 { margin: 0; font: 700 1.5rem/1.2 var(--titre); color: var(--fort); } .cdate-t .rond-btn { flex: none; width: 44px; height: 44px; } .cdate-o { display: none; }
+.cdate-c { display: grid; grid-template-columns: minmax(0, 1.35fr) 150px minmax(0, 1.2fr); gap: 0 30px; margin-top: 18px; } .sans-jour .cdate-c { grid-template-columns: minmax(0, 1fr) 190px; } .sans-jour [data-p="j"] { display: none; } .cdate section h3 { margin: 0 0 10px; font: 600 .9375rem/1.2 var(--titre); color: var(--ink-2); }
+.cd-g { display: grid; gap: 6px; } #cd-a { grid-template-columns: repeat(6, minmax(0, 1fr)); } .sans-jour #cd-a { grid-template-columns: repeat(8, minmax(0, 1fr)); } #cd-j { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cd-g button { position: relative; min-width: 0; min-height: 42px; padding: 2px 2px 7px; border: 0; border-radius: 10px; background: color-mix(in srgb, var(--fort) 6%, transparent); color: var(--ink); font: 600 1rem/1 var(--titre); font-variant-numeric: tabular-nums; cursor: pointer; } .cd-g button::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 6px; height: 3px; border-radius: 2px; background: var(--c); } .cd-g button:hover { background: color-mix(in srgb, var(--o) 26%, transparent); } .cd-g button[aria-pressed="true"] { background: var(--o); color: var(--nav-texte); font-weight: 700; } .cd-g button[aria-pressed="true"]::after { box-shadow: 0 0 0 1.5px var(--o), 0 0 0 2.5px color-mix(in srgb, var(--nav-texte) 55%, transparent); } .cd-g button:focus-visible { outline: 2.5px solid var(--fort); outline-offset: 2px; } #cd-m button { min-height: 58px; font-size: 1.0625rem; }
+.cd-s { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; } .cd-s span { text-align: center; font-size: .8125rem; color: var(--ink-2); } .cdate-n { margin: 16px 0 0; font-size: .875rem; line-height: 1.45; color: var(--ink-2); }
+@media (max-width: 1180px) { .cj-ecart { margin-left: 0; } }
+@media (max-width: 720px) {
+  .releve th, .releve td { padding: 0 2px; height: 42px; } .releve thead th { font-size: .9375rem; } .releve th:first-child, .releve table tr:first-child th:first-child { width: 25%; } .releve th button, .releve .jj { padding: 9px 2px 9px 9px; gap: 6px; font-size: .9063rem; } .releve th button span, .releve .jj span { width: 1.75rem; } .releve thead th:first-child { padding-left: 9px; } .releve .v { max-width: 78px; font-size: .9688rem; } .releve .e { font-size: .9375rem; min-width: 0; } #legend-releve { justify-content: flex-start; }
+  .nav-date { flex: 1; gap: 6px; } .opt .nav-date .rond-btn { flex: none; width: 42px; } .date-btn { flex: 1; min-width: 0; gap: 5px; padding: 6px 9px; justify-content: center; font-size: 1rem; } .date-btn > svg:first-child, .date-btn .lg { display: none; } .date-btn .ct { display: inline; } .date-btn .bas { margin-left: 0; width: 15px; height: 15px; }
+  .toolbar-wrap.compacte.sur-carte:has(.options[data-vue="hivers"]:not([hidden])) .pilules { display: none; }
+  .cj-menu { gap: 9px; margin-bottom: 14px; } .cj-menu .seg.grand { flex: 1 1 auto; } .cj-menu .lire { flex: 1 1 auto; width: auto; min-height: 44px; padding: 0 18px; gap: 9px; font-size: 1.0313rem; } .cj-menu .lire svg { width: 18px; height: 18px; } .cj-ecart { width: 100%; font-size: .9063rem; } .cj-ecart b { font-size: 1.4375rem; }
+  .bandes { height: 88px; } .bandes-t { font-size: .875rem; } .bandes-e i { width: 90px; }
+  dialog.cdate { width: 100vw; max-height: 88dvh; margin: auto 0 0; } .cdate-b { border-radius: 24px 24px 0 0; border-width: 1px 0 0; padding: 16px 16px calc(18px + env(safe-area-inset-bottom)); } dialog.cdate[open] { animation: monter .24s cubic-bezier(.2, .8, .3, 1); } .cdate-t h2 { font-size: 1.3125rem; }
+  .cdate-o { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 7px; margin-top: 14px; } .cdate-o button { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-height: 58px; padding: 9px 13px; border: 2px solid transparent; border-radius: 14px; background: color-mix(in srgb, var(--fort) 6%, transparent); color: var(--ink); cursor: pointer; text-align: left; } .cdate-o small { font-size: .8125rem; color: var(--ink-2); } .cdate-o b { font: 700 1.125rem/1.15 var(--titre); color: var(--fort); } .cdate-o button[aria-pressed="true"] { border-color: var(--o); background: color-mix(in srgb, var(--o) 18%, transparent); }
+  .cdate-c, .sans-jour .cdate-c { display: block; min-height: 322px; margin-top: 16px; } .cdate section { display: none; } .cdate[data-p="a"] section[data-p="a"], .cdate[data-p="m"] section[data-p="m"], .cdate[data-p="j"] section[data-p="j"] { display: block; animation: glisser .18s ease-out; } .cdate section h3 { display: none; }
+  #cd-a, .sans-jour #cd-a { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; } #cd-a button { min-height: 41px; font-size: .9375rem; } #cd-m button { min-height: 66px; font-size: 1.1875rem; } #cd-j button { min-height: 46px; } .cdate-n { margin-top: 12px; }
+}
+@media (max-width: 370px) { .opt .nav-date .rond-btn { width: 34px; } .date-btn { padding: 6px 5px; font-size: .9063rem; } }
+@keyframes monter { from { transform: translateY(60%); opacity: .4; } } @keyframes glisser { from { transform: translateX(14px); opacity: 0; } } @media (prefers-reduced-motion: reduce) { dialog.cdate[open], .cdate section { animation: none !important; } }
+@media print { dialog.cdate { display: none; } }
 </style>
 </head>
 <body>
@@ -1175,6 +1208,11 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
         <button type="button" class="rond-btn" id="prev" aria-label="Hiver précédent"></button>
         <select id="sel-hiver" aria-label="Choisir un hiver"></select>
         <button type="button" class="rond-btn" id="next" aria-label="Hiver suivant"></button>
+      </div>
+      <div class="nav-date" id="nav-date" role="group" aria-label="Date de la carte" hidden>
+        <button type="button" class="rond-btn" id="cj-prev"></button>
+        <button type="button" class="date-btn" id="cj-date" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 2.800v4M16 2.800v4"/></svg><span class="lg"></span><span class="ct"></span><svg class="bas" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
+        <button type="button" class="rond-btn" id="cj-next"></button>
       </div>
       <div class="seg" role="group" aria-label="Température affichée" id="seg-vj">
         <button type="button" data-v="tn" aria-label="Tn, minimale">Tn</button>
@@ -1438,21 +1476,11 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
           <button type="button" data-v="jour">Jour</button>
           <button type="button" data-v="mois">Mois</button>
         </div>
-        <div class="seg grand" role="group" aria-label="Température affichée sur la carte" id="seg-vc">
-          <button type="button" data-v="tn">Tn<b> minimale</b></button>
-          <button type="button" data-v="t">Tm<b> moyenne</b></button>
-          <button type="button" data-v="tx">Tx<b> maximale</b></button>
-        </div>
-        <div class="temps">
-          <div class="pas-temps dates">
-            <button type="button" class="rond-btn" id="cj-prev" aria-label="Précédent"></button>
-            <select id="cj-j" aria-label="Jour"></select><select id="cj-m" aria-label="Mois"></select><select id="cj-a" aria-label="Année"></select>
-            <button type="button" class="rond-btn" id="cj-next" aria-label="Suivant"></button>
-          </div>
-          <button type="button" class="voir lire" id="cj-lire" aria-pressed="false"></button>
-        </div>
+        <button type="button" class="voir lire" id="cj-lire" aria-pressed="false"></button>
+        <p class="cj-ecart" id="cj-ecart"></p>
       </div>
-      <div class="ruban brut"><div class="egal" id="cj-ruban" aria-hidden="true"></div><input type="range" id="cj-range" step="1"></div>
+      <div class="bandes-t"><span id="cj-titre"></span><span class="bandes-e" id="cj-ech" aria-hidden="true"><small></small><i></i><small></small></span></div>
+      <div class="bandes" id="cj-bandes"><div class="b-fond" id="cj-fond" aria-hidden="true"></div><i class="b-marque" id="cj-marque" aria-hidden="true"></i><em class="b-bulle" id="cj-bulle" aria-hidden="true" hidden></em><input type="range" id="cj-range" step="1"></div>
       <div class="cj-mois" id="cj-mois"></div>
       <div class="reperes" id="cj-reperes" role="group" aria-label="Aller à une date remarquable"></div>
       <div class="cv large">
@@ -1672,7 +1700,7 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
         <div class="seg" role="group" aria-label="Jours comparés" id="seg-top"><button type="button" data-v="jour">Ce jour-là</button><button type="button" data-v="tous">Tous les jours</button></div></div>
       <p class="top-rang" id="rang-top"></p>
       <div class="top-jauge" id="jauge-top" aria-hidden="true"><div></div><p><span>Le plus froid</span><span>Le plus doux</span></p></div>
-      <div class="top-deux"><table class="tab-top chaud" id="top-chaud"></table><table class="tab-top froid" id="top-froid"></table></div>
+      <div class="top-deux"><table class="tab-top froid" id="top-froid"></table><table class="tab-top chaud" id="top-chaud"></table></div>
       <p class="note" id="note-top">Classement par température. Touche une ligne pour ouvrir ce jour ; le jour choisi reste le même quand tu changes d'hiver.</p>
     </section>
     <section class="card neutre" id="card-frise-itn" aria-labelledby="h-frise-itn">
@@ -1704,6 +1732,19 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
       <div class="carte-fr" id="carte-choix"></div>
       <div class="liste-villes" id="liste-villes" role="group" aria-label="Stations"></div>
     </div>
+  </div>
+</dialog>
+
+<dialog class="cdate" id="choix-date" aria-labelledby="h-date">
+  <div class="cdate-b">
+    <div class="cdate-t"><h2 id="h-date"></h2><button type="button" class="rond-btn" id="fermer-date" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="cdate-o" id="cd-onglets" role="group" aria-label="Que veux-tu changer ?"></div>
+    <div class="cdate-c" id="cd-corps">
+      <section data-p="a" aria-labelledby="cd-ha"><h3 id="cd-ha">Année</h3><div class="cd-g" id="cd-a" role="group" aria-labelledby="cd-ha"></div></section>
+      <section data-p="m" aria-labelledby="cd-hm"><h3 id="cd-hm">Mois</h3><div class="cd-g" id="cd-m" role="group" aria-labelledby="cd-hm"></div></section>
+      <section data-p="j" aria-labelledby="cd-hj"><h3 id="cd-hj">Jour</h3><div class="cd-s" aria-hidden="true"><span>lun</span><span>mar</span><span>mer</span><span>jeu</span><span>ven</span><span>sam</span><span>dim</span></div><div class="cd-g" id="cd-j" role="group" aria-labelledby="cd-hj"></div></section>
+    </div>
+    <p class="cdate-n">Le trait de couleur montre l'écart à la normale : rouge, plus doux ; bleu, plus froid.</p>
   </div>
 </dialog>
 
@@ -2502,13 +2543,13 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
 
   function vueHivers() {
     const c = etat.vh === 'carte'; if (!c) arreterJours();
-    $('#vue-station').hidden = c; $('#vue-carte').hidden = !c; $('#raccourcis').classList.toggle('retrait', c);
+    $('#vue-station').hidden = c; $('#vue-carte').hidden = !c; $('#nav-date').hidden = !c; $('#toolbar').classList.toggle('sur-carte', c); document.querySelector('.opt[data-pour="hivers"] .nav-hiver').hidden = c; $('#raccourcis').classList.toggle('retrait', c);
     document.querySelectorAll('#menu-hivers button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === etat.vh)));
-    document.querySelectorAll('#seg-vj button, #seg-vc button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === etat.vj)));
+    document.querySelectorAll('#seg-vj button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === etat.vj)));
     $('#mv-station').textContent = `Courbes et relevé ${deVille(C.meta.ville)}`; $('#mv-carte').textContent = `Les ${etat.ordre.length} stations, jour par jour`;
     $('#menu-hivers').hidden = etat.ordre.length < 2;
     remplirSelectHiver();
-    if (c) { $('#intro-hivers').textContent = 'Toute la France, un jour ou un mois donné. Choisis la température et la date, fais glisser le curseur, ou lance la lecture pour voir le froid se déplacer.'; return vueCarte(); }
+    if (c) { $('#intro-hivers').textContent = 'Toute la France, un jour ou un mois donné. La barre du haut choisit la date et la température, et te suit quand tu descends. Tu peux aussi toucher les rayures, ou lancer la lecture.'; return vueCarte(); }
     // La station n'a pas toujours d'aussi vieux hivers que la carte
     const l = C.hivers.map((x) => x.hiver); if (!l.includes(etat.hiver)) etat.hiver = Math.max(l[0], Math.min(l[l.length - 1], etat.hiver));
     vueJour(); releve();
@@ -2517,7 +2558,7 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
   const retourStation = () => { arreterJours(); if (etat.dj) etat.sel.jour = etat.dj; };
   function preparerHivers() {
     document.querySelectorAll('#menu-hivers button').forEach((b) => b.addEventListener('click', () => choisirVueHiver(b.dataset.v)));
-    document.querySelectorAll('#seg-vc button').forEach((b) => b.addEventListener('click', () => { if (b.dataset.v !== etat.vj) $(`#seg-vj [data-v="${b.dataset.v}"]`).click(); }));
+    const DG = $('#choix-date'); $('#fermer-date').addEventListener('click', () => DG.close()); DG.addEventListener('click', (ev) => { if (ev.target === DG) DG.close(); });
     for (const [id, s] of [['#rel-prev', 'g'], ['#rel-next', 'd'], ['#cj-prev', 'g'], ['#cj-next', 'd']]) $(id).appendChild(chevron(s));
     document.querySelectorAll('#seg-cj button').forEach((b) => b.addEventListener('click', () => { if (b.dataset.v === etat.cj) return; arreterJours(); etat.cj = b.dataset.v; vueCarte(); typo(); ecrireAdresse(false); }));
     $('#cj-tout').addEventListener('toggle', () => { if (vueCarte.tableau) vueCarte.tableau(); });
@@ -2544,41 +2585,13 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
     essentiel('#ess-releve', `${C.meta.ville} : *${gel} ${pluriel(gel, 'jour', 'jours')} de gel*, *${sd} sans dégel*` + (vf ? ` et *${vf} en vague de froid*.` : '.') + (etat.ordre.length > 1 ? ' Touche une date pour voir toute la France ce jour-là.' : ''));
     poserTuiles('#tiles-releve', [{ c: 'gel', l: 'Tn moyenne', v: fmtT(mn), s: suite(mn, N.tn) }, { c: 'tx', l: 'Tx moyenne', v: fmtT(mx), s: suite(mx, N.tx) },
       { c: 'gel', l: 'Tn la plus basse', v: fmtT(bas.tn), s: 'le ' + jourMois(bas.d) }, { c: 'tx', l: 'Tx la plus haute', v: fmtT(haut.tx), s: 'le ' + jourMois(haut.d) }]);
-    // Une seule échelle pour tout le mois : un ruban lumineux coule de la Tn à la Tx, jour après jour, sur le gris de la normale
-    const v0 = L.flatMap((x) => [x.tn, x.tx, x.na, x.nb]).filter((v) => v != null), lo = Math.min(...v0) - 1, hi = Math.max(...v0) + 1, p = (v) => (100 * (v - lo) / (hi - lo)).toFixed(1), zero = lo < 0 && hi > 0;
+    // Un seul tableau, du premier au dernier jour du mois
     const val = (v, ext) => { const b = teinter(h('b', { class: 'v' + (ext ? ' ext' : ''), text: v == null ? '—' : fmt(v, 1) + '°' }), v); return h('td', null, [b]); };
-    const ecart = (v) => { const e = h('span', { class: 'e', text: v == null ? '' : signe(v, 1) + '°' }); if (v != null) { const f = v / 12; e.style.setProperty('--c', rgbDe(couleurEcart('trait', f))); e.style.setProperty('--e', rgbDe(couleurEcart('lettre', f))); e.style.setProperty('--a', Math.min(1, Math.abs(f) * 1.5).toFixed(2)); } return h('td', { class: 'ec' }, [e]); };
-    const ligne = (x, q, l) => { const jj = Number(x.d.slice(8)), nom = h('span', { text: dfSem.format(parseISO(x.d)).replace('.', '') }), num = h('strong', { text: String(jj) }), b = etat.ordre.length > 1 ? h('button', { type: 'button', 'aria-label': `${dateLongue(x.d)} : voir la carte de France`, title: 'Voir la carte de France ce jour-là' }, [nom, num]) : h('span', { class: 'jj' }, [nom, num]);
-      if (etat.ordre.length > 1) b.addEventListener('click', () => ouvrirCarteJour(x.d)); return h('tr', { class: (x.vf ? 'vf ' : '') + (x.tx != null && x.tx < 0 ? 'sd' : '') }, [h('th', { scope: 'row' }, [b]), val(x.tn, x === bas), ecart(x.ea), ...(q ? [] : [h('td', { class: 'amp', rowspan: l.length, 'aria-hidden': 'true' })]), val(x.tx, x === haut), ecart(x.eb)]); };
-    const tete = () => { const a = h('th', { scope: 'col', class: 'amp' }), g = h('div'); const pas = hi - lo > 26 ? 10 : 5; for (let v = Math.ceil(lo / pas) * pas; v <= hi; v += pas) { if (p(v) < 4 || p(v) > 96) continue; const s = h('span', { text: fmt(v) + '°' }); s.style.left = p(v) + '%'; g.appendChild(s); } a.appendChild(g);
-      return h('thead', null, [h('tr', null, [h('th', { scope: 'col', text: 'Jour' }), h('th', { scope: 'col', class: 'cn', text: 'Tn' }), h('th', { scope: 'col', class: 'ec', text: 'Écart' }), a, h('th', { scope: 'col', class: 'cx', text: 'Tx' }), h('th', { scope: 'col', class: 'ec', text: 'Écart' })])]); };
-    const bloc = (l, nom) => h('table', { 'aria-label': `Relevé de ${nomM(k, hv).toLowerCase()}, ${nom}` }, [tete(), h('tbody', null, l.map(ligne))]);
-    const M1 = L.slice(0, 16), M2 = L.slice(16); boite.replaceChildren(bloc(M1, 'du 1er au 16'), bloc(M2, `du 17 au ${L.length}`));
-    [M1, M2].forEach((l, k) => ruban(boite.children[k], l, lo, hi));
-    $('#legend-releve').replaceChildren(itemLegende(h('i', { class: 'k-ruban' }), 'De la Tn à la Tx'), itemLegende(h('i', { class: 'k-norme' }), 'Normale du jour, de Tn à Tx'), itemLegende(h('i', { class: 'k-zero' }), '0 °C'), itemLegende(cle('k-carre chaud'), 'Écart au-dessus de la normale'), itemLegende(cle('k-carre froid'), 'Au-dessous'), ...(vf ? [itemLegende(h('i', { class: 'k-vf' }), 'Vague de froid')] : []));
-  }
-  // Le ruban : deux courbes néon, Tn et Tx, reliées par une nappe de couleur qui suit la température
-  let numRuban = 0;
-  function ruban(table, l, lo, hi) {
-    const td = table.querySelector('td.amp'), w = td.clientWidth, trs = [...table.querySelectorAll('tbody tr')]; if (!w) return;
-    const y0 = trs[0].offsetTop, H = trs[trs.length - 1].offsetTop + trs[trs.length - 1].offsetHeight - y0, yc = trs.map((t) => t.offsetTop + t.offsetHeight / 2 - y0), x = (v) => 8 + (w - 16) * (v - lo) / (hi - lo), u = 'rub' + (++numRuban);
-    const svg = el('svg', { viewBox: `0 0 ${w} ${H}`, width: w, height: H, class: 'ruban-t' }), defs = el('defs', null, svg), g = el('linearGradient', { id: u, x1: x(lo), x2: x(hi), y1: 0, y2: 0, gradientUnits: 'userSpaceOnUse' }, defs);
-    for (let i = 0; i <= 20; i++) el('stop', { offset: i / 20, 'stop-color': rgbDe(couleurBrute('trait', lo + (hi - lo) * i / 20)) }, g);
-    const flou = (id, s) => el('feGaussianBlur', { stdDeviation: s }, el('filter', { id: u + id, filterUnits: 'userSpaceOnUse', x: -40, y: -40, width: w + 80, height: H + 80 }, defs)); flou('a', 11); flou('b', 4);
-    l.forEach((p, i) => { if (p.vf) el('rect', { x: 0, y: trs[i].offsetTop - y0, width: w, height: trs[i].offsetHeight, class: 'r-vf' }, svg); });
-    // les bords du ruban vont jusqu'en haut et en bas de la colonne
-    const pts = (f) => { const q = l.map((p, i) => [yc[i], x(f(p))]); return [[Math.min(0, yc[0] - 1), q[0][1]], ...q, [H, q[q.length - 1][1]]]; };
-    if (l.every((p) => p.na != null && p.nb != null)) { const a = pts((p) => p.na), b = pts((p) => p.nb); el('path', { d: 'M' + douce(a, true) + 'L' + b.slice().reverse().map(([q, v]) => v.toFixed(1) + ',' + q.toFixed(1)).join('L') + 'Z', class: 'r-norme' }, svg); for (const c of [a, b]) el('path', { d: 'M' + douce(c, true), class: 'r-bord' }, svg); }
-    if (lo < 0 && hi > 0) el('line', { x1: x(0), x2: x(0), y1: 0, y2: H, class: 'r-zero' }, svg);
-    const blocs = []; let c = []; l.forEach((p, i) => { if (p.tn != null && p.tx != null) c.push(i); else if (c.length) { blocs.push(c); c = []; } }); if (c.length) blocs.push(c);
-    for (const b of blocs) {
-      const fil = (f) => { const q = b.map((i) => [yc[i], x(l[i].tn + f * (l[i].tx - l[i].tn))]); if (!b[0]) q.unshift([0, q[0][1]]); if (b[b.length - 1] === l.length - 1) q.push([H, q[q.length - 1][1]]); return q; };
-      const A = fil(0), B = fil(1), nappe = 'M' + douce(A, true) + 'L' + douce(B.map(([q, v]) => [-q, v]).reverse(), true).replace(/,(-?[\d.]+)/g, (_, q) => ',' + (-q).toFixed(1)) + 'Z', fond = `url(#${u})`;
-      el('path', { d: nappe, fill: fond, filter: `url(#${u}a)`, class: 'r-halo' }, svg); el('path', { d: nappe, fill: fond, class: 'r-nappe' }, svg);
-      for (const q of [A, B]) { const d = 'M' + douce(q, true); el('path', { d, stroke: fond, filter: `url(#${u}b)`, class: 'r-lueur' }, svg); el('path', { d, stroke: fond, class: 'r-trait' }, svg); el('path', { d, class: 'r-coeur' }, svg); }
-      for (const i of b) for (const v of [l[i].tn, l[i].tx]) el('circle', { cx: x(v), cy: yc[i], r: 2.6, class: 'r-point' }, svg);
-    }
-    td.replaceChildren(svg);
+    const ecart = (v) => { const e = h('span', { class: 'e', text: v == null ? '' : signe(v, 1) + '°' }); if (v != null) e.style.setProperty('--e', rgbDe(couleurEcart('lettre', v / 12))); return h('td', { class: 'ec' }, [e]); };
+    const ligne = (x) => { const jj = Number(x.d.slice(8)), nom = h('span', { text: dfSem.format(parseISO(x.d)).replace('.', '') }), num = h('strong', { text: String(jj) }), b = etat.ordre.length > 1 ? h('button', { type: 'button', 'aria-label': `${dateLongue(x.d)} : voir la carte de France`, title: 'Voir la carte de France ce jour-là' }, [nom, num]) : h('span', { class: 'jj' }, [nom, num]);
+      if (etat.ordre.length > 1) b.addEventListener('click', () => ouvrirCarteJour(x.d)); return h('tr', { class: (x.vf ? 'vf ' : '') + (x.tx != null && x.tx < 0 ? 'sd' : '') }, [h('th', { scope: 'row' }, [b]), val(x.tn, x === bas), ecart(x.ea), val(x.tx, x === haut), ecart(x.eb)]); };
+    boite.replaceChildren(h('table', { 'aria-label': `Relevé de ${nomM(k, hv).toLowerCase()}` }, [h('thead', null, [h('tr', null, [['Jour', ''], ['Tn', 'cn'], ['Écart', 'ec'], ['Tx', 'cx'], ['Écart', 'ec']].map(([x, c]) => h('th', { scope: 'col', class: c, text: x })))]), h('tbody', null, L.map(ligne))]));
+    $('#legend-releve').replaceChildren(itemLegende(cle('k-carre chaud'), 'Écart au-dessus de la normale du jour'), itemLegende(cle('k-carre froid'), 'Au-dessous'), ...(vf ? [itemLegende(h('i', { class: 'k-vf' }), 'Vague de froid')] : []));
   }
   function ouvrirCarteJour(d) { etat.dj = d; etat.cj = 'jour'; etat.vh = 'carte'; vueHivers(); typo(); ecrireAdresse(true); scrollTo({ top: debutPage(), behavior: 'instant' }); }
 
@@ -2607,6 +2620,18 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
     const cl = va + P[0] + P.length; if (JR.rep[cl]) return JR.rep[cl]; const M = JR.jours.map((d, i) => { const [v, n] = moyenneDe(P, (s) => brute(s, i, va)); return n >= 0.9 * P.length ? v : null; }); return (JR.rep[cl] = M);
   }
   const extremeRang = (M, a, b, sens) => { let k = -1; for (let i = a; i < b; i++) if (M[i] != null && (k < 0 || sens * M[i] > sens * M[k])) k = i; return k; };
+  // Écart d'une station à sa propre normale 1991-2020 : du jour (lissée sur 15 jours), ou du mois
+  function normaleS(s, va) {
+    const N = JR.norm || (JR.norm = {}), c = s + va; if (N[c]) return N[c]; const [a, b] = C.meta.hiver_ref, cal = JR.cal || (JR.cal = new Map(joursHiver(2012).map((d, i) => [d.slice(5), i]))), T = new Float64Array(cal.size), n = new Uint8Array(cal.size), M = {}, H = JR.quand || (JR.quand = JR.jours.map((d) => [hiverDe(d), cal.get(d.slice(5)), cleDe(d)]));
+    for (let i = 0; i < H.length; i++) { const [hv, q, k] = H[i]; if (hv < a || hv > b) continue; const v = brute(s, i, va); if (v == null) continue; T[q] += v; n[q]++; const m = M[k] || (M[k] = [0, 0]); m[0] += v; m[1]++; }
+    const jour = Array.from(T, (_, q) => { let t = 0, z = 0; for (let x = Math.max(0, q - 7); x <= Math.min(T.length - 1, q + 7); x++) if (n[x]) { t += T[x] / n[x]; z++; } return z ? t / z : null; }), mois = {}; for (const k in M) mois[k] = M[k][0] / M[k][1];
+    return (N[c] = { jour, mois });
+  }
+  const ecartS = (s, i, va) => { const v = brute(s, i, va), N = normaleS(s, va); const m = N.jour[JR.quand[i][1]]; return v == null || m == null ? null : v - m; };
+  const ecartMoisS = (s, hv, k, va) => { const v = mensuelle(s, hv, k, va), m = normaleS(s, va).mois[k]; return v == null || m == null ? null : v - m; };
+  // Les rayures : bleu sous la normale, rouge au-dessus, pâle quand l'écart est faible
+  const RAYURES = ['#08306B', '#08519C', '#2171B5', '#4292C6', '#6BAED6', '#9ECAE1', '#C6DBEF', '#DEEBF7', '#FEE0D2', '#FCBBA1', '#FC9272', '#FB6A4A', '#EF3B2C', '#CB181D', '#A50F15', '#67000D'].map((c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)));
+  const couleurRayure = (f) => { const x = Math.max(0, Math.min(1, (f + 1) / 2)) * (RAYURES.length - 1), i = Math.min(RAYURES.length - 2, Math.floor(x)); return rgbDe(RAYURES[i].map((v, k) => Math.round(v + (RAYURES[i + 1][k] - v) * (x - i)))); };
   function arreterJours() { clearInterval(arreterJours.t); arreterJours.t = null; const b = $('#cj-lire'); if (b) etatLecture(b, false); }
   function etatLecture(b, on) { b.setAttribute('aria-pressed', String(on)); const ic = el('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }); el('path', { d: on ? 'M8 5v14M16 5v14' : 'M8 5.500v13l10.500-6.500z', fill: on ? 'none' : 'currentColor' }, ic); b.replaceChildren(ic, on ? 'Pause' : 'Lecture'); }
 
@@ -2625,34 +2650,55 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
     const hv = () => hiverDe(d), k = () => cleDe(d), valeur = (s, c = va) => (jour ? brute(s, JR.rang.get(d), c) : mensuelle(s, hv(), k(), c));
     const nom = () => (jour ? datePleine(d) : `${MOIS3[k()].nom} ${d.slice(0, 4)}`);
 
-    // La courbe sert de curseur : les jours de l'hiver, ou le même mois d'une année à l'autre
-    let E = [], cleR = '', placerPoint = () => {};
-    const curseur = $('#cj-range'), ruban = $('#cj-ruban'), sj = $('#cj-j'), sm = $('#cj-m'), sa = $('#cj-a'), bg = $('#cj-prev'), bd = $('#cj-next'), bl = $('#cj-lire');
+    // Les rayures servent de curseur : les jours de l'hiver, ou le même mois d'une année à l'autre
+    const BORNE = jour ? 8 : 4, ecartDe = (x) => moyenneDe(base, (s) => (jour ? ecartS(s, JR.rang.get(x), va) : ecartMoisS(s, hiverDe(x), cleDe(x), va)))[0], couleurDe = (x) => { const v = ecartDe(x); return v == null ? 'transparent' : couleurRayure(v / BORNE); };
+    let E = [], cleR = '';
+    const curseur = $('#cj-range'), bandes = $('#cj-bandes'), marque = $('#cj-marque'), bulle = $('#cj-bulle'), bg = $('#cj-prev'), bd = $('#cj-next'), bl = $('#cj-lire'), bdate = $('#cj-date');
     const poserRuban = () => {
       const c = jour ? 'j' + hv() : 'm' + k(); if (c === cleR) return; cleR = c;
       E = jour ? joursHiver(hv()) : Array.from({ length: JR.fin - JR.debut + 1 }, (_, i) => `${anMois(JR.debut + i, k())}-${MOIS3[k()].mm}-01`);
-      const M = E.map((x) => moyenneDe(base, (s) => (jour ? brute(s, JR.rang.get(x), va) : mensuelle(s, hiverDe(x), k(), va)))[0]), ok = M.filter((v) => v != null), lo = Math.min(0, ...ok), hi = Math.max(0, ...ok), e = hi - lo || 1;
-      const W = Math.max(200, ruban.clientWidth), Hr = ruban.clientHeight || 84, mh = 9, pas1 = W / E.length, xr = (i) => (i + 0.5) * pas1, yr = (v) => mh + (Hr - 2 * mh) * (hi - v) / e, u = 'cj' + (++numRuban), sv = el('svg', { viewBox: `0 0 ${W} ${Hr}`, width: W, height: Hr }), df = el('defs', null, sv), g = el('linearGradient', { id: u, x1: 0, x2: 0, y1: yr(hi), y2: yr(lo), gradientUnits: 'userSpaceOnUse' }, df);
-      for (let i = 0; i <= 16; i++) el('stop', { offset: i / 16, 'stop-color': rgbDe(couleurBrute('trait', hi - e * i / 16)) }, g); el('feGaussianBlur', { stdDeviation: 6 }, el('filter', { id: u + 'f', filterUnits: 'userSpaceOnUse', x: -30, y: -30, width: W + 60, height: Hr + 60 }, df));
-      const Q = M.map((v, i) => [i, v]).filter((p) => p[1] != null).map(([i, v]) => [xr(i), yr(v)]); if (Q.length) { Q.unshift([0, Q[0][1]]); Q.push([W, Q[Q.length - 1][1]]); const c = 'M' + douce(Q), a = `${c}L${W},${yr(0)}L0,${yr(0)}Z`, f = `url(#${u})`;
-        el('path', { d: a, fill: f, filter: `url(#${u}f)`, class: 'cu-halo' }, sv); el('path', { d: a, fill: f, class: 'cu-aire' }, sv); el('line', { x1: 0, x2: W, y1: yr(0), y2: yr(0), class: 'cu-zero' }, sv); el('path', { d: c, stroke: f, class: 'cu-trait' }, sv); }
-      const pt = el('circle', { r: 6, class: 'cu-point' }, sv); ruban.replaceChildren(sv); placerPoint = (i) => { const v = M[i]; pt.setAttribute('visibility', v == null ? 'hidden' : 'visible'); if (v != null) { pt.setAttribute('cx', xr(i)); pt.setAttribute('cy', yr(v)); teinter(pt, v); } };
-      curseur.min = 0; curseur.max = E.length - 1; curseur.setAttribute('aria-label', jour ? 'Parcourir les jours de cet hiver' : 'Parcourir les années'); curseur.style.setProperty('--l', Math.max(11, curseur.clientWidth / E.length) + 'px');
+      const n = E.length; $('#cj-fond').style.background = `linear-gradient(90deg, ${E.map((x, i) => `${couleurDe(x)} ${(100 * i / n).toFixed(3)}% ${(100 * (i + 1) / n).toFixed(3)}%`).join(', ')})`; marque.style.width = 100 / n + '%';
+      $('#cj-titre').textContent = jour ? `Écart de chaque jour à la normale, hiver ${labelHiver(hv())}` : `Écart des mois de ${MOIS3[k()].nom.toLowerCase()} à la normale, ${E[0].slice(0, 4)} à ${E[n - 1].slice(0, 4)}`;
+      const [m1, g, m2] = $('#cj-ech').children; m1.textContent = `−${BORNE}°`; m2.textContent = `+${BORNE}°`; g.style.background = `linear-gradient(90deg, ${Array.from({ length: 16 }, (_, i) => couleurRayure(-1 + 2 * i / 15)).join(', ')})`;
+      curseur.min = 0; curseur.max = n - 1; curseur.setAttribute('aria-label', jour ? 'Parcourir les jours de cet hiver' : 'Parcourir les années');
       const L = jour ? CLES_MOIS.map((c) => { const n = E.filter((x) => cleDe(x) === c).length, b = h('button', { type: 'button', 'data-m': c }, [h('span', { class: 'lg', text: `${MOIS3[c].nom} ${anMois(hv(), c)}` }), h('span', { class: 'ct', text: `${MOIS3[c].court} ${anMois(hv(), c)}` })]); b.style.flex = String(n); b.addEventListener('click', () => { arreterJours(); viser(d.slice(8), c, anMois(hv(), c)); }); return b; })
         : CLES_MOIS.map((c) => { const b = h('button', { type: 'button', 'data-m': c, text: MOIS3[c].nom }); b.style.flex = '1'; b.addEventListener('click', () => { arreterJours(); viser('01', c, anMois(hv(), c)); }); return b; });
       $('#cj-mois').replaceChildren(...L);
     };
-    const option = (v, t) => h('option', { value: String(v), text: String(t) });
-    sj.hidden = !jour; sa.replaceChildren(...Array.from({ length: JR.fin - JR.debut + 2 }, (_, i) => option(JR.fin - i, JR.fin - i)));
+    // Le doigt ou la souris choisit une rayure ; au survol, une étiquette donne la date et l'écart
+    const ouEst = (ev) => { const b = bandes.getBoundingClientRect(); return Math.max(0, Math.min(E.length - 1, Math.floor((ev.clientX - b.left) / b.width * E.length))); };
+    const nomDe = (x) => (jour ? jourMois(x) : `${MOIS3[cleDe(x)].court} ${x.slice(0, 4)}`), etiqueter = (i) => { const v = ecartDe(E[i]); bulle.hidden = false; bulle.textContent = `${nomDe(E[i])} : ${v == null ? '—' : fmtEcart(v)}`; const w = bulle.offsetWidth / 2, W = bandes.clientWidth; bulle.style.left = Math.max(w, Math.min(W - w, (i + 0.5) * W / E.length)) + 'px'; };
+    let tenu = false; const lacher = () => { if (tenu) ecrireAdresse(false); tenu = false; bulle.hidden = true; };
+    bandes.onpointerdown = (ev) => { if (ev.button) return; tenu = true; try { bandes.setPointerCapture(ev.pointerId); } catch (e) { /* sans capture, le glissé s'arrête au bord */ } arreterJours(); const i = ouEst(ev); if (E[i] !== d) aller(E[i]); etiqueter(i); };
+    bandes.onpointermove = (ev) => { const i = ouEst(ev); if (tenu) { const x = jour ? d : d.slice(0, 8) + '01'; if (E[i] !== x) aller(E[i]); } if (tenu || ev.pointerType === 'mouse') etiqueter(i); };
+    bandes.onpointerup = bandes.onpointercancel = lacher; bandes.onpointerleave = () => { if (!tenu) bulle.hidden = true; };
     // Une date demandée hors des hivers disponibles est ramenée à la plus proche
     const viser = (jj, c, an) => { if (c === 'dec' ? an + 1 > JR.fin : an < JR.debut) an += c === 'dec' ? -1 : 1; const n = new Date(Date.UTC(an, Number(MOIS3[c].mm), 0)).getUTCDate(); aller(`${an}-${MOIS3[c].mm}-${String(Math.min(n, Number(jj))).padStart(2, '0')}`); };
-    const dessus = () => { const an = Number(sa.value); viser(jour ? sj.value : '01', an < JR.debut ? 'dec' : an === JR.fin && sm.value === 'dec' ? 'jan' : sm.value, an); };
-    for (const s of [sj, sm, sa]) s.onchange = () => { arreterJours(); dessus(); };
     const pas = (n) => { const i = jour ? JR.rang.get(d) + n : E.indexOf(d.slice(0, 8) + '01') + n; const x = jour ? JR.jours[i] : E[i]; if (x) aller(x); };
     bg.onclick = () => { arreterJours(); pas(-1); }; bd.onclick = () => { arreterJours(); pas(1); }; curseur.oninput = () => { arreterJours(); aller(E[Number(curseur.value)]); };
+    bg.setAttribute('aria-label', jour ? 'Jour précédent' : 'Année précédente'); bd.setAttribute('aria-label', jour ? 'Jour suivant' : 'Année suivante');
     etatLecture(bl, false);
     bl.onclick = () => { if (arreterJours.t) { arreterJours(); return ecrireAdresse(false); } if (Number(curseur.value) >= E.length - 1) aller(E[0]); etatLecture(bl, true);
       arreterJours.t = setInterval(() => { if (Number(curseur.value) >= E.length - 1 || etat.vue !== 'hivers' || etat.vh !== 'carte') { arreterJours(); return ecrireAdresse(false); } aller(E[Number(curseur.value) + 1]); }, jour ? 330 : 800); };
+
+    // Le choix de la date : année, mois, jour. Sur téléphone, une étape à la fois ; sur grand écran, tout est visible
+    const DG = $('#choix-date'), moisDe = (an) => ['jan', 'fev', 'dec'].filter((c) => (c === 'dec' ? an + 1 >= JR.debut && an + 1 <= JR.fin : an >= JR.debut && an <= JR.fin)), dateDu = (an, c, jj = 1) => `${an}-${MOIS3[c].mm}-${String(jj).padStart(2, '0')}`;
+    const trait = (b, v, borne) => { b.style.setProperty('--c', v == null ? 'transparent' : couleurRayure(Math.max(-0.72, Math.min(0.72, v / borne)))); return b; }, ecM = (an, c) => moyenneDe(base, (s) => ecartMoisS(s, c === 'dec' ? an + 1 : an, c, va))[0];
+    let etape = jour ? 'j' : 'm';
+    const allerA = (p) => { etape = p; DG.dataset.p = p; document.querySelectorAll('#cd-onglets button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.p === p))); };
+    const caseD = (texte, actif, nomA, agir) => { const b = h('button', { type: 'button', text: texte, 'aria-pressed': String(actif), 'aria-label': nomA, tabindex: actif ? 0 : -1 }); b.addEventListener('click', agir); return b; };
+    const suite = (p, sel) => { if (p) allerA(p); const b = $(sel + ' [aria-pressed="true"]'); if (b && b.offsetParent) b.focus({ preventScroll: true }); };
+    function remplirDate() {
+      const an = Number(d.slice(0, 4)), mm = k(), jj = Number(d.slice(8)), n = new Date(Date.UTC(an, Number(MOIS3[mm].mm), 0)).getUTCDate(), vide = (new Date(Date.UTC(an, Number(MOIS3[mm].mm) - 1, 1)).getUTCDay() + 6) % 7, telephone = innerWidth <= 720;
+      DG.classList.toggle('sans-jour', !jour); $('#h-date').textContent = nom();
+      $('#cd-onglets').replaceChildren(...[['a', 'Année', String(an)], ['m', 'Mois', MOIS3[mm].nom], ...(jour ? [['j', 'Jour', jj === 1 ? '1er' : String(jj)]] : [])].map(([p, t, v]) => { const b = h('button', { type: 'button', 'data-p': p, 'aria-pressed': String(p === etape) }, [h('small', { text: t }), h('b', { text: v })]); b.addEventListener('click', () => allerA(p)); return b; }));
+      $('#cd-a').replaceChildren(...Array.from({ length: JR.fin - JR.debut + 2 }, (_, i) => JR.debut - 1 + i).map((x) => trait(caseD(String(x), x === an, String(x), () => { const c = moisDe(x).includes(mm) ? mm : moisDe(x)[0]; viser(d.slice(8), c, x); suite(telephone ? 'm' : '', telephone ? '#cd-m' : '#cd-a'); }), moisDe(x).includes(mm) ? ecM(x, mm) : null, 4)));
+      $('#cd-m').replaceChildren(...moisDe(an).map((c) => trait(caseD(MOIS3[c].nom, c === mm, `${MOIS3[c].nom} ${an}`, () => { viser(d.slice(8), c, an); if (telephone && !jour) DG.close(); else suite(telephone ? 'j' : '', telephone ? '#cd-j' : '#cd-m'); }), ecM(an, c), 4)));
+      $('#cd-j').replaceChildren(...Array.from({ length: vide }, () => h('i')), ...(jour ? Array.from({ length: n }, (_, i) => i + 1).map((x) => { const q = dateDu(an, mm, x); return trait(caseD(String(x), x === jj, datePleine(q), () => { viser(String(x), mm, an); DG.close(); }), ecartDe(q), 8); }) : []));
+    }
+    bdate.onclick = () => { arreterJours(); allerA(jour ? 'j' : 'm'); remplirDate(); DG.showModal(); const b = $(jour ? '#cd-j [aria-pressed="true"]' : '#cd-m [aria-pressed="true"]'); if (b) b.focus({ preventScroll: true }); };
+    // Flèches du clavier dans chaque grille
+    for (const [id, pas] of [['#cd-a', () => getComputedStyle($('#cd-a')).gridTemplateColumns.split(' ').length], ['#cd-m', () => 1], ['#cd-j', () => 7]]) $(id).onkeydown = (ev) => { const l = [...$(id).querySelectorAll('button')], i = l.indexOf(document.activeElement), s = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: pas(), ArrowUp: -pas() }[ev.key]; if (!s || i < 0) return; ev.preventDefault(); const b = l[Math.max(0, Math.min(l.length - 1, i + s))]; b.focus(); };
 
     // La carte
     const boite = $('#chart-carte'), petit = boite.clientWidth < 420, entier = petit && S.length > 45, rayon = etat.rc === 'montagne' ? 0 : 105;
@@ -2678,10 +2724,10 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
     };
     function montrer(doux) {
       poserRuban(); const i = E.indexOf(jour ? d : d.slice(0, 8) + '01'), mm = k(), an = Number(d.slice(0, 4)); curseur.value = i; curseur.setAttribute('aria-valuetext', nom());
-      placerPoint(i); document.querySelectorAll('#cj-mois button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === mm)));
-      const ms = CLES_MOIS.filter((c) => (c === 'dec' ? an + 1 <= JR.fin && an + 1 >= JR.debut : an >= JR.debut && an <= JR.fin)); if (sm.dataset.c !== ms.join()) { sm.dataset.c = ms.join(); sm.replaceChildren(...ms.map((c) => option(c, innerWidth <= 720 ? MOIS3[c].court : MOIS3[c].nom.toLowerCase()))); }
-      const n = new Date(Date.UTC(an, Number(MOIS3[mm].mm), 0)).getUTCDate(); if (sj.options.length !== n) sj.replaceChildren(...Array.from({ length: n }, (_, q) => option(q + 1, q ? q + 1 : '1er')));
-      sj.value = String(Number(d.slice(8))); sm.value = mm; sa.value = String(an); bg.disabled = jour ? JR.rang.get(d) <= 0 : i <= 0; bd.disabled = jour ? JR.rang.get(d) >= JR.jours.length - 1 : i >= E.length - 1;
+      marque.style.left = 100 * i / E.length + '%'; document.querySelectorAll('#cj-mois button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === mm)));
+      const [, l1, l2] = bdate.children; l1.textContent = jour ? datePleine(d).replace(/^(\S{3})\S*/, '$1.') : nom(); l2.textContent = jour ? `${jourMois(d)} ${an}` : `${MOIS3[mm].court} ${an}`; bdate.setAttribute('aria-label', `${nom()} : changer la date`); if ($('#choix-date').open) remplirDate();
+      const ed = ecartDe(E[i]); $('#cj-ecart').replaceChildren(...(ed == null ? [] : [h('b', { class: ton(ed), text: fmtEcart(ed) }), h('span', { text: `par rapport à la normale, en moyenne ${GR[0] === 'plaine' ? 'en plaine' : 'en montagne'}` })]));
+      bg.disabled = jour ? JR.rang.get(d) <= 0 : i <= 0; bd.disabled = jour ? JR.rang.get(d) >= JR.jours.length - 1 : i >= E.length - 1;
       $('#h-carte').textContent = nom(); const L = S.map((s) => ({ s, v: valeur(s) })).filter((x) => x.v != null), froid = L.filter((x) => x.v < 0).length;
       essentiel('#ess-carte', `${NOMS_VA[va]}${jour ? '' : ', moyenne du mois'}. ` + (froid ? `*${froid} ${pluriel(froid, 'station', 'stations')} sur ${L.length}* sous 0\u00a0°C.` : `Aucune station sous 0\u00a0°C.`));
       $('#cj-bilan').replaceChildren(...GR.map((r) => { const [m, q] = moyenneDe(duRelief(r), (s) => valeur(s)); return teinter(h('div', null, [h('b', { text: fmtT(m) }), h('span', { text: r === 'plaine' ? 'En plaine' : 'En montagne' }), h('span', { text: `moyenne de ${q} stations` })]), m); }));
@@ -2704,7 +2750,7 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
     }
     vueCarte.hiver = (n) => { arreterJours(); viser(d.slice(8), k(), anMois(n, k())); };   // les flèches de la barre du haut : même date, un autre hiver
     $('#sel-hiver').value = String(etat.hiver); majFleches();
-    $('#note-carte').textContent = (fond ? `Bulles : température mesurée à chaque station. Fond : interpolation lissée entre les stations affichées, une courbe tous les 5 °C, et l'isotherme 0 °C en blanc. C'est un repère visuel : entre deux stations, surtout en relief, la vraie température peut être très différente. ` : 'Bulles : température mesurée à chaque station. Pas de fond de couleur ici : ces stations sont trop peu nombreuses pour colorer tout le pays. ') + `La courbe et les dates remarquables portent sur la moyenne des stations de ${GR[0]}.`;
+    $('#note-carte').textContent = (fond ? `Bulles : température mesurée à chaque station. Fond : interpolation lissée entre les stations affichées, une courbe tous les 5 °C, et l'isotherme 0 °C en blanc. C'est un repère visuel : entre deux stations, surtout en relief, la vraie température peut être très différente. ` : 'Bulles : température mesurée à chaque station. Pas de fond de couleur ici : ces stations sont trop peu nombreuses pour colorer tout le pays. ') + `Rayures : écart moyen des stations de ${GR[0]}, chacune comparée à sa propre normale 1991-2020 ; la couleur est à son maximum à ${BORNE} °C d'écart. Les dates remarquables portent sur les mêmes stations.`;
     montrer(); typo(); ecrireAdresse(false);
   }
   function allerReleve() { const c = $('#card-releve'), b = $('#toolbar'); scrollTo({ top: c.getBoundingClientRect().top + scrollY - 130, behavior: 'instant' }); requestAnimationFrame(() => scrollBy({ top: c.getBoundingClientRect().top - b.getBoundingClientRect().bottom - 12, behavior: 'instant' })); }
