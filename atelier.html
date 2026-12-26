@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hiver Scope · Atelier de cartes</title>
+<meta name="description" content="Dessine tes propres cartes de vigilance, de risque de coup de froid ou de neige sur la France, au doigt ou à la souris. Non officiel, non affilié à Météo-France.">
+<meta property="og:site_name" content="Hiver Scope">
+<meta property="og:title" content="Hiver Scope, l'atelier de cartes">
+<meta property="og:description" content="Dessine tes propres cartes de vigilance, de risque de coup de froid ou de neige sur la France, au doigt ou à la souris. Non officiel, non affilié à Météo-France.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05080F">
+<script>try { if (localStorage.getItem('portail-theme') === 'clair') document.documentElement.dataset.theme = 'light'; } catch (e) { /* thème sombre par défaut */ }</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/exo-2@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/exo-2@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/exo-2@5/700.css">
+<style>
+/* =====================================================================
+   Hiver Scope — thème néon, version 5.
+   Couleurs, une idée chacune :
+     rouge / bleu  = au-dessus / au-dessous de la normale (écarts seulement)
+     cyan          = vagues de froid
+     violet        = minimales (Tn) et jours de gel
+     ambre         = maximales (Tx)
+   Thème sombre par défaut ; le thème clair s'active avec le bouton en haut à droite.
+   ===================================================================== */
+:root {
+  color-scheme: dark;
+  --page: #05080F;
+  --surface: #0A1220;
+  --surface-2: #111D31;
+  --surface-3: #16253D;
+  --verre: rgba(5, 8, 15, .86);
+  --fort: #FFFFFF;
+  --ink: #E9EFF8;
+  --ink-2: #B4C0D4;
+  --muted: #8C9BB5;
+  --grid: rgba(160, 190, 230, .10);
+  --axis: rgba(160, 190, 230, .42);
+  --border: rgba(160, 190, 230, .14);
+  --border-2: rgba(160, 190, 230, .28);
+  --wash: rgba(160, 190, 230, .08);
+  --chaud: #FF2E51;  --chaud-1: #EE1463;  --chaud-2: #FF8A4A;  --chaud-vif: #FF9DAE;  --chaud-eclat: #FFC2CB;
+  --froid: #1A8CFF;  --froid-1: #3A5BFF;  --froid-2: #3DD0FF;  --froid-vif: #8FD0FF;  --froid-eclat: #BDE7FF;
+  --neutre: #7F8EA8; --neutre-vif: #C4CFE0; --neutre-eclat: #C4CFE0;
+  --vdf: #00BDD0;    --vdf-vif: #8FF1F8;    --vdf-eclat: #C9FAFD;
+  --gel: #8F6DFF;    --gel-vif: #CBBBFF;    --gel-eclat: #E0D6FF;
+  --tx: #FFC21A;     --tx-vif: #FFE08A;     --tx-eclat: #FFF0B8;
+  --ci: rgba(230, 237, 247, .10);
+  --lueur: 1;
+  --ombre: 0 18px 50px rgba(0, 0, 0, .42);
+  --halo-1: rgba(0, 189, 208, .15);
+  --halo-2: rgba(143, 109, 255, .15);
+  --vdf-1: #0088B8;  --vdf-2: #4DEBF2;  --gel-1: #6A48F5;  --gel-2: #B79BFF;  --glace: #3FF2D6;  --glace-1: #12BFA8;  --glace-2: #C6FFF4;
+  --tx-1: #F09A00;   --tx-2: #FFE23D;   --neutre-1: #66758F;  --neutre-2: #A9B7CE;
+  --temp-1: #8A4DFF; --temp-2: #4F8DFF; --temp-3: #1FF0C8; --temp-4: #FFF04A;
+  --comp-a: #18B868; --comp-b: #F04FB8;
+  --panneau: #04070E; --panneau-2: #070C18; --bouton: #FFFFFF; --coeur: #FFFFFF; --t-doux: #FFF6A0; --t-froid: #CDB6FF; --t-glace: #A8FFEE;
+  --nav-texte: #0A0F1C;
+  /* Teintes des régimes de temps de la page Circulation atmosphérique */
+  --nav-normales: #FFE559; --nav-tendances: #DE9CA7; --nav-hivers: #B799CD; --nav-frequence: #74B98A; --nav-gel: #9999FF; --nav-vagues: #7ED0DC; --nav-methode: #A9B4C6;
+  --nav-clair: #FFFFFF; --titre-grad: linear-gradient(90deg, #B799CD, #9999FF 35%, #85C8BD 65%, #FFE559);
+  --titre: "Exo 2", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #EEF3FA;
+  --surface: #FFFFFF;
+  --surface-2: #EDF2F9;
+  --surface-3: #E1E9F4;
+  --verre: rgba(238, 243, 250, .90);
+  --fort: #0A1424;
+  --ink: #142033;
+  --ink-2: #3B4A61;
+  --muted: #56657D;
+  --grid: rgba(30, 60, 110, .11);
+  --axis: rgba(30, 60, 110, .45);
+  --border: rgba(30, 60, 110, .15);
+  --border-2: rgba(30, 60, 110, .30);
+  --wash: rgba(30, 60, 110, .06);
+  --chaud: #EC1246;  --chaud-1: #BE0A5E;  --chaud-2: #FF5A2E;  --chaud-vif: #A50D2C;  --chaud-eclat: #FFB9C5;
+  --froid: #0A6CF5;  --froid-1: #2F45DC;  --froid-2: #0095E8;  --froid-vif: #0A549F;  --froid-eclat: #B5DCFF;
+  --neutre: #66758D; --neutre-vif: #3B4A61; --neutre-eclat: #CBD5E3;
+  --vdf: #007F90;    --vdf-vif: #005C69;    --vdf-eclat: #A9E9F0;
+  --gel: #6A45E0;    --gel-vif: #4B2BB3;    --gel-eclat: #D6CAFF;
+  --tx: #B26A00;     --tx-vif: #7F4B00;     --tx-eclat: #FFDDA6;
+  --vdf-1: #006A8A;  --vdf-2: #00A5B8;  --gel-1: #4F2CC4;  --gel-2: #8E6BFF;  --glace: #00A890;  --glace-1: #00806E;  --glace-2: #19CDB3;
+  --tx-1: #8F5200;   --tx-2: #E09000;   --neutre-1: #4E5C73;  --neutre-2: #8593AB;
+  --temp-1: #6A2BE8; --temp-2: #2F6FE8; --temp-3: #00B39A; --temp-4: #E8B400;
+  --comp-a: #0F8A3C; --comp-b: #C2289A;
+  --panneau: #F4F7FC; --panneau-2: #EAF0F9; --bouton: #FFFFFF; --coeur: #FFFFFF; --t-doux: #7A5C00; --t-froid: #5320C4; --t-glace: #006B5C;
+  --nav-texte: #FFFFFF; --nav-normales: #8A6A00; --nav-tendances: #A83A52; --nav-hivers: #6B3FA0; --nav-frequence: #117733; --nav-gel: #3B49C9; --nav-vagues: #0E7490; --nav-methode: #56657D;
+  --nav-clair: #0A1424; --titre-grad: linear-gradient(90deg, #6B3FA0, #3B49C9 35%, #14776A 68%, #8A6A00);
+  --ci: rgba(20, 45, 90, .10);
+  --lueur: .45;
+  --ombre: 0 10px 30px rgba(30, 60, 110, .10);
+  --halo-1: rgba(0, 127, 144, .12);
+  --halo-2: rgba(106, 69, 224, .10);
+}
+.chaud { --t: var(--chaud); --tv: var(--chaud-vif); --te: var(--chaud-eclat); }
+.froid { --t: var(--froid); --tv: var(--froid-vif); --te: var(--froid-eclat); }
+.neutre { --t: var(--neutre); --tv: var(--neutre-vif); --te: var(--neutre-eclat); }
+.vdf { --t: var(--vdf); --tv: var(--vdf-vif); --te: var(--vdf-eclat); }
+.gel { --t: var(--gel); --tv: var(--gel-vif); --te: var(--gel-eclat); }
+.glace { --t: var(--glace); --tv: var(--glace); --te: var(--glace-2); }
+.tx { --t: var(--tx); --tv: var(--tx-vif); --te: var(--tx-eclat); }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--page); -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0; color: var(--ink);
+  background:
+    radial-gradient(1000px 560px at 100% -8%, var(--halo-2), transparent 62%),
+    radial-gradient(1000px 620px at -8% 6%, var(--halo-1), transparent 62%),
+    var(--page);
+  background-attachment: fixed;
+  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 22px; }
+.lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.evitement {
+  position: fixed; left: 16px; top: -80px; z-index: 30; clip-path: inset(50%); padding: 12px 18px; border-radius: 0 0 12px 12px;
+  background: var(--froid); color: #fff; font-weight: 600; transition: top .15s;
+}
+.evitement:focus { top: 0; clip-path: none; }
+a { color: var(--froid-vif); }
+:focus-visible { outline: 3px solid var(--vdf-vif); outline-offset: 3px; border-radius: 6px; }
+main:focus { outline: none; }
+select, button { font: inherit; color: var(--ink); touch-action: manipulation; }
+
+/* ---- En-tête ---- */
+header.wrap { padding-top: 18px; padding-bottom: 28px; }
+.barre-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 32px; }
+/* Les deux pages du portail : deux grandes tuiles */
+.site-nav { display: flex; gap: 12px; flex: 1 1 auto; max-width: 780px; min-width: 0; }
+.page {
+  --p: #7ED0DC; display: flex; align-items: center; gap: 14px; flex: 1 1 0; min-width: 0; min-height: 70px; padding: 11px 18px 11px 13px; border-radius: 18px; text-decoration: none; color: var(--ink);
+  border: 2px solid transparent; transition: transform .16s, box-shadow .16s;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--p) 13%, var(--surface)), var(--surface)) padding-box, linear-gradient(color-mix(in srgb, var(--p) 38%, var(--surface)), color-mix(in srgb, var(--p) 38%, var(--surface))) border-box;
+}
+.page.circ { --p: #B799CD; }
+.page i { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: color-mix(in srgb, var(--p) 20%, transparent); }
+.page svg { width: 27px; height: 27px; fill: none; stroke: var(--p); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.page span { min-width: 0; }
+.page b { display: block; font: 700 1.1875rem/1.2 var(--titre); color: color-mix(in oklab, var(--p) 45%, var(--nav-clair)); }
+.page small { display: block; margin-top: 2px; font-size: .875rem; line-height: 1.35; color: var(--ink-2); }
+.page:hover { transform: translateY(-2px); box-shadow: 0 10px 26px -12px var(--p); }
+.page[aria-current="page"] { background: linear-gradient(180deg, color-mix(in srgb, var(--p) 24%, var(--surface)), color-mix(in srgb, var(--p) 6%, var(--surface))) padding-box, var(--titre-grad) border-box; box-shadow: 0 0 calc(30px * var(--lueur)) -6px var(--p); }
+.page[aria-current="page"] i { background: var(--p); }
+.page[aria-current="page"] svg { stroke: var(--nav-texte); }
+.page[aria-current="page"] b { color: var(--fort); }
+:root[data-theme="light"] .page { --p: #0E7490; } :root[data-theme="light"] .page.circ { --p: #6B3FA0; }
+.theme {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 7px 16px 7px 12px; border-radius: 999px;
+  border: 1px solid var(--border-2); background: var(--surface-2); font-size: .9375rem; cursor: pointer; flex: none;
+}
+.theme:hover { border-color: var(--vdf); }
+.theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.theme .soleil, :root[data-theme="light"] .theme .lune { display: inline; }
+.theme .lune, :root[data-theme="light"] .theme .soleil { display: none; }
+h1 { margin: 0; font: 700 clamp(1.875rem, 5vw, 3.125rem)/1.1 var(--titre); letter-spacing: -.01em; text-wrap: balance; }
+h1 .grad {
+  background: var(--titre-grad);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lede { margin: 12px 0 0; max-width: 72ch; color: var(--ink-2); font-size: 1.0625rem; text-wrap: pretty; }
+
+.pilules, .seg {
+  display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 4px; gap: 2px;
+  overflow-x: auto; scrollbar-width: none; max-width: 100%;
+}
+.pilules::-webkit-scrollbar, .seg::-webkit-scrollbar { display: none; }
+.pilules button, .seg button {
+  flex: none; border: 0; background: transparent; border-radius: 999px; min-height: 36px; padding: 6px 16px;
+  font: 500 .9375rem/1 var(--titre); color: var(--ink-2); cursor: pointer; white-space: nowrap;
+}
+.pilules button:hover, .seg button:hover { color: var(--ink); background: var(--wash); }
+.seg { border-color: color-mix(in srgb, var(--o, var(--muted)) 38%, transparent); }
+.seg button[aria-pressed="true"] { color: var(--nav-texte); background: var(--o, var(--vdf)); font-weight: 650; box-shadow: 0 0 calc(16px * var(--lueur)) -4px var(--o, var(--vdf)); }
+/* ---- Hiver Scope : le nom du site, en haut des deux pages ---- */
+:root { --hs-1: #C9A6E4; --hs-2: #9F9FFF; --hs-3: #7EE6D2; --hs-4: #FFE559; } :root[data-theme="light"] { --hs-1: #6B3FA0; --hs-2: #3B49C9; --hs-3: #14776A; --hs-4: #8A6A00; }
+.marque { display: inline-flex; align-items: center; gap: 12px; flex: none; margin-right: 14px; text-decoration: none; color: var(--ink); font: 700 1.75rem/1 var(--titre); letter-spacing: -.01em; white-space: nowrap; }
+.marque svg { width: 46px; height: 46px; flex: none; filter: drop-shadow(0 0 9px rgba(153, 153, 255, .55)); } :root[data-theme="light"] .marque svg { filter: none; }
+.marque b { font-weight: 700; background: linear-gradient(90deg, var(--hs-1), var(--hs-2) 40%, var(--hs-3) 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 1180px) {
+  .barre-haut, .wrap.barre-haut { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+  .marque { order: 1; } .theme, header .theme { order: 2; position: static; } .barre-haut .site-nav { order: 3; flex: 1 1 100%; max-width: none; }
+}
+@media (max-width: 720px) { .barre-haut, .wrap.barre-haut { gap: 9px; } .marque { font-size: 1.375rem; gap: 9px; margin: 0; } .marque svg { width: 34px; height: 34px; } header .theme, .barre-haut .theme { width: 40px; height: 40px; min-height: 40px; } .lede, .kicker { padding-right: 0; } }
+@media (max-width: 720px) { .theme { width: 40px; padding: 0; justify-content: center; } .theme span { display: none; } }
+/* ---- Trois pages : le menu du haut ---- */
+.page.atelier { --p: #FF7AC6; } :root[data-theme="light"] .page.atelier { --p: #B01E78; }
+.site-nav { max-width: 960px; }
+@media (min-width: 1181px) { .barre-haut .site-nav { gap: 10px; } .site-nav .page { padding: 9px 12px 9px 10px; gap: 11px; } .site-nav .page b { font-size: 1.0625rem; } .site-nav .page small { font-size: .8125rem; } .site-nav .page i { width: 40px; height: 40px; } }
+@media (max-width: 720px) { .barre-haut .site-nav { gap: 7px; } .site-nav .page { flex-direction: column; justify-content: center; gap: 6px; min-height: 86px; padding: 9px 4px 10px; text-align: center; } .site-nav .page b { font-size: .8438rem; line-height: 1.15; } .site-nav .page small { display: none; } .site-nav .page i { display: grid; width: 32px; height: 32px; } }
+@media (max-width: 359px) { .site-nav .page b { font-size: .75rem; } }
+@media (min-width: 1181px) { .site-nav .page { padding: 9px; gap: 9px; } .site-nav .page i { width: 36px; height: 36px; } .site-nav .page b { font-size: .9375rem; white-space: nowrap; } .site-nav .page small { font-size: .75rem; white-space: nowrap; } }
+@media (min-width: 1181px) and (max-width: 1279px) { .site-nav .page b { font-size: .875rem; } .site-nav .page small { font-size: .6875rem; } .site-nav .page i { width: 32px; height: 32px; } }
+header.wrap { padding-bottom: 20px; } .barre-haut { margin-bottom: 26px; }
+/* ---- Atelier ---- */
+.at { --a: #FFE53B; padding-bottom: 60px; } .at[data-outil="froid"] { --a: #35D0FF; } .at[data-outil="neige"] { --a: #B18BFF; } :root[data-theme="light"] .at { --a: #8A6A00; } :root[data-theme="light"] .at[data-outil="froid"] { --a: #0A6CB8; } :root[data-theme="light"] .at[data-outil="neige"] { --a: #6B3FD0; }
+.at button { cursor: pointer; } .at svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.at[data-outil="saison"] { --a: #FF5C6A; } .at[data-outil="saison"][data-par="p"] { --a: #35E8C0; } .at[data-outil="saison"][data-par="m"] { --a: #B98CFF; } :root[data-theme="light"] .at[data-outil="saison"] { --a: #C2182B; } :root[data-theme="light"] .at[data-outil="saison"][data-par="p"] { --a: #0B7A5C; } :root[data-theme="light"] .at[data-outil="saison"][data-par="m"] { --a: #6B3FD0; } .at-outil[data-v="saison"] { --c: #FF5C6A; } .at[data-par="p"] .at-outil[data-v="saison"] { --c: #35E8C0; } .at[data-par="m"] .at-outil[data-v="saison"] { --c: #B98CFF; } :root[data-theme="light"] .at-outil[data-v="saison"] { --c: #C2182B !important; } :root[data-theme="light"] .at[data-par="p"] .at-outil[data-v="saison"] { --c: #0B7A5C !important; } :root[data-theme="light"] .at[data-par="m"] .at-outil[data-v="saison"] { --c: #6B3FD0 !important; }
+.at-saison { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-bottom: 16px; } .at-saison[hidden], .at-saison .seg[hidden] { display: none; } .at-saison .seg { --o: var(--a); } .at-saison .seg button { min-height: 40px; }
+.at-outils { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.at-outil { --c: #FFE53B; display: flex; align-items: center; gap: 14px; min-width: 0; min-height: 74px; padding: 12px 16px; border: 2px solid var(--border-2); border-radius: 18px; background: var(--surface); text-align: left; } .at-outil i { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: color-mix(in srgb, var(--c) 17%, transparent); color: var(--c); } .at-outil svg { width: 26px; height: 26px; } .at-outil span { min-width: 0; } .at-outil b { display: block; font: 700 1.1875rem/1.15 var(--titre); color: var(--fort); } .at-outil small { display: block; margin-top: 3px; font-size: .875rem; line-height: 1.25; color: var(--ink-2); }
+.at-outil:hover { border-color: color-mix(in srgb, var(--c) 55%, transparent); } .at-outil[aria-pressed="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 9%, var(--surface)); box-shadow: 0 0 calc(30px * var(--lueur)) -8px var(--c), inset 0 0 calc(26px * var(--lueur)) -14px var(--c); } .at-outil[aria-pressed="true"] i { background: var(--c); color: #05080F; } :root[data-theme="light"] .at-outil { --c: #8A6A00 !important; } :root[data-theme="light"] .at-outil[data-v="froid"] { --c: #0A6CB8 !important; } :root[data-theme="light"] .at-outil[data-v="neige"] { --c: #6B3FD0 !important; } :root[data-theme="light"] .at-outil[aria-pressed="true"] i { color: #fff; }
+.at-poste { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+.at-ecran { position: relative; height: clamp(440px, calc(100dvh - 232px), 860px); border-radius: 20px; overflow: hidden; background: #04070E; border: 1px solid color-mix(in srgb, var(--a) 42%, transparent); box-shadow: 0 0 calc(46px * var(--lueur)) -22px var(--a); } .at-ecran canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } .at-ecran.main canvas { cursor: grab; } .at-ecran.pince canvas { cursor: none; }
+.at-enseigne { position: absolute; left: 14px; top: 14px; display: flex; align-items: center; gap: 11px; margin: 0; padding: 8px 14px 9px 11px; border: 2px solid #35D3FF; border-radius: 12px; background: rgba(2, 14, 28, .78); box-shadow: 0 0 14px -1px #12B8FF, inset 0 0 12px -3px #12B8FF; pointer-events: none; line-height: 1.1; } .at-enseigne svg { flex: none; width: 32px; height: 32px; stroke: #FFE58A; stroke-width: 2; filter: drop-shadow(0 0 4px #FFC400) drop-shadow(0 0 9px #FFB000); } .at-enseigne b { display: block; font: 700 1.125rem/1 var(--titre); letter-spacing: .07em; text-transform: uppercase; color: #ECFBFF; text-shadow: 0 0 5px #35D3FF, 0 0 14px #12B8FF, 0 0 28px #12B8FF; } .at-enseigne i { display: block; margin-top: 5px; font: 600 .8125rem/1 var(--titre); color: #B9EEFF; text-shadow: 0 0 8px #12B8FF; }
+.at-lieu { position: absolute; left: 14px; bottom: 14px; margin: 0; padding: 7px 12px; border-radius: 10px; background: rgba(4, 7, 14, .8); color: #fff; font: 600 .9375rem/1.1 var(--titre); pointer-events: none; }
+.at-zoom { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 7px; } .at-zoom button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(160, 190, 230, .34); border-radius: 13px; background: rgba(10, 18, 32, .86); color: #fff; font: 600 1.5rem/1 var(--titre); } .at-zoom button[hidden] { display: none; } .at-zoom svg { width: 20px; height: 20px; } .at-zoom button:hover { border-color: #fff; }
+.at-palette { display: grid; gap: 7px; margin-top: 14px; grid-template-columns: repeat(10, minmax(0, 1fr)); } .at-palette.quatre { grid-template-columns: repeat(4, minmax(0, 1fr)); } .at-palette.sept { grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 5px; } .at-unite { margin: 14px 0 -6px; font: 600 .9375rem/1.2 var(--titre); color: var(--ink-2); } .at-unite[hidden], .at-enseigne[hidden] { display: none; } .at-palette button { position: relative; min-width: 0; min-height: 50px; padding: 6px 4px; border: 0; border-radius: 12px; background: var(--k); color: var(--kt); font: 700 1rem/1.1 var(--titre); font-variant-numeric: tabular-nums; } .at-palette small { display: block; margin-top: 2px; font: 600 .8125rem/1.1 var(--titre); } .at-palette button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--page), 0 0 0 6px var(--fort), 0 0 calc(26px * var(--lueur)) 2px var(--k); z-index: 1; }
+.at-barre { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 16px; } .at-modes { display: flex; flex-wrap: wrap; gap: 7px; } .at-modes button, .at-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 8px 13px; border: 1.5px solid var(--border-2); border-radius: 13px; background: var(--surface); font: 600 .9375rem/1.1 var(--titre); color: var(--ink); } .at-modes svg, .at-actions svg { flex: none; width: 21px; height: 21px; } .at-modes button:hover, .at-actions button:hover:not(:disabled) { border-color: var(--a); } .at-modes button[aria-pressed="true"] { border-color: var(--a); background: color-mix(in srgb, var(--a) 18%, var(--surface)); color: var(--fort); } .at-modes button[aria-pressed="true"] svg { stroke: var(--a); } .at-actions { display: flex; gap: 7px; margin-left: auto; } .at-actions button:disabled { opacity: .4; cursor: default; }
+.at-taille { display: flex; align-items: center; gap: 11px; flex: 1 1 190px; min-width: 170px; max-width: 300px; font: 600 .9375rem/1 var(--titre); color: var(--ink-2); } .at-taille[hidden], .at-dep[hidden], .at-champ[hidden], .at-bascule[hidden] { display: none; } .at-taille input { flex: 1; min-width: 0; height: 34px; accent-color: var(--a); } .at-taille i { flex: none; display: grid; place-items: center; width: 40px; height: 40px; } .at-taille i b { border-radius: 50%; background: var(--k, var(--a)); }
+.at-dep { display: flex; align-items: center; gap: 10px; font: 600 .875rem/1.15 var(--titre); color: var(--ink-2); } .at-dep select { min-height: 44px; max-width: 190px; padding: 7px 12px; border: 1px solid var(--border-2); border-radius: 12px; background: var(--surface-2); }
+.at-aide { min-height: 1.5em; margin: 12px 0 0; font-size: .9375rem; line-height: 1.5; color: var(--ink-2); }
+.at-reglages { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--border-2); border-radius: 20px; background: var(--surface); } .at-champ { display: block; min-width: 0; } .at-champ > span { display: block; margin-bottom: 7px; font: 600 .9375rem/1.1 var(--titre); color: var(--ink-2); } .at-champ input { width: 100%; min-height: 46px; padding: 9px 13px; border: 1.5px solid var(--border-2); border-radius: 12px; background: var(--surface-2); color: var(--fort); font: 500 1rem/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; } .at-champ input:focus { outline: none; border-color: var(--a); } .at-champ input::placeholder { color: var(--muted); } :root:not([data-theme="light"]) .at-champ input { color-scheme: dark; }
+.at-puces { display: flex; flex-wrap: wrap; gap: 7px; } .at-puces button { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 12px 6px 9px; border: 1.5px solid var(--border-2); border-radius: 11px; background: var(--surface-2); font: 600 .875rem/1.1 var(--titre); color: var(--ink); } .at-puces svg { width: 19px; height: 19px; } .at-puces button[aria-pressed="true"] { border-color: var(--a); color: var(--fort); background: color-mix(in srgb, var(--a) 18%, var(--surface-2)); } .at-puces button[aria-pressed="true"] svg { stroke: var(--a); }
+.at-bascules { display: flex; flex-wrap: wrap; gap: 8px 18px; } .at-bascule { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 0; border: 0; background: none; font: 600 .9375rem/1 var(--titre); color: var(--ink); } .at-bascule i { position: relative; width: 42px; height: 25px; border-radius: 99px; background: var(--surface-3); border: 1px solid var(--border-2); transition: background .15s; } .at-bascule i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 17px; height: 17px; border-radius: 50%; background: var(--ink-2); transition: transform .15s; } .at-bascule[aria-pressed="true"] i { background: var(--a); } .at-bascule[aria-pressed="true"] i::after { transform: translateX(17px); background: #05080F; } :root[data-theme="light"] .at-bascule[aria-pressed="true"] i::after { background: #fff; }
+.at-reglages .seg { display: flex; --o: var(--a); } .at-reglages .seg button { flex: 1; padding: 6px 8px; } .at .seg button[aria-pressed="true"] { color: #05080F; } :root[data-theme="light"] .at .seg button[aria-pressed="true"] { color: #fff; }
+.at-creer { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 54px; padding: 10px 18px; border: 0; border-radius: 15px; background: var(--a, #FFE53B); color: #05080F; font: 700 1.125rem/1.1 var(--titre); text-align: center; text-decoration: none; cursor: pointer; box-shadow: 0 0 calc(28px * var(--lueur)) -6px var(--a, #FFE53B); } :root[data-theme="light"] .at-creer { color: #fff; } .at-creer svg { width: 23px; height: 23px; stroke-width: 2.4; } .at-creer:hover { filter: brightness(1.08); } .at-creer:disabled { opacity: .6; } .at-creer.sec { background: var(--surface-2); color: var(--fort); border: 1.5px solid var(--border-2); box-shadow: none; }
+.at-note, .at-source { margin: 0; font-size: .875rem; line-height: 1.5; color: var(--ink-2); } .at-source { margin-top: 22px; color: var(--muted); }
+dialog.at-dialogue { width: min(620px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 22px; background: var(--surface); color: var(--ink); } dialog.at-dialogue.large { width: min(960px, calc(100vw - 24px)); } dialog.at-dialogue::backdrop { background: rgba(2, 4, 9, .78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); } .at-boite { display: flex; flex-direction: column; max-height: calc(100dvh - 24px); padding: 18px 20px 20px; } .at-tete { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; } .at-tete h2 { margin: 0; font: 700 1.375rem/1.2 var(--titre); color: var(--fort); } .at-fermer { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--border-2); border-radius: 50%; background: var(--surface-2); cursor: pointer; } .at-fermer svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; } .at-image { min-height: 0; overflow: auto; border-radius: 14px; background: #04070E; text-align: center; } .at-image img { display: block; width: auto; max-width: 100%; max-height: calc(100dvh - 210px); margin: 0 auto; } .at-sorties { display: flex; gap: 10px; margin-top: 16px; } .at-sorties .at-creer { flex: 1; min-height: 50px; font-size: 1rem; } .at-sorties [hidden] { display: none; }
+@media (max-width: 1020px) { .at-poste { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  .wrap { padding: 0 10px; } header.wrap { padding-top: 12px; padding-bottom: 18px; } .barre-haut { margin-bottom: 20px; } .lede { font-size: 1rem; }
+  .at-outils { gap: 8px; margin-bottom: 12px; } .at-outil { flex-direction: column; gap: 7px; min-height: 0; padding: 11px 6px 12px; text-align: center; border-radius: 15px; } .at-outil i { width: 38px; height: 38px; border-radius: 11px; } .at-outil b { font-size: .875rem; } .at-outil small { display: none; }
+  .at-ecran { border-radius: 16px; height: min(97vw, calc(100dvh - 290px)); min-height: 300px; } .at-enseigne { left: 9px; top: 9px; padding: 7px 10px 8px; border-width: 1.5px; } .at-enseigne { gap: 8px; } .at-enseigne svg { width: 25px; height: 25px; } .at-enseigne b { font-size: .875rem; } .at-enseigne i { font-size: .6563rem; margin-top: 4px; } .at-zoom { right: 9px; top: 9px; }
+  .at-palette { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 12px; } .at-palette.sept { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; } .at-saison { gap: 8px; margin-bottom: 12px; } .at-saison .seg { width: 100%; } .at-saison .seg button { flex: 1; padding: 6px 8px; } .at-palette button { min-height: 46px; } .at-barre { gap: 11px; margin-top: 13px; } .at-modes { width: 100%; gap: 6px; } .at-modes button { flex: 1 1 auto; flex-direction: column; gap: 5px; min-width: 0; min-height: 60px; padding: 8px 4px; font-size: .75rem; } .at-taille { flex: 1 1 100%; max-width: none; } .at-actions { width: 100%; margin: 0; } .at-actions button { flex: 1; min-width: 0; padding: 8px 6px; font-size: .875rem; } .at-dep { width: 100%; justify-content: space-between; } .at-dep select { max-width: 56%; }
+  .at-reglages { padding: 16px; border-radius: 17px; } dialog.at-dialogue { width: calc(100vw - 16px); } .at-boite { padding: 14px; } .at-image img { max-height: calc(100dvh - 250px); } .at-sorties { flex-wrap: wrap; } .at-sorties .at-creer { flex: 1 1 40%; }
+}
+.at-ecran.ea .at-enseigne { top: auto; bottom: 14px; } .at-ecran.ea .at-lieu { bottom: auto; top: 14px; }
+@media (min-width: 1021px) { .at-ecran.ea { height: clamp(420px, calc(100dvh - 296px), 740px); } }
+@media (max-width: 720px) { .at-ecran.ea { height: min(80vw, calc(100dvh - 300px)); min-height: 250px; } .at-ecran.ea .at-enseigne { bottom: 9px; } .at-ecran.ea .at-lieu { top: 9px; left: 9px; } .at-modes.sept { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .at-ecran.ea .at-zoom { top: auto; bottom: 9px; flex-direction: row; } }
+@media (min-width: 721px) and (max-width: 900px) { .at-palette.sept button { font-size: .9063rem; } }
+.at-deux { display: grid; grid-template-columns: minmax(0, 1fr) 116px; gap: 8px; } .at-deux select { width: 100%; min-width: 0; min-height: 46px; padding: 8px 10px; border: 1.5px solid var(--border-2); border-radius: 12px; background: var(--surface-2); color: var(--fort); font: 500 1rem/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; } .at-deux select:focus { outline: none; border-color: var(--a); }
+.at-attention { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 1.5px solid #35D3FF; border-radius: 14px; background: color-mix(in srgb, #35D3FF 9%, var(--surface)); box-shadow: 0 0 calc(18px * var(--lueur)) -6px #12B8FF; } .at-attention[hidden], .at-note[hidden] { display: none; } .at-attention svg { flex: none; width: 30px; height: 30px; stroke: #FFD21C; filter: drop-shadow(0 0 calc(6px * var(--lueur)) #FFB000); } :root[data-theme="light"] .at-attention svg { stroke: #B26A00; } .at-attention p { margin: 0; font-size: .9063rem; line-height: 1.5; color: var(--ink); } .at-attention b { display: block; margin-bottom: 3px; font: 700 1rem/1.2 var(--titre); color: var(--fort); }
+@media (max-width: 345px) { .at-outil b { font-size: .75rem; } .at-outils { gap: 6px; } .at-outil { padding-left: 3px; padding-right: 3px; } }
+@media (max-width: 720px) { .at-enseigne { top: auto; bottom: 9px; } .at-lieu { left: 9px; top: 9px; bottom: auto; } }
+.at-palette.sept { gap: 3px; } .at-palette.sept button, .at-palette.seize button { border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); } .at-palette.sept button[aria-pressed="true"], .at-palette.seize button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--page), 0 0 0 5px var(--fort), 0 0 calc(26px * var(--lueur)) 2px var(--k); } .at-palette.seize { grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 4px; } .at-palette.seize button { padding: 6px 1px; font-size: .9375rem; }
+.at-phen { margin-top: 16px; } .at-phen .at-puces { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; } .at-phen .at-puces button { flex-direction: column; justify-content: center; gap: 5px; min-width: 0; min-height: 62px; padding: 8px 4px; background: var(--surface); text-align: center; } .at-phen .at-puces svg { width: 23px; height: 23px; } .at-phen .at-puces button[aria-pressed="true"] svg { filter: drop-shadow(0 0 calc(6px * var(--lueur)) var(--a)); }
+@media (max-width: 900px) { .at-palette.seize { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .at-palette.sept { gap: 4px; } .at-palette.seize { gap: 4px; } .at-palette button { padding-left: 1px; padding-right: 1px; } .at-phen .at-puces { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .at-phen .at-puces button { gap: 4px; min-height: 58px; padding: 7px 3px; font-size: .75rem; line-height: 1.1; } }
+@media (max-width: 720px) { .at-palette.seize button { font-size: .875rem; letter-spacing: -.01em; } }
+@media (max-width: 345px) { .at-palette.seize button, .at-palette.sept button { font-size: .8125rem; } .at-saison .seg button { padding: 6px 4px; font-size: .875rem; } }
+</style>
+</head>
+<body>
+<a class="evitement" href="#atelier">Aller à l'atelier</a>
+<header class="wrap">
+  <div class="barre-haut">
+    <a class="marque" href="./" aria-label="Hiver Scope, accueil"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="hs-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--hs-1)"/><stop offset=".36" stop-color="var(--hs-2)"/><stop offset=".68" stop-color="var(--hs-3)"/><stop offset="1" stop-color="var(--hs-4)"/></linearGradient></defs><g fill="none" stroke="url(#hs-grad)" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17.500" stroke-width="3.200"/><path stroke-width="3.200" d="M24.010 2.500V9M24.010 39v6.500M2.500 24.010H9M39 24.010h6.500"/><path stroke-width="2.600" d="M24.010 14.500v19M15.800 19.250l16.400 9.500M32.200 19.250l-16.400 9.500M21.600 16.600l2.400 2.300 2.400-2.300M21.600 31.400l2.400-2.300 2.400 2.300"/></g></svg><span>Hiver <b>Scope</b></span></a>
+    <nav class="site-nav" aria-label="Pages de Hiver Scope">
+      <a class="page hiver" href="./"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8M9.6 4.2L12 6.4l2.4-2.2M9.6 19.8L12 17.6l2.4 2.2"/></svg></i><span><b>Le climat hivernal</b><small>Normales, records, vagues de froid</small></span></a>
+      <a class="page circ" href="circulation.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h11a3 3 0 1 0-3-3M3 14.5h15a2.8 2.8 0 1 1-2.8 2.8M3 12h6"/></svg></i><span><b>Circulation atmosphérique</b><small>Les 7 régimes de temps en hiver</small></span></a>
+      <a class="page atelier" href="atelier.html" aria-current="page"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c3 0 4.500-1.300 4.500-3.500A2.500 2.500 0 0 0 4 16.500c0 1.500-.500 2.500-2 3.500zM9 14.500L19.500 4a1.400 1.400 0 0 1 2 2L11 16.500"/></svg></i><span><b>Atelier de cartes</b><small>Dessine vigilance, froid et neige</small></span></a>
+    </nav>
+    <button type="button" class="theme" id="theme">
+      <svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></svg>
+      <svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/></svg>
+      <span id="theme-texte">Thème clair</span>
+    </button>
+  </div>
+  <h1>L'atelier <span class="grad">de cartes</span></h1>
+  <p class="lede">Choisis un outil, dessine au doigt ou à la souris, puis enregistre ton image. Rien n'est envoyé : tout reste sur ton appareil.</p>
+</header>
+
+<main class="wrap at" id="atelier" tabindex="-1" data-outil="vigi">
+  <div class="at-outils" id="outils" role="group" aria-label="Type de carte"></div>
+
+  <div class="at-saison" id="saison" hidden>
+    <div class="seg" id="s-dom" role="group" aria-label="Domaine"></div>
+    <div class="seg" id="s-par" role="group" aria-label="Paramètre"></div>
+  </div>
+
+  <div class="at-poste">
+    <section class="at-scene" aria-label="Carte à dessiner">
+      <div class="at-ecran" id="ecran">
+        <canvas id="carte" role="img" aria-label="Carte de France à colorier"></canvas>
+        <p class="at-enseigne" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L22 20.500H2zM12 10v5M12 17.900v.100"/></svg><span><b>Non officiel</b><i>non affilié à Météo-France</i></span></p>
+        <p class="at-lieu" id="lieu" hidden></p>
+        <div class="at-zoom" role="group" aria-label="Zoom"><button type="button" id="z-plus" aria-label="Agrandir">+</button><button type="button" id="z-moins" aria-label="Réduire">−</button><button type="button" id="z-tout" aria-label="Voir toute la France" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
+      </div>
+
+      <p class="at-unite" id="unite" hidden></p>
+      <div class="at-palette" id="palette" role="group" aria-label="Couleur"></div>
+
+      <div class="at-champ at-phen" id="bloc-phen"><span id="l-phen">Phénomène (son logo se pose sur la carte)</span><div class="at-puces" id="phen" role="group" aria-labelledby="l-phen"></div></div>
+
+      <div class="at-barre">
+        <div class="at-modes" id="modes" role="group" aria-label="Façon de dessiner"></div>
+        <label class="at-taille" id="bloc-taille"><span>Taille</span><input type="range" id="taille" min="14" max="260" step="2" value="90" aria-label="Taille du pinceau"><i aria-hidden="true"><b id="rond"></b></i></label>
+        <label class="at-dep" id="bloc-dep" hidden><span>Ou choisis-le par son nom</span><select id="choix-dep"></select></label>
+        <div class="at-actions"><button type="button" id="annuler" aria-label="Annuler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11H9"/></svg><span>Annuler</span></button><button type="button" id="refaire" aria-label="Refaire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l4 4-4 4M20 9H10a5.500 5.500 0 0 0 0 11h5"/></svg><span>Refaire</span></button><button type="button" id="vider"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13"/></svg><span>Tout effacer</span></button></div>
+      </div>
+      <p class="at-aide" id="aide"></p>
+    </section>
+
+    <aside class="at-reglages" aria-label="Texte et image">
+      <label class="at-champ"><span>Titre</span><input type="text" id="titre-carte" maxlength="46" autocomplete="off"></label>
+      <label class="at-champ" id="bloc-jour"><span>Pour quel jour</span><input type="date" id="jour-carte"></label>
+      <div class="at-champ" id="bloc-periode" hidden><span id="l-per">Saison ou mois, et année</span><div class="at-deux" role="group" aria-labelledby="l-per"><select id="periode" aria-label="Saison ou mois"></select><select id="annee" aria-label="Année"></select></div></div>
+      <label class="at-champ"><span id="l-prec">Précision</span><input type="text" id="precision" maxlength="60" autocomplete="off"></label>
+      <label class="at-champ"><span>Signature</span><input type="text" id="signature" maxlength="28" autocomplete="off" placeholder="ton pseudo (facultatif)"></label>
+      <div class="at-bascules"><button type="button" class="at-bascule" id="b-villes" aria-pressed="true"><i aria-hidden="true"></i>Villes</button><button type="button" class="at-bascule" id="b-chiffres" aria-pressed="true"><i aria-hidden="true"></i>Pourcentages</button></div>
+      <div class="at-champ"><span id="l-format">Format de l'image</span><div class="seg" id="format" role="group" aria-labelledby="l-format"><button type="button" data-v="4x5">Vertical 4:5</button><button type="button" data-v="16x9">Horizontal 16:9</button></div></div>
+      <button type="button" class="at-creer" id="creer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 19.500h14"/></svg>Créer l'image</button>
+      <div class="at-attention" id="attention" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L22 20.500H2zM12 10v5M12 17.900v.100"/></svg><p><b>Carte non officielle</b>Elle ne remplace ni une prévision, ni une alerte. Pour t'informer et te protéger, réfère-toi toujours à Météo-France : <a href="https://meteofrance.com/" target="_blank" rel="noopener">meteofrance.com</a> et <a href="https://vigilance.meteofrance.fr/" target="_blank" rel="noopener">vigilance.meteofrance.fr</a>.</p></div>
+      <p class="at-note" id="avis" hidden>Cette carte est ton avis, dessiné à la main, pas une prévision officielle.</p>
+    </aside>
+  </div>
+  <p class="at-source">Contours simplifiés : IGN Admin Express pour les départements (France métropolitaine et Corse), Natural Earth pour l'Euro-Atlantique.</p>
+</main>
+
+<dialog class="at-dialogue" id="apercu" aria-labelledby="h-apercu">
+  <div class="at-boite">
+    <div class="at-tete"><h2 id="h-apercu">Ton image est prête</h2><button type="button" class="at-fermer" id="fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="at-image"><img id="image" alt=""></div>
+    <div class="at-sorties"><a class="at-creer" id="telecharger" download>Télécharger</a><button type="button" class="at-creer sec" id="partager" hidden>Partager</button><button type="button" class="at-creer sec" id="copier" hidden>Copier</button></div>
+  </div>
+</dialog>
+<div class="lecteur" id="annonce" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  const GEO={w:2236,h:2121,a:['1426,1090,23,-76,18,6,22,-6,17,13','1506,1027,11,21,26,18,16,-17,13,18,27,-6,24,-31','1623,1030,16,10,-10,19,-18,16,-3,19','1608,1094,-19,6,1,38','1590,1138,-6,43,-11,8,-12,22','1561,1211,-9,-17,-35,-41,-13,21,-12,4,-14,-9','1478,1169,-28,2,-6,-20,-21,-16,-1,-26,4,-19','1304,374,-18,0,-11,10,-30,11,3,24,-6,12,5,24,-4,17,-20,26','1223,498,-46,-36,-1,-19,-14,-4','1162,439,5,-18,-15,-3,13,-36,6,-38,-2,-36','1169,308,-5,-36,13,-32','1177,240,26,-5,19,3,8,-7,24,-4,54,21,7,-2','1315,246,14,5','1329,251,3,12,-6,27,3,12,-28,25,3,47','1156,955,3,9,26,16,33,-6,9,11,21,-20','1248,965,17,40,23,19,17,3,-2,33,-13,10','1290,1070,-20,8,9,34,1,22,-21,13','1259,1147,-15,-18,-17,0,-18,-9,-38,-4,-23,-12,-21,-28,-5,12,-14,4,-12,13,-11,-5','1085,1100,-14,-31,-23,-10,-6,-21','1042,1038,10,-20,40,-8,-5,-12,25,-31,13,2,20,-16,11,2','1579,1527,20,-6,24,-42,17,-12,43,-7,47,4,7,-22,41,-27','1778,1415,-5,22,-9,7,7,37','1771,1481,-25,26,-5,17,26,39,0,17,-21,10,-9,19','1737,1609,-35,2,-5,12,-28,-12,-28,24,-21,-8,-24,1','1596,1628,-17,-20,-9,-20,-15,-6,5,-18,-8,-20','1552,1544,12,-17,15,0','1579,1527,0,-19,-10,-12,-20,-1,-12,-19,9,-15,20,5,-2,-17,7,-15,23,-11,2,-12','1596,1411,18,-11,4,-11,28,-14,35,0,0,-20,-9,-13,-16,-1,8,-26','1664,1315,22,14,28,-15,8,3','1722,1317,8,19,11,0,2,25,19,11,23,2,-1,10,14,25,-20,6','1771,1481,21,27,24,5,21,13,23,4,38,-10,9,15,-9,25,-23,26,6,16,-18,15,-41,19,-15,24,-13,1,-6,15','1788,1676,-8,-4,3,-22,-18,-6,-8,-24,-20,-11','1385,1299,18,-4,2,-12,21,-13','1426,1270,8,15','1434,1285,7,65,9,15,-20,36,3,29,-13,20,2,23,-7,27','1415,1500,0,13','1415,1513,-24,-15,-26,1,-12,17,-19,-11,-14,0,2,-20,-11,-12','1311,1473,-21,-48,-2,-15','1288,1410,27,-21,20,-8,29,-45,15,-13,6,-24','1329,251,30,4,33,-14,4,-23,21,-1,-8,32,14,11,-4,26,15,-2,24,18,21,3,19,17','1498,322,-12,14,-21,0,-15,14,7,25,-10,12,3,11,-14,11','1436,409,-39,-4,-16,-8,-16,5,-24,-11,-8,-12,-29,-5','939,1736,8,20,34,15,5,19,0,36,-20,12,14,18,17,-4,18,20','1015,1872,-28,1,-4,9,-31,9','952,1891,-16,-11,-23,-7,-17,11,-19,-27,-27,2,-14,-16,-25,-2,-10,-8','801,1833,-5,-21,29,-18,-2,-14,13,-17,24,6,6,-16,12,1,6,-29,12,14,11,-8,24,8,8,-3','1213,600,-4,-19,12,-20,12,-12','1233,549,12,18,35,0,7,-15,24,-22,33,-3,2,22,31,19,21,-1','1398,567,-2,14,7,16,22,12,4,31,-6,22,-14,-4,-3,22','1406,680,-18,-1,-3,13,-38,2,-2,9','1345,703,-19,-8,-8,8,-32,-2,-24,-52,-11,7,-8,-29,-17,-22,-13,-5','939,1736,34,-32,22,-3','995,1701,12,9,26,-13,21,8,27,-1','1081,1704,-3,19,9,9,28,9,18,-16,58,26','1191,1751,-17,19,-15,37,0,27','1159,1834,-29,-17,-21,18,-39,-4,-28,3,4,24,-31,14','1026,1439,13,-11,23,6,20,-19,7,-26,18,-19,22,17,20,46','1149,1433,16,19,-3,12,12,17,-3,15,6,26,35,16','1212,1538,-8,20,20,13,-15,24','1209,1595,-13,4,-10,19,-24,-4,0,31,-20,-1','1142,1644,-21,-15,-20,4,-19,-22,-16,-46,-29,-21,-29,-12,-18,10','990,1542,-13,-14,-3,-29','974,1499,-7,-30,35,-23,14,3,10,-10','1431,1590,37,11,14,18,22,11,22,0,19,11,28,4,23,-15','1596,1630,-9,18,5,21,-5,33,0,49','1587,1751,-12,4,-11,-11,-26,-6,-3,-15,-11,-10,-12,7,-30,1,-18,-23,-23,20,-32,-2,-12,-21,-46,0','1351,1695,2,-9,26,-14,12,-32,18,3,9,-26,-2,-14,15,-13','1477,1671,-1,19,12,15,11,-13,-7,-15,-15,-6','553,371,27,-8,16,9,59,8,27,13,34,-8,16,-15,28,-7','760,363,1,41,15,22,-7,18,3,26','772,470,-41,-2,-28,21,-18,4,-33,-10,-41,9,-23,14','588,506,-17,-8,-20,1,-9,-13,37,-33,6,-30,-27,-26,-5,-26','1026,1439,-8,-19,2,-25,-11,-13,-5,-24','1004,1358,6,-17,12,-6,3,-27,25,-27,4,-20,17,8,4,-22','1075,1247,26,10,6,12,22,-2,25,23,14,-14','1168,1276,2,15,15,1,24,68','1209,1360,-29,24,-21,13,-10,36','671,1129,12,-19,16,-8,20,1','719,1103,12,8,30,1,55,-13','816,1099,-2,18,17,9,2,11,-23,28,-27,25','783,1190,-21,21,1,14,-24,19,-18,20,3,14,-23,22,-19,2','682,1302,-18,-21,-27,-11,6,-17,-1,-26,-21,-30,-1,-19,21,-14,10,8,16,-17,-3,-17,7,-9','682,1302,-9,20','673,1322,-18,2,-37,-19,-6,-26,-42,-11','570,1268,-19,-40,-24,-26,-34,-23,0,-17,17,-4,15,-45,-20,-46,14,-10,-2,-11','517,1046,18,-9,12,10,14,-5,14,9','575,1051,18,37,39,16,13,0,26,25','492,1148,-20,-26,22,-5,-2,31','1042,1038,-18,-1','1024,1037,6,-13,-7,-16,4,-19,-18,-23,7,-57,-12,-11,-4,-18,-18,6,-16,-7,10,-19','976,860,46,-14,-6,-24,23,-11,-9,-24,7,-16','1037,771,20,8,11,-5,15,8,21,21,13,-10,16,1','1133,794,9,18,-9,20,16,20,15,68,-8,35','1004,1358,-24,0,-20,10,-20,-22,-18,-5,-15,6','907,1347,-9,-25,-15,-3,-9,-29,16,-23,-12,-15','878,1252,16,-5,21,-21,12,4,23,-19,27,-6,4,-7','981,1198,15,-11,26,3,4,8,23,4,24,-12','1073,1190,4,22,-2,35','1406,680,30,21,14,27,0,25,34,9,7,15,17,-7','1508,770,19,11,-14,12,19,43','1532,836,-18,50,-15,8,-5,15','1494,909,-27,6,-22,-1,-31,11,-15,-4,-11,-18,-23,-6,-30,-23','1335,874,-11,-18,-5,-23','1319,833,-7,-15,7,-21,32,-57,-6,-37','172,500,11,-1,2,-23,10,-12,18,8,27,-13,19,1,10,24,25,27,1,13,26,14,12,-10,37,-17,14,23,13,-5,16,9,9,7','422,545,-6,43,-51,43','365,631,-29,-7,-23,27,-2,-20,-16,0,-40,-23,-35,11,-10,-7,-33,-6','177,606,9,-21,-12,-24,11,-31,-11,-16,-2,-14','1085,1100,5,24,-12,30,-15,14,10,22','981,1198,-3,-22,-19,-14,-24,0,-8,-14,-2,-31,-12,-27,-12,-9,7,-29','908,1052,17,-17,18,9,28,-9,53,2','783,1190,17,6,11,25,32,-6,15,27,20,10','907,1347,-6,3,4,30,-22,17,2,12,-39,35','846,1444,-13,-14,-24,8,-1,-20,-27,3,-5,-7,-34,12,-18,-27','724,1399,-2,-23,-14,10,-34,-8,17,-48,-18,-8','1724,771,15,3,7,25','1746,799,-3,17,7,25,-14,18,-17,14,-15,24,-21,7,-8,49,-21,15,-22,30','1632,998,-14,-10,3,-19,16,-12,-1,-12,-31,-24,-2,-15,-35,-10,11,-26,-19,-26','1560,844,42,-15,41,-24,11,-18,70,-16','1552,1544,-19,-18,-21,-6,-32,-17,-39,18,-1,-16,-25,-5','1434,1285,29,-12,22,22,9,-1,1,36,50,18,-4,46,55,17','1453,1491,14,15,11,-19,-10,-9,-15,13','760,363,6,-2','766,361,27,-7,20,17,15,-3,21,7,0,11,19,10,16,-10,17,-1,6,-18,9,-6,49,12','965,373,9,24,-11,15','963,412,-15,34','948,446,-23,7,7,24','932,477,-7,15,-14,8,-7,15,-23,-2,-38,12,-13,9','830,534,-11,-26,-26,-21,-15,-1,-6,-16','932,477,11,19,-1,34,39,56,11,-1','992,585,9,21,2,17','1003,623,-20,44,-36,4,-16,18','931,689,-23,6,-24,-3,-15,-26,-13,-12,-25,6','831,660,-6,-20','825,640,-1,-33,24,-13,4,-27,-18,-13,-4,-20','177,606,-23,8,9,35,12,-1,13,12,7,19,-18,2','177,681,-4,19,-45,-11,-18,-15,-28,-2,-4,11,-27,-1,3,-14,-13,-29,-35,-13,-2,-9,52,-5,12,-18,-23,-11,4,-34,-23,9,-22,-10,-4,-9,7,-26,51,-18,13,-8,18,8,6,-8,54,2,23,11','2071,1903,48,15,28,19,36,37,4,38,29,-2','2216,2010,2,43,-11,14,-4,27,-9,10,0,17,-21,-5,-11,-15,-20,-4,-17,-11,-6,-18,19,-15,-32,-5,8,-24,-2,-22,-23,5,-8,-9,22,-21,-6,-11,-23,-12,-3,-18,21,-8,-21,-25','2071,1903,12,-8,0,-22,34,-28,21,-4,17,-22,36,-4,-7,-20,5,-26,17,-10,8,41,-5,28,15,22,4,41,7,22,1,40,-20,35,0,22','1415,1513,12,19,-2,18,13,8,9,17,-16,15','1351,1695,-10,-3,-12,-18','1329,1674,15,-22,-8,-18,-67,-52,-25,24,-18,-2,-17,-9','1212,1538,10,9,31,2,8,-13,19,11,24,-10,-7,-44,14,-20','801,1833,-24,-9,-11,17,6,17,-34,0','738,1858,-4,-6,5,-33,16,2,12,-18,-18,-32,-14,-8,19,-17,10,-23','764,1723,9,-3,17,-19,37,2,17,-26,17,-14,-18,-12,-3,-13,-18,-19','822,1619,33,-6,10,11,23,-10,31,-22','919,1592,6,23,17,21,5,14,26,34,22,17','764,1723,-44,-8,-9,-10,-16,3,-11,-33,-8,-1,-11,-19,-13,4','652,1659,-24,-2','628,1657,-2,-21,11,-12,1,-32,12,-13,32,8,1,-16','683,1571,18,-6,18,5,49,-16,11,11,11,-9','790,1556,13,15,-7,10,17,12,1,22,8,4','724,1399,-26,12,2,20,-27,23,3,32,-15,2,6,19,-17,9','650,1516,-21,6,-19,-4,2,-17,-54,-38,-18,6,-37,-28,-28,13','475,1454,1,-18,12,-24,17,5,4,-15,-18,-9,-12,7,21,-129,3,-39,18,-8,35,38,17,61,6,1,-9,-56','1081,1704,17,-9,-9,-23,6,-20,17,10,25,-9,5,-9','1329,1674,-31,9,-17,17,-22,10,-24,28,-14,-4,-30,17','422,545,-10,-22,9,-11,27,20,31,-3','479,529,9,31,16,8,17,-16,30,7','551,559,-3,17,5,24,-9,14,8,59,-20,6,-15,34','517,713,-1,7','516,720,-21,-12,-31,9,-10,14,-48,2,-19,12','387,745,-4,-12,10,-28,1,-24,-9,-15,-13,-4,-7,-31','908,1052,-36,-8','872,1044,-4,-27,-19,-8,-19,-20,-4,-27','826,962,18,-4,11,-47,20,-14,12,5,10,-18,1,-19','898,865,41,-19,37,14','826,962,-24,-36,-1,-16,-56,9,-4,-20,-16,-22,-20,-12','705,865,5,-26,12,-17,11,-31,3,-24','736,767,22,10,11,-15,25,-12','794,750,19,0,43,21,13,56,15,14,14,24','1561,1211,19,38,25,4,10,-17,34,21,2,16,-9,17,22,25','1426,1270,0,-21','1426,1249,18,-14,-10,-11,35,-16,14,-16,-5,-23','1506,1027,19,-43,-8,-28,-10,-10,-1,-17,-12,-20','1532,836,28,8','1632,998,-9,32','628,1657,-10,5,-24,-8,-18,10,-18,-5,-36,1,-16,9,-21,0,-7,-9,-20,9,-20,-1,-17,-8','421,1660,11,-20,30,-111,13,-75','650,1516,1,16,42,8,-10,31','794,750,-5,-4,30,-28,-3,-11,14,-11,-7,-21,8,-15','931,689,10,24,-7,24,25,8,4,17,29,-4,40,1,5,12','1290,1070,-1,13,22,10,35,-3,20,-9','1366,1081,7,11,-17,10,-9,20,18,47,0,34,24,22,17,0,5,18,15,6','1385,1299,-18,-5,-5,-22,-30,-5,-11,6,-29,1','1292,1274,0,-12,14,-19,-6,-13,-20,-17,-18,-37,-3,-29','1288,1410,-17,-17,-39,0,-11,-7,-12,-26','1168,1276,10,0,29,-16,66,16,19,-2','516,720,14,36,25,30,1,24,-53,7,18,35,-11,11,12,24','522,887,-18,-14,-17,12,0,17,-14,5,-1,-23,-12,3,7,29,-8,5,-42,-19,-21,-22','396,880,-26,-33,-2,-25,-18,8,-9,-10,-22,-3,-1,-22,12,-13','330,782,22,-2,33,-14,2,-21','1003,623,60,-7','1063,616,18,28,2,12,25,4,14,-10,20,1','1142,651,14,7,15,36,-18,17,3,21,-26,9,18,42','1148,783,-15,11','974,1499,-50,8,-31,17,-15,-3,-26,-19,-9,-14','843,1488,-12,-37,15,-7','843,1488,-18,4,0,19,-8,17,-18,11,-9,17','517,713,39,12,55,9,15,-11,19,7','645,730,21,13,7,13,28,1,21,14,14,-4','705,865,-24,21','681,886,-21,-10,-24,7,-25,1,-9,15,-26,-5,-16,7','560,901,-6,-8,-32,-6','588,506,11,30,-17,26','582,562,-31,-3','479,529,18,1,-18,-29,0,-21,6,-35,-3,-29,-15,-43,-13,-12,-5,-31,1,-31,-11,-18,45,21,30,-11,17,3,10,19,-12,15,24,43','1436,409,13,62,-17,13,-3,19,15,16,0,13','1444,532,-11,-1,-35,36','1233,549,-16,-9,4,-17,-6,-16,8,-9','1444,532,3,11,21,15,24,10,25,20','1517,588,9,18,24,36,-2,20,18,11,2,18,14,5','1582,696,-11,18,-16,6,0,31,-31,1,-16,18','582,562,15,15,15,-1,31,-14,11,5,30,-8,3,18,12,17','699,594,-15,9,0,30,-11,20,-15,14,4,20,-26,26,9,17','1510,349,28,-13,15,-3,18,14','1571,347,7,4,2,32,13,19,0,18,-13,13,4,12,24,18,32,13,-6,14,17,15,24,4,34,22,27,6,18,16','1754,553,6,4','1760,557,-20,9,-24,19,-17,-2,-12,-13,-18,14,-46,6,-9,10,-18,-1,-21,-11,6,-15,-21,-3','1560,570,-8,-14,9,-14,-9,-24,8,-23,-5,-18,14,-29,-13,-13,-7,-20,4,-19,-10,-30,-9,-5,-24,11,0,-23','1498,322,12,27','1560,570,-22,13,-21,5','330,782,-13,-16,-15,-4,-8,-15,-20,-7,-24,10,-20,-5,-11,-20,-17,-11,-17,2,-10,-20,2,-15','1571,347,11,1,2,9,39,-15,24,7,20,12,3,16,11,10,16,29,28,-14,33,20,21,0,21,-16,13,19,16,8','1829,433,-7,22,-19,-1,-18,6,-33,-20,-10,20,8,20,22,7,12,12,-8,18,3,23,-12,14,-13,-1','1148,783,19,-4,10,16,26,8,9,-6,42,13,17,12,8,-4,40,15','1335,874,-4,1,-10,6,-7,14,-5,32,9,9,-4,19,-40,21,-10,-12,-16,1','1177,240,-12,-9','1165,231,0,-15,12,-22,-26,-39,3,-21,-27,-8,-3,-19,-44,-5,-34,-36,-16,-39,-9,-9','1021,18,67,-18,13,62,11,0,13,21,12,5,18,-17,18,-2,17,38,2,18,13,8,33,-1,8,9,1,27,27,-4,26,1,26,19,-8,13,8,31,-11,18','1162,439,-14,9,-27,-3,-29,3','1092,448,-18,-13,-32,-4,-25,-13,-28,10,-20,-4,-6,-12','965,373,1,-67,10,-11','976,295,49,16,14,-3,44,17,7,7,49,-23,30,-1','825,640,-21,-16,-18,2,-7,-13,-15,-6,-3,-28,-27,-2,-17,18,-18,-1','1165,231,-31,2,-3,-7,-24,-4,-30,-11,-3,-19,-26,0,-27,5,-4,-12,-36,-24,-23,2','958,163,-12,-11,5,-31,-3,-36,6,-21,-3,-13,21,-18,49,-15','652,1659,8,16,-5,18,15,20,-9,16,-41,50,-12,27,2,15','610,1821,-13,10,-26,0,-21,-21,-11,-19,-32,1,-57,-28,-22,4,12,-46,-19,-9,-18,7,-23,-29,20,-5,21,-26','738,1858,-49,-9,-31,10,-48,-38','1159,1834,1,65,20,25,-14,2,-7,-10,-33,3,-44,22,-16,4,-7,-11,-30,-11,-16,3,-12,14,-17,0,-4,-15,-26,-14,-2,-20','1829,433,51,3,33,14,-13,33,-18,13,-18,27,-12,54,2,15,-21,49','1833,641,-17,-17,-42,-22','1774,602,-12,-5,-5,-20,3,-20','1833,641,0,20,8,13,-8,20,-5,40,13,28,-29,33,-20,4,-19,-17','1773,782,-20,-52,-23,-9,-3,-8','1727,713,13,-40,9,-6,6,-26,19,-39','1366,1081,2,-17,28,6,10,-8,20,28','1582,696,8,-12,29,-11,16,19,19,-7,17,15,19,-12,34,28','1724,716,-9,14,9,41','1590,1138,14,29,21,14,15,-6,16,16,13,-2,21,-44,13,13,17,5,9,17,14,-13','1743,1167,1,12,20,16,11,1,1,30,30,20,-10,18,5,16,-27,12,-17,19,-14,-6,-21,12','1608,1094,34,-7,15,-14,-7,-13,5,-16,18,1,23,-13,27,-4,23,26,-8,19,2,16,32,27,6,17,-15,17,-19,4,-1,13','1066,499,-12,7','1054,506,-2,-19','1052,487,14,12','766,361,-32,-7,-6,-16,18,-37,19,-8,37,-22,65,-13,27,-13,26,-19','920,226,42,34,14,35','1213,600,-24,7,-30,0,-1,20,-16,24','1063,616,18,-19,-3,-26,11,-37','1089,534,3,-26','1092,508,-2,-41,-4,-4','1086,463,6,-15','948,446,17,8,16,-7,28,18,9,-4,18,15,-2,9','1034,485,-7,21,11,9','1038,515,-11,4,-20,25,0,19,-15,22','575,1051,23,-12,-2,-31,3,-27,-29,-70,-10,-10','681,886,18,48,-8,9,2,21,-6,12,9,17,-9,13,1,26,14,24,17,47','920,226,31,-42,-6,-21,13,0','919,1592,16,-20,2,-23,17,2,25,-12,11,3','1788,1676,-6,12,-25,6,-11,32,3,13,-28,13,-47,10,-13,9,-20,-5,-28,13,-8,-18,-18,-10','1596,1630,0,-2','517,1046,-13,10,-24,-20,-15,1,-5,-13,-16,-4,-30,-21,-5,-25,-12,-19,-29,-30,0,-16,28,-29','872,1044,-20,4,-10,18,-14,-2,-12,35','1727,713,-3,3','1773,782,-21,4,-6,13','1038,515,14,5','1052,520,27,4,10,10','1054,506,-2,14','1034,485,14,-9','1048,476,4,11','1048,476,24,-1,14,-12','1092,508,-16,-12,-10,3'],d:[["01","Ain",[[0,1,2,3,4,5,6]]],["02","Aisne",[[7,8,9,10,11,12,13]]],["03","Allier",[[14,15,16,17,18,19]]],["04","Alpes-de-Haute-Provence",[[20,21,22,23,24,25]]],["05","Hautes-Alpes",[[-21,26,27,28,29]]],["06","Alpes-Maritimes",[[-23,30,31]]],["07","Ardèche",[[32,33,34,35,36,37,38]]],["08","Ardennes",[[-14,39,40,41]]],["09","Ariège",[[42,43,44,45]]],["10","Aube",[[46,47,48,49,50]]],["11","Aude",[[-43,51,52,53,54,55]]],["12","Aveyron",[[56,57,58,59,60,61,62]]],["13","Bouches-du-Rhône",[[63,64,65,66],[67]]],["14","Calvados",[[68,69,70,71]]],["15","Cantal",[[-57,72,73,74,75,76]]],["16","Charente",[[77,78,79,80,81]]],["17","Charente-Maritime",[[-82,82,83,84,85,86],[87]]],["18","Cher",[[-20,88,89,90,91,92]]],["19","Corrèze",[[-74,93,94,95,96,97]]],["21","Côte-d'Or",[[-50,98,99,100,101,102,103]]],["22","Côtes-d'Armor",[[104,105,106,107]]],["23","Creuse",[[-19,108,-97,109,110,-89]]],["24","Dordogne",[[-81,111,-95,112,113,114,-83]]],["25","Doubs",[[115,116,117,118]]],["26","Drôme",[[-26,119,-35,120,-27],[121]]],["27","Eure",[[-70,122,123,124,125,126,127,128]]],["28","Eure-et-Loir",[[-128,129,130,131,132,133,134]]],["29","Finistère",[[-108,135,136]]],["2A","Corse-du-Sud",[[137,138]]],["2B","Haute-Corse",[[-138,139]]],["30","Gard",[[-37,140,-67,141,142,-59,143]]],["31","Haute-Garonne",[[-46,144,145,146,147,148,-52]]],["32","Gers",[[-147,149,150,151,152,153]]],["33","Gironde",[[-84,-115,154,155,156]]],["34","Hérault",[[-54,157,-60,-143,158]]],["35","Ille-et-Vilaine",[[-106,159,160,161,162,163,164]]],["36","Indre",[[-90,-111,165,166,167,168]]],["37","Indre-et-Loire",[[-168,169,170,171,172]]],["38","Isère",[[-6,173,-28,-121,-34,174,175]]],["39","Jura",[[-2,176,-101,177,-118,178]]],["40","Landes",[[-152,179,180,-156,181]]],["41","Loir-et-Cher",[[-91,-169,-173,182,-133,183]]],["42","Loire",[[-17,184,185,-175,-33,186,187]]],["43","Haute-Loire",[[-39,188,-76,189,-187]]],["44","Loire-Atlantique",[[-164,190,191,192,193]]],["45","Loiret",[[-92,-184,-132,194,195,196,197]]],["46","Lot",[[-63,198,199,-113,-94,-73]]],["47","Lot-et-Garonne",[[-114,-200,200,-153,-182,-155]]],["48","Lozère",[[-38,-144,-58,-77,-189]]],["49","Maine-et-Loire",[[-163,201,202,-171,203,204,205,-191]]],["50","Manche",[[-72,206,207,-161,208]]],["51","Marne",[[-8,-42,209,210,-48,211]]],["52","Haute-Marne",[[-49,-211,212,213,214,-99]]],["53","Mayenne",[[-162,-208,215,216,-202]]],["54","Meurthe-et-Moselle",[[217,218,219,220,221]]],["55","Meuse",[[-41,222,-222,223,-213,-210]]],["56","Morbihan",[[-107,-165,-194,224,-136]]],["57","Moselle",[[-219,225,226]]],["58","Nièvre",[[-15,-93,-198,227,-103,228]]],["59","Nord",[[-12,229,230,231]]],["60","Oise",[[-10,232,233,-125,234,235]]],["61","Orne",[[-71,-129,-135,236,-216,-207]]],["62","Pas-de-Calais",[[-231,237,238]]],["63","Puy-de-Dôme",[[-18,-188,-190,-75,-98,-109]]],["64","Pyrénées-Atlantiques",[[-151,239,240,-180]]],["65","Hautes-Pyrénées",[[-146,241,-240,-150]]],["66","Pyrénées-Orientales",[[-44,-56,242]]],["67","Bas-Rhin",[[-220,-227,243,244,245]]],["68","Haut-Rhin",[[-245,246,247,248]]],["69","Rhône",[[-7,-176,-186,249]]],["70","Haute-Saône",[[-100,-215,250,251,-119,-178]]],["71","Saône-et-Loire",[[-1,-250,-185,-16,-229,-102,-177]]],["72","Sarthe",[[-134,-183,-172,-203,-217,-237]]],["73","Savoie",[[-5,252,253,-29,-174]]],["74","Haute-Savoie",[[-4,254,-253]]],["75","Paris",[[255,256,257]]],["76","Seine-Maritime",[[-124,258,259,-235]]],["77","Seine-et-Marne",[[-9,-212,-47,260,-196,261,262,263,264,-233]]],["78","Yvelines",[[-127,265,266,267,-130]]],["79","Deux-Sèvres",[[-78,-87,268,-205,269]]],["80","Somme",[[-11,-236,-260,270,-238,-230]]],["81","Tarn",[[-53,-149,271,-61,-158]]],["82","Tarn-et-Garonne",[[-62,-272,-148,-154,-201,-199]]],["83","Var",[[-24,-32,272,-65,273]]],["84","Vaucluse",[[-25,-274,-64,-141,-36,-120],[-122]]],["85","Vendée",[[-86,274,-192,-206,-269]]],["86","Vienne",[[-79,-270,-204,-170,-167,275]]],["87","Haute-Vienne",[[-80,-276,-166,-110,-96,-112]]],["88","Vosges",[[-214,-224,-221,-246,-249,276,-251]]],["89","Yonne",[[-51,-104,-228,-197,-261]]],["90","Territoire de Belfort",[[-116,-252,-277,-248,277]]],["91","Essonne",[[-131,-268,278,279,-262,-195]]],["92","Hauts-de-Seine",[[-257,280,-279,-267,281,282]]],["93","Seine-Saint-Denis",[[-258,-283,283,-264,284]]],["94","Val-de-Marne",[[-256,-285,-263,-280,-281]]],["95","Val-d'Oise",[[-126,-234,-265,-284,-282,-266]]]]};
+  const VILLES=[["Paris",1057,497],["Lyon",1437,1181],["Marseille",1537,1727],["Lille",1160,103],["Toulouse",900,1662],["Bordeaux",586,1377],["Strasbourg",1852,539],["Nantes",463,841],["Brest",45,548],["Nice",1839,1622],["Dijon",1460,834],["Rennes",456,641],["Ajaccio",2105,2004],["Limoges",882,1166],["Rouen",876,363],["Reims",1302,407],["Grenoble",1580,1305],["Clermont-Fd",1165,1181]];
+  const GEO_EA={w:2236,h:1789,a:['1824,1207,0,0','1374,961,-13,11,-6,0,-20,-10,-11,6,-6,-2,0,-11,15,-9,7,-14,-5,-13,-11,3,10,-14,21,-11,1,-11,-7,-14,-10,-11,0,-18,-10,8,-12,3,-13,-3,7,-24,-6,-7,-1,-13,-10,10,-1,16,-5,0,1,-24,2,-17,-9,0,3,-26,-6,-7,6,-30,6,-1,4,-10,31,-9,-2,12,-13,15,5,13,8,-6,26,-4,7,7,-5,24,-5,12,0,9,-9,11,22,3,12,10,13,27,14,7,15,12,-2,4,18,29,6,5,11,-1,14,4,5,9,-2,15,-4,10,-7,3,-3,17,17,-3,1,7,-24,20,-10,0,-12,5,-12,-2,-5,5,-23,9,-10,-2,-9,4,-2,12,-5,4,-9,-5,-13,6,-11,11,-3,-8,15,-21,0,-7,7,-9,24,-4,8,-17','1267,726,-2,14,-9,4,-5,-9,15,-13,1,4','1285,882,-9,2,-8,-11,-8,10,-10,-2,-7,-7,4,-10,7,-4,5,-12','1259,848,15,-8,8,1,17,24,-2,9,-8,9,-4,-1','2236,789,-5,7','2231,796,-9,4,-12,14,-16,3,-7,-14,-20,23,3,17,-1,12,-9,15,10,12','2170,882,-12,3,-6,11,-16,2','2136,898,3,-30,-7,-11,2,-7,18,-4,-9,-16,-8,1,-7,-9,-12,-1,-8,-14,-13,-1,-10,5,-21,0,-5,8,-7,4,-2,7','2050,830,-6,6,1,9,-13,12,-8,13,-10,-3,-8,6,-23,7,-5,8','1978,888,-23,-6','1955,882,-3,-27','1952,855,1,-5,-7,-11,1,-16,5,-24,4,-4,-5,-15,-17,-11,-4,-6','1930,763,5,-5,2,-15,16,-12,12,-7,19,-6,13,-2,16,-12,13,-6,4,-6,9,5,13,-14,4,-9,-2,-20,13,-12','2067,642,8,-7,-1,-9,20,-19,24,7,-2,8,11,8,11,-3,5,-5,8,1,13,13,21,-6,8,-8,8,-14,12,5,10,0,0,-8,13,-3','2236,602,0,187','2236,1140,-9,-5,3,-9,-16,-9,0,-11,-16,14,-7,-18,5,-21,12,-10,7,1,21,-17,0,85','2197,1011,12,11,23,-2,4,4,0,4,-19,9,-13,14,-1,12,-7,14,-4,19,-5,-5,7,-19,-16,11,-3,-2','2175,1081,2,-14,-4,-7,3,-10,-4,-6,-8,0','2164,1044,1,-11,14,-15,9,2,9,-9','1895,1519,4,19,4,7,-17,19,-15,29,8,13,1,9,-6,17,-9,9','1865,1641,-32,-59,-26,-10,-12,-17,-12,-3,-11,-18,-2,-9,15,-29,0,-18,-11,-22,-1,-19,-5,-4,6,-17','1774,1416,13,-14,14,-10,16,0,1,6,9,8,3,-7,12,-11,4,7,-5,16,-6,8,7,15,14,5,7,12,-4,15,-5,15,-11,16,6,12,20,6,10,-5,7,9,9,0','1688,1037,3,9','1691,1046,1,7,3,0','1695,1053,12,3,11,-4','1718,1052,3,11,-9,2,-1,9,-16,9,-2,18,-16,-11,-9,3,1,9,-24,10','1645,1112,-8,-6,-3,-9,-17,4,14,-38,12,-14','1643,1049,14,-5,7,-9,15,-1,9,3','1735,604,-2,7,6,16,-5,9,-6,-4,-4,-10,2,-13,9,-5','1584,624,3,-11,-6,-10,1,-11,6,-12,-3,-12,-13,-17,6,-4,-2,-12,-16,-8,-6,-20,-8,-9,-3,-15,-8,-8,-2,-12,2,-14,8,-9,10,-2,-5,-16,-8,-1,0,-29,-6,-19,-6,-9,10,-11,-4,-6,3,-25,-9,-11,2,-9,-2,-10,3,-10,9,1,-5,-22,23,-4,-4,-5,-2,-21','1552,231,26,8,11,-2,18,8,9,16,19,16,5,16,18,14','1658,307,-11,10,-12,3,4,8,-5,11,6,9,0,13,12,12,-2,9,2,12,-7,22,-5,2,0,10,-6,6,3,10,-7,6,5,8,-6,9,7,6,4,24,17,28,12,-2,16,6,11,7,4,6,-2,16,2,11,-10,16,-6,20,5,6,3,16,6,9,5,16,4,33,-21,12,-6,16,7,9,-17,14,-10,1,-3,-13,-12,-9,2,-6,-3,-13,-13,-6,-23,-23,-4,-9,-6,-3,-17,-28,3,-3','1599,1357,9,1,-8,16,-22,-6,13,-14,8,3','1442,1254,11,5,5,6,26,3,9,4,18,-4,0,-6,18,2,3,3','1532,1267,2,5,6,-3','1540,1269,9,3,15,-3,9,-6,7,-1','1580,1262,5,17,-5,8,-17,15,-4,8,-27,14,-7,10,-6,21,-10,17,-4,15,6,15,13,9,-15,15,-6,11,-1,22,-15,3,-11,14,-7,18,-15,1,-5,4,-14,1,-33,5,-8,9,-14,5,-4,11,-8,5,-13,-4,-16,-27,-12,-7,-15,2','1312,1499,-4,-15,8,-16,4,-2,-10,-14,1,-9,6,-8,-13,-21,-1,-6,12,-2,3,-11,-4,-7,6,-5,-6,-24,18,-21,-9,-4,-3,-10,-12,1,-9,5,-15,0,-6,3,-2,-12,-15,9','1261,1330,-4,-6,5,-7,-9,-11,-7,-13,1,-8,8,-6,9,-1,6,-9,15,-8,12,5,42,-4,31,3,23,-8,16,4,5,-4,14,2,14,-5','1955,882,-7,7,-9,-4,-21,12,1,10,-7,10,-22,16,2,8,-21,11,-17,-1','1854,951,-12,-10,0,-9','1842,932,0,-10,12,-8,5,-9,-2,-7,6,-12,5,-4','1868,882,4,3,8,-12,9,4,4,6,13,-16,21,-12,12,2,13,-2','1862,1008,-15,19,4,13,-6,7,5,8,-15,5,-19,11,-9,0','1807,1071,3,-4','1810,1067,-17,-20,5,-12','1798,1035,20,-4,8,-12,21,-11,1,-8','1848,1000,4,-2,10,10','2038,1012,-3,11,5,10,7,7,15,3,-2,13,-4,5,7,12,-1,7','2062,1080,-18,12','2044,1092,-3,-16,-9,2,-14,-7,-9,7,-3,10','2006,1088,-14,-4,-11,1,-13,-7','1968,1078,4,-9,-10,-6,7,-6,-13,-4,-4,-7,-1,-15,-7,5','1944,1036,-9,-23,-10,-12','1925,1001,11,-14,16,-7','1952,980,18,6,4,8,20,2,1,8,11,6,13,0,7,-11,4,9,8,4','1801,1137,-2,0,0,-2,2,0,0,2','2236,789,0,41,-12,4,6,-20,5,-14,-4,-4','2067,642,-8,-4,-12,-14,-9,-2,-2,-8,15,-7,4,-15,-13,-7,-14,6,-4,-8,-10,1,-14,-10,-9,0,-3,-10,-8,-5,-5,-10,-16,0,-9,14,-7,-6,-10,6,-15,2','1918,565,-9,-12,-11,-7,-8,-12,-13,-3','1877,531,-1,-14,-13,-10,-12,-17,0,-10,-6,-16','1845,464,-6,-7,12,-13,-1,-7,17,-8,-13,-4,-9,7,-10,-1,-5,-8,-11,11','1819,434,4,-49,-3,-47,-5,-12,-11,-6,-26,-2,-2,-14,-4,-6,-9,0,-9,-12,-11,-1,-14,-21,3,-5,-12,-10,-27,-15,-3,-3,-3,-24,-3,-5,-16,-5,-11,2,-9,-8,-7,-19','1641,172,-2,-11,4,-8,-4,-8,3,-10','1642,135,7,-8,13,-8,1,13,12,-8,5,1,23,-15,30,-4,16,2,5,-3,27,-3,8,-3,15,10,3,-2,10,12,4,16,-3,21,-6,11,-16,7,-22,14,-13,0,-18,9,-13,-1,-2,6,27,7,14,-3,11,3,8,17,14,7,12,12,10,0,3,-4,18,2,17,-6,1,-13,-9,-6,-10,6,-19,-5,-5,-13,9,-4,11,0,25,-9,-1,-10,-5,-9,-14,-3,-6,-7,-2,-18,2,-13,-4,-18,13,-8,12,-6,-9,-15,-15,-7,-9,2,-18,-23,-18,-10,7,-12,9,-6,22,3,4,3,-6,14,3,13,14,0,13,3,7,-8,1,-16,-15,-13,3,-15,-3,-14,386,0,0,602','1813,670,-2,14,11,-5,-4,-12','1818,667,18,-1,9,-5,9,4,8,16','1862,681,-48,25,-12,4','1802,710,-1,-19,9,-7,1,-14,2,0','2170,882,6,15,-9,10,0,21,9,18','2176,946,-12,5,-7,-2,-10,5,-11,0,-16,18,-4,13,-6,8,-25,10,-5,4,-24,10,-18,-5','1952,980,8,-5,9,-12,-1,-12,1,-23,-1,-15,2,-11,6,-5,2,-9','2050,830,9,-1,17,11,21,10,6,1,11,9,9,23,13,15','1312,1499,-12,7,-23,-2,-12,4,5,-15,-3,-19,1,-13,-3,-7,-17,-7,2,-22,6,-8,7,-21,-1,-3,4,-31,-8,-28,3,-4','1868,882,-12,-9,-13,0,-3,4,-21,-6,-6,14,-21,-11,-17,-1,-10,-3,-2,7','1763,877,-1,-16,-17,-16,0,-9,-9,-8,-1,-7,-14,-7,0,-17,-10,-13','1711,784,-3,-5,-1,-2,33,-29,3,-13,11,-11,18,-14,13,11,7,-1,10,-10','1862,681,13,-1,7,7','1882,687,24,25,6,12,-5,10,1,10,13,2,9,17','1584,624,-12,-1,-18,16,-11,29,-5,7,-12,9,-8,3,-9,-7,-5,2,-15,-6,-6,-6,4,-10,-5,-13,-6,9,-5,-2,-1,-15,-6,-6,-5,-26,-4,-5,-13,-34,4,-24,15,-17,1,-13,8,-8,8,-2,-1,-17,5,-6,14,-4,7,6,11,-6,-3,-6,-11,8,-7,-10,5,-24,6,-13,-2,-8,8,-14,-3,-6,1,-35,-5,-11,2,-11,4,-30,-4,-10,2,-12,7,-8,0,-18,5,-10,-2,-11,4,-5,-4,-11,6,-7,-1,-7,7,-10,12,-6,-4,-11,10,-14,9,6,2,-28,-4,-10,9,0,13,14,-3,-24,6,-13,20,-4,31,3,-5,19,8,6,9,-11','1641,172,-4,-3,-3,-13,-6,-4,-11,1,-11,-3,-4,10,-6,4,0,12,12,21,0,18,-16,2,-2,8,-12,5,-20,-12,-6,13','1574,949,-7,1,-1,-14,-8,-3,-24,-1,-5,5','1529,937,-15,1,12,-35,-1,-19,12,-14,2,-8,10,-7,15,-6,10,3','1574,852,2,10,1,14,4,15,-3,12,-15,10,8,9,-2,19,5,8','1529,937,-6,8,-13,-3','1510,942,19,-5','1474,1554,14,11,-1,5,6,15,6,30,7,15,16,13,-5,5,0,9,-36,5,-15,5,-2,8,-24,9,1,17,5,8,-9,3,-9,9,-20,11,-6,11,-8,9,-10,4,-23,4,-4,10,-15,-1,-28,20','1314,1789,-76,0,15,-20,5,-11,0,-13,-8,-9,1,-25,4,-10,10,-15,2,-17,19,-24,9,-7,22,-11,19,-14,14,-31,10,-38,16,-6,9,15,9,6,16,3,19,-8,14,0,6,-7,6,9,19,-2','2006,1088,-6,7,3,6','2003,1101,-10,2,-2,20,6,10','1997,1133,-17,-8,-12,-1','1968,1124,-3,-4','1965,1120,-6,-14,3,-23,6,-5','1678,1186,-2,1','1676,1187,1,-2,1,1','2062,1080,16,4,9,7,4,14','2091,1105,-7,12,-14,9,-4,12,-15,8','2051,1146,-7,1,-11,-8,-4,-9,-3,-13','2026,1117,7,-16,6,0,5,-9','1583,970,12,9,0,14','1595,993,-14,0','1581,993,-5,-13,7,-10','1818,667,-18,-23','1800,644,12,-22,31,-15,6,-1,10,-13,7,5,11,-4,19,4,7,0','1903,598,6,25,-4,6,7,22,-7,21,-23,15','1691,1046,4,7','1895,1519,26,3,15,-3,14,-10,30,-3,10,2,21,-3,7,6,11,15,8,6,14,0,20,-6,18,-3,28,-1,19,6,9,0,10,-5,10,-12,5,-14,0,-12,-12,-14,-5,-8,1,-16,4,-11,14,-21,10,-6,4,-7,15,-8,29,-3,6,10,0,388,-335,0','1901,1789,-3,-12,10,-11,-2,-11,-8,-15,1,-18,-10,-26,-3,-14,-12,-21,-15,-14,6,-6','1918,565,-2,17,-9,5,-4,11','1800,644,-14,-25,2,-9,-4,-11,0,-11,11,-13,18,7,6,6,8,0,7,-13,-1,-6,-12,-16','1821,553,9,-14,18,-3,15,4,5,-6,9,-3','2026,1117,-8,-11,-15,-5','1718,1052,14,-2,1,-6,14,-7,10,-2,8,6,33,-6','1810,1067,-15,-1,-2,6,-16,14,2,7,10,7,-3,11,9,16,10,5,25,5,7,6,17,21,7,4,22,9,10,1,19,-9,8,4,-5,7,6,6,32,0,12,3,15,1,13,5,8,7,0,12,-8,-1,-10,-9,-10,3,-11,-3,-6,5,-1,25,4,7,17,3,7,12,-9,9,-3,7,3,11,-5,8,-1,13,-9,5,-6,-8,3,-6,-1,-16,5,-4,-12,-18,-17,-18,-11,2,-11,-3,-1,-5,-9,-7,-7,4,-12,-3,-15,-10,-16,6,-15,-3,-34,-19,-15,-4,-16,-10,-17,-17,-5,-11,-7,-4,-22,-4,-14,1,-5,4,-7,19,-13,10','1679,1185,2,-13,-9,1,-14,-4,-3,-5,2,-9,-13,-12,10,-7,0,-6,-12,-12,3,-6','1951,1301,-4,18,0,13,12,13,-1,14,-18,3,-13,-7,-7,3,-32,-6,-6,2,-11,-6,5,-15,6,3,5,-8,16,1,21,-10,9,-9,18,-9','1763,1268,8,10,-1,12,3,6,6,33,-14,2,-2,13,-6,2,-9,-8,-9,-39,-11,-10,23,-29,12,8','1285,882,-3,6,6,13,6,23,-3,14,-6,14,-22,5,-2,5,-26,16,-10,4,-7,-6,-11,2,-7,-8,9,-10,6,-15,3,-15,-1,-11,-8,-5,-2,-22,-5,-9,7,-3,24,2,-4,-17,7,-8,2,-9,21,-10,0,10','1095,448,13,8,-2,9,18,10,0,13,-3,10,-10,8,-1,5,-8,7,-17,7,-10,8,-19,5,-2,7,-12,3,-25,-7,-16,-16,-3,3,-19,-1,2,-6,12,-6,-7,-23,-23,-6,18,-3,15,-15,-13,-5,-16,4,-4,-4,11,-19,21,-11,12,17,-2,19,6,2,11,-9,1,-11,24,-3,13,2,5,6,6,-8,10,1,-1,-9,9,-3,6,11','1925,1001,-8,11,-15,6,-11,-1,-22,-8,-7,-1','1848,1000,6,-9,-6,-13,3,-12,6,-4,-3,-11','2175,1081,-7,-1,-20,6,-5,9,-11,3,-3,11,-9,3,9,10,-3,9,-8,5,-21,0,7,16,14,9,11,19,-1,11,14,-3,16,4,8,-1,11,17,-16,-3,-9,7,5,11,10,2,-6,8,-11,4,17,16,-12,7,0,8,-17,-9,-1,12,-13,-7,-1,-9,-6,-7,-8,0,-9,-6,3,-13,6,-3,2,-7,22,-3,8,1,0,-9,-16,-1,-22,17,-11,3,-7,-8,-7,-2,-3,-7,-17,-4,-14,-9','2044,1197,6,-1,-2,-12,7,-9,-2,-13,3,-10,-5,-6','2091,1105,16,-12,7,-10,8,-5,25,-3,18,-17,-7,-8,6,-6','2141,1176,3,3,19,-3,3,10,-8,3,-18,-6,1,-7','2208,1120,9,7,-3,5,-15,2,-3,-5,12,-9','2206,1283,8,-7,7,6,15,-12,0,15,-8,1,-26,9,-3,-8,7,-4','1643,1049,-6,-16,0,-22,3,-14,-17,-1,-16,4,-12,-7','1583,970,4,-8,-6,-9,-7,-4','1574,852,-5,-3,2,-12,15,-5,13,1,-3,-12,6,0,-6,-25,-11,-10','1585,786,15,-2,7,-3','1607,781,18,9,15,4,11,5,6,-10,6,-3,5,-14,10,-1,11,6,6,-3,6,9,10,1','1763,877,-10,2,-15,15,0,2,-18,19,-2,11,7,2,1,8,9,8,35,13','1770,957,-5,10,1,6,-10,14,12,15,-8,3,-22,12,-8,9,-21,3,0,9,-16,-5,-5,4','1679,1185,-1,1','1676,1187,-4,4,-13,22,-9,7,-19,-1,-11,-5,-11,5,-16,-3,-18,19,-3,11,8,16','1540,1269,-8,-2','1442,1254,7,-7,0,-37,-3,-46,-5,-18,-17,-4,-8,-9,0,-9,-22,-14,-10,-5,-19,-3,-10,2,-8,-8,2,-6,-7,-10,15,-9,8,-1,11,-7,15,9,5,-4,24,-4,-4,-5,-2,-15,-10,-16,14,-3,5,10,23,0,9,-8,-4,-9,22,-15,5,-12,-2,-16,5,-11,13,-7','1494,957,5,9,11,-1,5,8,23,5,2,10,11,-4,7,6,17,6,6,-3','1739,1202,9,23,-2,29,-12,-3,-4,-6,-8,-22,0,-5,17,-16','1819,434,-8,6,-7,11,-12,11,-4,10,-17,21,-17,5,-9,-7,-21,2,-8,-10,-9,-23,-12,-10,-3,-8,-11,-11,-2,-6,2,-29,5,-23,1,-17,-3,-22,6,-13,-10,-14,-15,-2,-7,2','1821,553,-6,-17,-5,6,-7,1,-10,-7,-11,-17,7,-8,1,-9,16,-12,-2,-4,19,-9,7,-1,15,-8,0,-4','1779,546,13,-3,-3,14,-8,8,-7,-6,5,-13','1067,0,-10,27,8,-3,0,17,9,9,8,0,-2,16,-13,-7,-8,1,-6,6,0,16,11,3,4,16,0,14,-4,8,-7,-7,-6,9,9,4,6,18,-2,7,-19,5,-10,-8,-1,9,18,9,-2,13,-11,1,-8,5,-18,-7,17,19,-2,19,-4,10,-17,-17,-8,2,26,31,2,7,-1,35,-6,2,-17,-2,-7,-8,-3,-22,-13,-15,-1,14,-13,6,-12,-3,-14,16,6,4,16,0,2,10,12,-3,21,12,17,2,-20,16,-28,17,-3,5,-11,6,-39,6,-9,-3,-17,6,-12,-16,-5,5,1,9,-17,9,-23,27,-11,8,-18,6,-14,7,-22,1,-3,-5,-9,-1,-20,-5,3,10,-22,8,1,18,-13,4,-4,19,-11,4,-4,8,-26,17,-9,12,-2,11,-10,9,-16,24,-13,12,-10,11,-12,-5,-17,-20,2,-12,-5,-7,8,-15,-18,2,-14,-8,-6,-10,2,-9,-5,-5,0,-13,8,-23,-6,-14,7,-11,-1,-11,1,-25,6,-7,3,-15,-2,-7,14,-24,3,-18,-5,-3,9,-12,-3,-9,6,-8,15,-8,-3,-16,8,-7,7,-2,4,-10,13,-8,0,-4,10,-7,10,3,2,8,10,-2,24,-26,8,0,-3,-13,-11,-8,-3,-13,-7,-10,0,-10,7,-3,11,12,6,17,16,-13,-12,-24,8,-3,-4,-9,-18,0,-4,-11,16,-15,5,-11,11,-1,6,-6,-4,-10,9,-5,0,-13,9,-9,4,-15,8,-13,3,-11,333,0','659,176,4,9,-8,9,-20,-3,-3,-6,0,-17,8,-6,3,-7,8,-2,7,10,1,13','980,266,0,8,-12,7,-4,-4,-16,0,6,-15,8,3,15,-4,3,5','1585,786,-7,-18,-12,-3,-10,-36,2,-20,16,-11,4,-14,12,1,1,16,5,14,11,0,3,7,-8,7,1,12,-7,18,11,22','1650,727,-3,14,6,23,-8,-1,-5,-8,-7,1,-13,-15,6,-4,1,-8,12,-11,8,0,3,9','1615,747,9,16,-5,5,-11,-1,-6,-11,13,-9','1842,932,-14,-2,-8,6,-19,0,-8,3,-1,16,-15,6,-7,-4','1944,1036,-11,-4,-17,6,-4,4,-31,10,-3,9,-8,-3,-6,3,4,14,14,6,6,8,18,9,32,15,1,4','1939,1117,-24,-8,-26,2,-15,-4,-13,-8,1,-6,-12,-7,-6,-12,-15,-5,-3,22,-12,-7,-7,-13','1968,1124,-27,-6','1941,1118,24,2','0,636,6,4,10,13,3,17,-13,13,-6,-2,0,-45','0,280,12,0,19,-1,24,-17,14,-14,13,-23,3,-22,3,-13,8,-4,21,0,10,-7,7,4,8,-6,8,-14,6,-1,2,-15,15,-2,13,-5,3,-11,9,-10,8,-4,12,4,7,27,7,19,18,7,-4,34,0,12,-7,2,-3,13,9,17,-3,18,-9,5,-15,17,-14,12,3,4,-14,10,11,11,-3,13,-1,20,21,4,10,-3,5,3,13,-2,20,-16,18,-7,6,5,-11,38,-7,18,-1,9,-9,4,3,8,-3,15,3,8,-12,5,2,10,-2,17,-8,9,-9,-3,0,9,-6,21,6,1,-2,32,5,10,8,6,-3,12,9,6,7,19,-9,2,-8,-5,-14,3,-20,-5,-10,-4,-7,7,16,5,19,-1,24,10,-2,13,-10,3,-1,6,14,-2,7,4,3,10,-3,16,-6,5,-8,16,-6,13,-9,3,-28,2,-15,-9,-14,-6,-25,6,-27,3,-23,-15,-10,-4,-1,-7,-12,-14,-10,-6,-8,-9,-19,-17,-6,-7,-17,-10,-5,-7,-13,-1,0,-316','248,0,-1,14,-14,14,5,13,-7,14,-15,-4,-2,-24,7,-5,-4,-18,-9,3,-12,-4,-11,1,-7,-4,70,0','11,809,2,11,12,-9,15,10,-9,6,-12,1,-19,-11,0,-8,4,-7,30,-16,10,-1,-1,11,-17,14,-15,-1','235,716,-14,8,-7,7,-32,15,9,5,7,11,-11,10,2,7,6,2,-2,9,6,4,12,-2,11,10,5,7,-10,9,-9,15,16,8,-5,4,-11,1,-15,9,3,8,13,-6,7,3,-12,9,12,2,-6,11,-10,8,-6,8,-17,-4,6,-8,-14,-6,17,-12,4,-13,-2,-6,-13,9,-10,-3,-18,9,-11,-5,3,-7,9,2,12,-5,-12,-12,-5,-10,-16,-7,-26,-23,-17,-8,2,-12,30,-8,-3,-6,17,-10,5,5,4,-12,7,-2,37,-26,9,-2,14,-9,19,1,10,8','531,0,-9,11,7,3,5,19,-3,4,-16,-1,5,11,9,0,-3,10,-11,2,-12,-1,7,13,1,11,-17,-4,-15,10,7,15,1,9,-9,8,8,9,4,11,-8,17,7,12,-7,4,6,12,6,1,-2,16,-14,4,-10,-4,-6,9,-10,6,-10,-5,-12,12,-9,-7,-3,-8,3,-13,7,-12,6,-4,-5,-19,5,-11,-6,-4,-12,14,-7,-1,-6,-8,-3,21,-7,16,1,12,4,6,-4,18,-8,3,2,13,-18,22,-7,-6,-16,9,-1,-13,-5,-9,0,-12,-3,-12,0,-14,-4,-5,-7,22,3,8,-3,19,1,6,-4,13,-7,12,-5,-1,-5,-21,-8,-14,-3,-13,4,-14,-6,-9,-3,-20,4,-18,8,4,3,-8,-6,-6,10,-32,-2,-19,-11,-2,-23,-18,-3,-14,4,-11,11,-5,12,3,10,-5,4,8,2,16,17,13,11,7,5,-8,6,-16,26,1,15,-3,11,1,18,-29,3,-6,4,-24,7,-9,-17,-8,111,0','67,703,-8,-6,-11,-17,-6,-13,3,-25,17,27,9,28,-4,6','192,48,-10,4,-22,-4,-6,-9,9,-9,17,-1,12,19','195,93,-11,11,-15,3,2,-13,9,-5,12,0,3,4','411,15,1,7,-21,16,-14,-2,-9,-13,11,-13,21,-5,11,10','2176,946,5,13,-8,5,0,9,7,15,-4,15,8,1,13,7','1941,1118,-2,-1','1494,957,16,-15','1901,1789,-587,0','1474,1554,9,-1,16,-12,6,-9,18,-14,7,1,19,-21,19,-13,39,-11,9,-9,15,-4,7,-6,28,-7,15,4,6,-1,21,-16,2,-4,18,-1,18,-8,10,2,18,-8','2044,1197,-8,-9,-15,-3,-7,-12,-1,-10,-7,-17,-3,-13,-6,0'],d:[["","Albanie",[[-91,-113,-99,-124,170]]],["","Algérie",[[-22,-109,168,-88,169]]],["","Allemagne",[[-29,128,-101,129,-85,130,131,132,-77,133,134]]],["","Andorre",[[-36,-138]]],["","Autriche",[[-24,-135,-151,-42,-122,-48,-114,-26,-107]]],["","Belgique",[[-83,-130,-103,-140,167,-86]]],["","Biélorussie",[[-14,-80,-106,-110,-60]]],["","Bosnie-Herzégovine",[[-54,-94,-155,166,-152]]],["","Bulgarie",[[-20,-125,-97,-50,-72,165]]],["","Canada",[[155],[156],[157],[158],[159],[160],[161],[162],[163],[164]]],["","Croatie",[[-45,-121,-55,151,152],[-93,153,154]]],["","Danemark",[[-132,147],[148],[149]]],["","Espagne",[[33],[34,35,36,37,38,39]]],["","Estonie",[[-62,-112,142],[143]]],["","Finlande",[[-32,-82,-64,141]]],["","France",[[-28,-116,135,-96,136,-37,137,-35,138,139,-102,-129],[140]]],["","Groenland",[[144],[145],[146]]],["","Grèce",[[-19,122,123,-98,124],[125],[126],[127]]],["","Hongrie",[[-11,-73,-56,120,-49,121,-41]]],["","Irlande",[[-4,118]]],["","Islande",[[119]]],["","Italie",[[-27,113,-47,114,115],[-1],[-58],[116],[117]]],["","Kosovo",[[-52,-100,112,-90]]],["","Lettonie",[[-61,109,-105,110,111]]],["","Libye",[[-21,107,108]]],["","Liechtenstein",[[-25,106]]],["","Lituanie",[[-68,103,104,105,-79]]],["","Luxembourg",[[100,101,102]]],["","Macédoine du Nord",[[-51,96,97,98,99]]],["","Maroc",[[87,88]]],["","Moldavie",[[-9,-74]]],["","Monaco",[[94,95]]],["","Monténégro",[[-53,89,90,91,92,93]]],["","Norvège",[[-31,80,-65,81]]],["","Pays-Bas",[[82,83,84],[85,86]]],["","Pologne",[[-13,-44,75,76,77,-69,78,79]]],["","Portugal",[[-39,74]]],["","Roumanie",[[-8,70,71,-57,72,-10,73]]],["","Royaume-Uni",[[1],[2],[3,4]]],["","Russie",[[-6,58],[-15,59,60,61,62,63,64,65],[66,67,68,69]]],["","Saint-Marin",[[57]]],["","Serbie",[[49,50,51,52,53,54,55,56]]],["","Slovaquie",[[-12,40,41,42,43]]],["","Slovénie",[[44,45,46,47,48]]],["","Suisse",[[23,24,25,26,27,28]]],["","Suède",[[29],[30,31,32]]],["","Tchéquie",[[-43,150,-134,-76]]],["","Tunisie",[[20,21,22]]],["","Turquie",[[16],[17,18,19]]],["","Ukraine",[[5,6,7,8,9,10,11,12,13,14,15]]],["","Vatican",[[0]]]],v:[["Paris",1508,1038],["Londres",1432,955],["Madrid",1406,1370],["Rome",1826,1206],["Berlin",1711,832],["Oslo",1561,598],["Reykjavik",992,516],["Lisbonne",1258,1447],["Dublin",1287,909],["Stockholm",1693,564],["Moscou",2073,455],["Açores",779,1460],["Athènes",2165,1204],["Nuuk",550,361],["Varsovie",1866,769],["Saint-Jean",213,878]]};
+  const $ = (s) => document.querySelector(s), MENTION = ['Non officiel', 'Carte personnelle, non affiliée à Météo-France'];
+  const RENVOI = () => (etat.outil === 'vigi' ? 'Vigilance officielle : vigilance.meteofrance.fr' : 'Prévisions officielles : meteofrance.com');
+  const el = (t, p, l) => { const e = document.createElement(t); for (const k in p || {}) { if (k === 'text') e.textContent = p[k]; else if (k === 'html') e.innerHTML = p[k]; else e.setAttribute(k, p[k]); } (l || []).forEach((c) => c && e.append(c)); return e; };
+  const ico = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, toile = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+
+  // ---------- Les trois outils ---------------------------------------------
+  const I = { flocon: 'M12 2.500v19M3.800 7.200l16.400 9.600M20.200 7.200L3.800 16.800M9.600 4.200L12 6.400l2.400-2.200M9.600 19.800L12 17.600l2.400 2.200', thermo: 'M10 14.500V5a2 2 0 1 1 4 0v9.500a4 4 0 1 1-4 0zM12 9v8', vent: 'M3 9.500h11a3 3 0 1 0-3-3M3 14.500h15a2.800 2.800 0 1 1-2.800 2.800M3 12h6', orage: 'M13 2.500L5.500 13.500H11l-1 8 8-11.500h-5.500z', pluie: 'M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3z', soleil: 'M12 7.800a4.200 4.200 0 1 0 0 8.400 4.200 4.200 0 0 0 0-8.400M12 2.500v2.400M12 19.100v2.400M2.500 12h2.400M19.100 12h2.400M5.300 5.300L7 7M17 17l1.700 1.700M5.300 18.700L7 17M17 7l1.700-1.700', mont: 'M2.500 19.500L9 7l4 7 2.500-4 6 9.500zM7 11l2 1.500 2-1.500', alerte: 'M12 3.500L22 20.500H2zM12 10v5M12 17.800v.200', globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c3 3 3.500 6 3.500 9s-.500 6-3.500 9c-3-3-3.500-6-3.500-9S9 6 12 3' };
+  const pct = (C) => C.map((c, i) => ({ c, t: 10 * (i + 1) + ' %', b: '' }));
+  const OUTILS = {
+    vigi: { nom: 'Vigilance', sous: 'Vert, jaune, orange, rouge', icone: I.alerte, accent: '#FFE53B' },
+    froid: { nom: 'Coup de froid', sous: 'Fréquence ou intensité', icone: I.thermo, accent: '#35D0FF' },
+    neige: { nom: 'Neige', sous: 'Fréquence ou cumul', icone: I.flocon, accent: '#B18BFF' },
+    saison: { nom: 'Saisonnier', sous: 'Excédent ou déficit', icone: I.globe }
+  };
+  // Saisonnier : treize classes de part et d'autre de la normale, sombres au centre et lumineuses aux extrêmes, comme les cartes de la page Circulation. t : écrit sur la carte ; p : dans la palette et la légende
+  const nb = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + String(Math.abs(v)).replace('.', ','), ECARTS = (C, pas, u) => C.map((c, i) => { const v = (i - 6) * pas; return { c, p: nb(v), t: v ? `${nb(v)} ${u}` : 'Normale', b: '' }; });
+  const PARAMS = {
+    t: { nom: 'Température', leg: 'Écart de température à la normale (°C)', bas: 'Déficit thermique', haut: 'Excédent thermique', accent: '#FF5C6A', niv: ECARTS(['#0A36D6', '#0B58FA', '#1C80FF', '#3A94F5', '#4A84CE', '#53709E', '#566073', '#94606C', '#C75560', '#F04A55', '#FF2E40', '#E80F28', '#B80420'], 0.5, '°C') },
+    p: { nom: 'Précipitations', leg: 'Écart de précipitations à la normale (%)', bas: 'Déficit de pluie', haut: 'Excédent de pluie', accent: '#35E8C0', niv: ECARTS(['#FFEBC4', '#FFC97C', '#FF9F3C', '#DE7618', '#A6510E', '#6A3512', '#26324A', '#0A5557', '#058778', '#04BA98', '#10E8B8', '#6AFFDA', '#D6FFF3'], 10, '%') },
+    m: { nom: 'Pression', leg: 'Écart de pression à la normale (hPa)', bas: 'Pression plus basse', haut: 'Pression plus haute', accent: '#B98CFF', niv: ECARTS(['#F0E0FF', '#D3A6FF', '#AE66FF', '#8A3FF5', '#642BD0', '#402093', '#262B42', '#6B4A05', '#A87204', '#E09D0B', '#FFBC22', '#FFD95C', '#FFF0B8'], 2, 'hPa') }
+  };
+  // Intensité du froid : seize classes de 1 °C, du bleu-vert au rose. Cumul de neige : dix tranches en centimètres
+  const FROID = ['#0E5C66', '#0F7C8A', '#12A0AE', '#18C6D2', '#2FE6F5', '#27C4FF', '#1F9FFF', '#2479FF', '#3557FF', '#533FFF', '#7A33FF', '#A32EFF', '#CE33FF', '#F44BEE', '#FF8CEF', '#FFD6FA'], degres = (haut) => FROID.map((c, i) => { const v = haut - i, d = i === 15; return { c, p: (d ? '≤ ' : '') + nb(v), t: `${d ? '≤ ' : ''}${nb(v)} °C`, b: '' }; });
+  const CUMULS = ['< 1', '1-3', '3-5', '5-10', '10-15', '15-20', '20-30', '30-50', '50-100', '> 100'], NEIGE = ['#1F3F6E', '#2566A8', '#2A93DE', '#45BFFF', '#8FE3FF', '#DDF8FF', '#C3AEFF', '#9B66FF', '#D648FF', '#FF62C6'];
+  const FROIDS = { tn: ['Tn', 'Température minimale, Tn (°C)', 0, 'ex. au plus froid de la semaine'], tm: ['Tm', 'Température moyenne du jour, Tm (°C)', 3, 'ex. moyenne du jour le plus froid'], tx: ['Tx', 'Température maximale, Tx (°C)', 5, 'ex. journées sans dégel sous 0 °C'], ec: ['Écart à la normale', 'Écart à la normale (°C)', -1, 'ex. écart moyen sur 3 jours'] };
+  // Une fiche par carte : ses couleurs, sa légende et ses textes de départ
+  const FICHES = {
+    vigi: { niv: [{ c: '#12A866', t: 'Vert', b: 'nul' }, { c: '#FFE02E', t: 'Jaune', b: '' }, { c: '#FF8A12', t: 'Orange', b: '' }, { c: '#FF2546', t: 'Rouge', b: '' }], titre: 'Ma carte de vigilance', precision: 'ex. rafales sur le littoral, neige dès 300 m', depart: 2, mode: 'dep', fichier: 'vigilance' },
+    froid: { niv: pct(['#16236B', '#1C3AA0', '#1F52D2', '#1F6EF7', '#1F90FF', '#22B2FF', '#3ACFFF', '#79E4FF', '#B4F3FF', '#EFFDFF']), leg: 'Probabilité d\'un coup de froid (%)', titre: 'Risque de coup de froid', precision: 'ex. Tn sous −5 °C pendant 3 jours', depart: 5, fichier: 'coup-de-froid-frequence' },
+    neige: { niv: pct(['#2D1D66', '#452999', '#5F38C8', '#7A4EF0', '#9468FF', '#AD87FF', '#C4A6FF', '#D9C5FF', '#EDE2FF', '#FFFFFF']), leg: 'Probabilité de neige (%)', titre: 'Risque de neige', precision: 'ex. au moins 3 cm au sol en plaine', depart: 5, fichier: 'neige-frequence' },
+    'neige-cm': { niv: NEIGE.map((c, i) => ({ c, p: CUMULS[i], t: `${CUMULS[i]} cm`, b: '' })), leg: 'Cumul de neige attendu (cm)', titre: 'Cumul de neige', precision: 'ex. au sol, en 24 heures', depart: 4, fichier: 'neige-cumul' }
+  };
+  for (const [k, [n, leg, haut, precision]] of Object.entries(FROIDS)) FICHES['froid-' + k] = { nom: n, niv: degres(haut), leg, titre: 'Intensité du froid', precision, depart: 7, fichier: `coup-de-froid-intensite-${k === 'ec' ? 'ecart' : k}` };
+  for (const k of ['s-fr-t', 's-fr-p', 's-ea-t', 's-ea-p', 's-ea-m']) { const [, d, p] = k.split('-'); FICHES[k] = { niv: PARAMS[p].niv, leg: PARAMS[p].leg, titre: 'Ma tendance saisonnière', precision: 'ex. temps doux et humide attendu', depart: 9, fichier: `saisonnier-${d === 'fr' ? 'france' : 'euro-atlantique'}-${{ t: 'temperature', p: 'precipitations', m: 'pression' }[p]}` }; }
+  const DOMAINES = { fr: 'France', ea: 'Euro-Atlantique' };
+  const PHEN = [['neige', 'Neige, verglas', I.flocon], ['froid', 'Grand froid', I.thermo], ['vent', 'Vent violent', I.vent], ['orage', 'Orages', I.orage], ['pluie', 'Pluie, inondation', I.pluie], ['chaud', 'Canicule', I.soleil], ['mont', 'Avalanches', I.mont]];
+  const MODES = { pince: ['Pinceau', 'M4 20c3 0 4.500-1.300 4.500-3.500A2.500 2.500 0 0 0 4 16.500c0 1.500-.500 2.500-2 3.500zM9 14.500L19.500 4a1.400 1.400 0 0 1 2 2L11 16.500', 'Peins au doigt ou à la souris, comme avec un feutre.'],
+    zone: ['Contour', 'M5 8c2-4 8-5 12-3s4 7 2 11-9 5-13 2-3-6-1-10z', 'Entoure une zone d\'un seul trait : elle se remplit quand tu relâches.'],
+    dep: ['Département', 'M4 6l6-2.500 4 3 6-2v13l-6 3-4-3-6 2zM10 3.500v14M14 6.500v14', 'Touche un département pour le colorer, ou glisse pour en prendre plusieurs. Touche-le encore pour l\'effacer.'],
+    A: ['Anticyclone', 'M5.500 20L12 4l6.500 16M7.800 14.500h8.400', 'Touche la carte pour poser un centre anticyclonique. La gomme l\'enlève.'],
+    D: ['Dépression', 'M7 4v16h4.500a8 8 0 0 0 0-16z', 'Touche la carte pour poser un centre dépressionnaire. La gomme l\'enlève.'],
+    gomme: ['Gomme', 'M13.500 5L20 11.500 12.500 19H8l-4.500-4.500zM9.500 9l6.500 6.500M11 19.500h10', 'Efface ce que tu as dessiné.'],
+    main: ['Déplacer', 'M12 3v18M3 12h18M12 3L9.500 5.500M12 3l2.500 2.500M12 21l-2.500-2.500M12 21l2.500-2.500M3 12l2.500-2.500M3 12l2.500 2.500M21 12l-2.500-2.500M21 12l-2.500 2.500', 'Déplace la carte. À deux doigts, tu peux zoomer à tout moment.'] };
+
+  // ---------- Contours : chaque arc est commun aux départements voisins ------
+  function lireCarte(G, villes, rectangle) {
+    const A = G.a.map((s) => { const v = s.split(',').map(Number), P = [[v[0], v[1]]]; for (let i = 2; i < v.length; i += 2) { const p = P[P.length - 1]; P.push([p[0] + v[i], p[1] + v[i + 1]]); } return P; });
+    const vus = A.map(() => 0), suite = (r) => r.flatMap((k, i) => { const l = k < 0 ? A[~k].slice().reverse() : A[k]; vus[k < 0 ? ~k : k]++; return i ? l.slice(1) : l; });
+    const deps = G.d.map(([code, nom, anneaux]) => { const p = new Path2D(); anneaux.forEach((r) => { suite(r).forEach((q, i) => (i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1]))); p.closePath(); }); return { code, nom, p }; });
+    const cote = new Path2D(), limites = new Path2D(), terres = new Path2D(), zone = new Path2D(), bord = (p, q) => rectangle && ((p[0] === q[0] && (p[0] <= 1 || p[0] >= G.w - 1)) || (p[1] === q[1] && (p[1] <= 1 || p[1] >= G.h - 1)));
+    A.forEach((l, i) => { const p = vus[i] > 1 ? limites : cote; l.forEach((q, k) => (k && !bord(l[k - 1], q) ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1]))); }); deps.forEach((d) => terres.addPath(d.p)); if (rectangle) zone.rect(0, 0, G.w, G.h); else zone.addPath(terres);
+    return { w: G.w, h: G.h, deps, cote, limites, terres, zone, villes, rectangle, grille: graticule(rectangle) };   // zone : là où l'on peut peindre
+  }
+  const CARTES = { fr: lireCarte(GEO, VILLES, false), ea: null }; let M = CARTES.fr, W = M.w, H = M.h;
+
+  // ---------- État, gardé dans le navigateur --------------------------------
+  const demain = () => { const d = new Date(Date.now() + 864e5); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  // Saisonnier : une saison ou un mois, n'importe lequel. L'hiver 2026-27 porte l'année de son mois de janvier
+  const SAISONS = { hiver: ['Hiver', 'décembre à février'], printemps: ['Printemps', 'mars à mai'], ete: ['Été', 'juin à août'], automne: ['Automne', 'septembre à novembre'] }, MOIS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+  const bientot = () => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + 1); const m = d.getMonth(); return { per: m === 11 || m < 2 ? 'hiver' : m < 5 ? 'printemps' : m < 8 ? 'ete' : 'automne', an: d.getFullYear() + (m === 11 ? 1 : 0) }; };
+  const anTexte = (per, an) => (per === 'hiver' ? `${an - 1}-${String(an % 100).padStart(2, '0')}` : String(an)), periode = () => `${SAISONS[etat.per] ? SAISONS[etat.per][0] : MOIS[etat.per]} ${anTexte(etat.per, etat.an)}`;
+  const etat = { outil: 'vigi', format: '4x5', dom: 'fr', par: 't', vf: 'f', ref: 'tn', vn: 'f', villes: true, chiffres: true, signature: '', cartes: {}, ...bientot() }, CLES = Object.keys(FICHES);   // une carte par outil et par mode, et une par domaine et paramètre pour le saisonnier
+  for (const c of CLES) { const o = FICHES[c]; etat.cartes[c] = { ops: [], annules: [], niv: o.depart, mode: o.mode || 'zone', taille: 90, titre: o.titre, precision: '', phen: '', jour: demain() }; }
+  const garder = () => { try { localStorage.setItem('hs-atelier', JSON.stringify(Object.assign({}, etat, { cartes: Object.fromEntries(Object.entries(etat.cartes).map(([k, c]) => [k, Object.assign({}, c, { annules: [] })])) }))); } catch (e) { /* mémoire pleine ou bloquée : la carte reste à l'écran */ } };
+  try { const s = JSON.parse(localStorage.getItem('hs-atelier') || 'null'); if (s && s.cartes) { for (const k of ['format', 'dom', 'par', 'vf', 'ref', 'vn', 'per', 'an', 'villes', 'chiffres', 'signature']) if (typeof s[k] === typeof etat[k] || k === 'per') etat[k] = s[k]; if (!SAISONS[etat.per] && !MOIS[etat.per]) Object.assign(etat, bientot()); if (OUTILS[s.outil]) etat.outil = s.outil; for (const k of CLES) if (s.cartes[k] && Array.isArray(s.cartes[k].ops)) { Object.assign(etat.cartes[k], s.cartes[k], { annules: [] }); if (!(etat.cartes[k].jour >= demain().slice(0, 4))) etat.cartes[k].jour = demain(); } } } catch (e) { /* rien de gardé */ }
+  const O = () => OUTILS[etat.outil], saison = () => etat.outil === 'saison', vigi = () => etat.outil === 'vigi', cle = () => ({ saison: `s-${etat.dom}-${etat.par}`, froid: etat.vf === 'i' ? 'froid-' + etat.ref : 'froid', neige: etat.vn === 'c' ? 'neige-cm' : 'neige', vigi: 'vigi' }[etat.outil]), C = () => FICHES[cle()], K = () => etat.cartes[cle()], N = () => C().niv, accent = () => (saison() ? PARAMS[etat.par].accent : O().accent);
+  const couleur = (n) => (n ? N()[vigi() ? n : n - 1].c : null), clair = (c) => { const v = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); return 0.299 * v[0] + 0.587 * v[1] + 0.114 * v[2] > 135; };
+
+  // ---------- Dessin : une liste de gestes, rejouée à n'importe quelle taille -----
+  // Une courbe douce par les milieux : le trait suit la main sans les angles
+  function tracer(c, q, ferme) {
+    const n = q.length / 2; c.beginPath(); if (n < 3) { c.moveTo(q[0], q[1]); c.lineTo(q[2 * n - 2] + (n < 2 ? 0.01 : 0), q[2 * n - 1]); return; }
+    const m = (i, j) => [(q[2 * i] + q[2 * j]) / 2, (q[2 * i + 1] + q[2 * j + 1]) / 2];
+    if (ferme) { c.moveTo(...m(n - 1, 0)); for (let i = 0; i < n; i++) c.quadraticCurveTo(q[2 * i], q[2 * i + 1], ...m(i, (i + 1) % n)); c.closePath(); return; }
+    c.moveTo(q[0], q[1]); for (let i = 1; i < n - 1; i++) c.quadraticCurveTo(q[2 * i], q[2 * i + 1], ...m(i, i + 1)); c.lineTo(q[2 * n - 2], q[2 * n - 1]);
+  }
+  // Les centres A et D : posés par-dessus, enlevés par la gomme
+  function centres() { let S = []; for (const o of K().ops) { if (o.t === 's') S.push(o); else if (o.t === 'p' && !o.n) S = S.filter((s) => { for (let i = 0; i < o.q.length; i += 2) if (Math.hypot(o.q[i] - s.x, o.q[i + 1] - s.y) < o.r + 30) return false; return true; }); } return S; }
+  function geste(c, o, teinte, gras) {   // teinte : une autre couleur que celle de la palette, pour les calques de calcul
+    if (o.t === 's') return;
+    c.globalCompositeOperation = o.n ? 'source-over' : 'destination-out'; c.fillStyle = c.strokeStyle = o.n ? teinte || couleur(o.n) : '#000'; c.lineCap = c.lineJoin = 'round';
+    if (o.t === 'p') { c.lineWidth = 2 * o.r; tracer(c, o.q); c.stroke(); } else if (o.t === 'z') { tracer(c, o.q, true); c.fill(); } else for (const i of o.c) { c.lineWidth = gras || 2; c.fill(M.deps[i].p); c.stroke(M.deps[i].p); }
+    c.globalCompositeOperation = 'source-over';
+  }
+  // Départements coloriés à la suite : seul le dernier choix de chacun compte, pour qu'un département effacé ne laisse pas de liseré
+  function gestes() {
+    const R = []; let d = null; for (const o of K().ops) { if (o.t === 'd') { if (!d) R.push(d = new Map()); for (const i of o.c) { d.delete(i); d.set(i, o); } } else if (o.t !== 's') { d = null; R.push(o); } }
+    return R.flatMap((o, j) => { if (!(o instanceof Map)) return [o]; const l = [...o].map(([i, q]) => ({ t: 'd', n: q.n, f: q.f, c: [i] })); return [...(j ? l.filter((q) => !q.n) : []), ...l.filter((q) => q.n)]; });
+  }
+  const poser = (z, o) => { geste(z.cpeinture, o); if (z.champ) { geste(z.champ.c, o, `rgb(${18 * o.n},0,0)`, 1 / z.champ.k); z.champ.vieux = true; } };
+  // Un jeu de calques à une largeur donnée : la peinture, la même coupée au trait de côte, et ses lisières
+  function calques(L) {
+    const k = L / W, a = toile(L, H * k), z = { L, k, peinture: a, coupe: toile(a.width, a.height), masque: toile(a.width, a.height), lisiere: toile(a.width, a.height), lecture: toile(a.width, a.height), flou: toile(L * 1.24 / 22, (H * k + 0.24 * L) / 22), zones: [] };
+    for (const n of ['peinture', 'coupe', 'masque', 'lisiere', 'flou']) z['c' + n] = z[n].getContext('2d'); z.clecture = z.lecture.getContext('2d', { willReadFrequently: true });
+    z.cmasque.setTransform(k, 0, 0, k, 0, 0); z.cmasque.fill(M.zone); if (saison()) z.champ = nouveauChamp(L); return z;
+  }
+  function couper(z) { const c = z.ccoupe, w = z.coupe.width, h = z.coupe.height; c.globalCompositeOperation = 'copy'; if (vigi()) { c.fillStyle = FICHES.vigi.niv[0].c; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'source-over'; } c.drawImage(z.peinture, 0, 0); c.globalCompositeOperation = 'destination-in'; c.drawImage(z.masque, 0, 0); c.globalCompositeOperation = 'source-over'; }
+  function finir(z) {   // après chaque geste : la lueur, les lisières, les valeurs et les logos
+    couper(z); const w = z.coupe.width, h = z.coupe.height, L = z.clecture; z.cflou.clearRect(0, 0, z.flou.width, z.flou.height); z.cflou.drawImage(z.coupe, 0.12 * w / 22, 0.12 * w / 22, w / 22, h / 22);   // une marge autour, pour que la lueur ne soit pas coupée
+    z.zones = zones(z); if (z.champ) { calculer(z.champ); z.champ.lignes = isolignes(z.champ); return; }
+    L.clearRect(0, 0, w, h); L.drawImage(z.coupe, 0, 0); const s = new Uint32Array(L.getImageData(0, 0, w, h).data.buffer), out = z.clisiere.createImageData(w, h), d = new Uint32Array(out.data.buffer);
+    for (let y = 0; y < h - 1; y++) for (let x = 0, i = y * w; x < w - 1; x++, i++) { const v = s[i]; if (v !== s[i + 1] || v !== s[i + w]) d[i] = 0xD8FFFFFF; } z.clisiere.putImageData(out, 0, 0);
+  }
+  function rejouer(z) { const c = z.cpeinture; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, z.peinture.width, z.peinture.height); c.setTransform(z.k, 0, 0, z.k, 0, 0); if (z.champ) { const d = z.champ.c; d.save(); d.setTransform(1, 0, 0, 1, 0, 0); d.clearRect(0, 0, z.champ.w, z.champ.h); d.restore(); } gestes().forEach((o) => poser(z, o)); finir(z); }
+  // Chaque zone d'un seul tenant, avec les endroits où elle est la plus large : la valeur ou le logo s'y pose
+  const rang = (f) => PHEN.findIndex((p) => p[0] === f) + 1;
+  function distances(Q, w, h) {   // pour chaque point, la distance au bord de sa zone
+    const D = new Float32Array(w * h); const pas = (i, j, l) => { if (Q[j] === Q[i]) D[i] = Math.min(D[i], D[j] + l); else D[i] = Math.min(D[i], l); };
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (!Q[i]) continue; D[i] = x && y && x < w - 1 && y < h - 1 ? 1e4 : 1; if (D[i] > 1) { pas(i, i - 1, 1); pas(i, i - w, 1); pas(i, i - w - 1, 1.41); pas(i, i - w + 1, 1.41); } }
+    for (let y = h - 2; y > 0; y--) for (let x = w - 2; x > 0; x--) { const i = y * w + x; if (Q[i]) { pas(i, i + 1, 1); pas(i, i + w, 1); pas(i, i + w + 1, 1.41); pas(i, i + w - 1, 1.41); } }
+    return D;
+  }
+  // Le milieu de chaque département, là où il est le plus large
+  function milieux() {
+    if (M.milieux) return M.milieux; const w = 440, h = Math.round(w * H / W), k = w / W, g = toile(w, h).getContext('2d', { willReadFrequently: true }), Q = new Int16Array(w * h), R = M.deps.map((_, i) => ({ i, r: 0 })); g.setTransform(k, 0, 0, k, 0, 0); M.deps.forEach((d, i) => { g.fillStyle = `rgb(${10 * (i % 25)},${10 * Math.floor(i / 25)},200)`; g.fill(d.p); }); const p = g.getImageData(0, 0, w, h).data;
+    for (let i = 0; i < w * h; i++) { const a = p[4 * i], b = p[4 * i + 1]; if (p[4 * i + 3] > 250 && p[4 * i + 2] === 200 && a % 10 === 0 && b % 10 === 0) Q[i] = a / 10 + 2.5 * b + 1; } const D = distances(Q, w, h); for (let i = 0; i < w * h; i++) { const e = Q[i] && R[Q[i] - 1]; if (e && D[i] > e.r * k) Object.assign(e, { r: D[i] / k, x: (i % w + 0.5) / k, y: (Math.floor(i / w) + 0.5) / k }); }
+    return (M.milieux = R.filter((e) => e.r).sort((a, b) => b.r - a.r));
+  }
+  // Un logo par département touché, sans les serrer ; une petite zone au pinceau garde le sien en son milieu
+  function logos(z) {
+    const S = [], { Q, k, w } = z.codes, lire = (x, y) => Q[Math.floor(y * k) * w + Math.floor(x * k)] || 0; for (const m of milieux()) { const q = lire(m.x, m.y); if (q > 20 && !S.some((o) => o.n + 20 * o.f === q && Math.hypot(o.x - m.x, o.y - m.y) < 105)) S.push({ x: m.x, y: m.y, r: m.r, n: q % 20, f: Math.floor(q / 20) }); }
+    for (const e of z.zones) if (e.f && !S.some((o) => o.n === e.n && o.f === e.f && Math.hypot(o.x - e.l[0].x, o.y - e.l[0].y) < 260)) S.push({ x: e.l[0].x, y: e.l[0].y, r: e.l[0].r, n: e.n, f: e.f }); return S;
+  }
+  function zones(z) {
+    const w = 260, h = Math.round(w * H / W), k = w / W, c = toile(w, h), g = c.getContext('2d', { willReadFrequently: true }); g.setTransform(k, 0, 0, k, 0, 0); gestes().forEach((o) => geste(g, o, `rgb(${15 * o.n},${28 * rang(o.f)},0)`, 1 / k)); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'destination-in'; g.drawImage(z.masque, 0, 0, w, h); const p = g.getImageData(0, 0, w, h).data, Q = new Int16Array(w * h);
+    for (let i = 0; i < w * h; i++) if (p[4 * i + 3] > 200) { const n = Math.round(p[4 * i] / 15), f = Math.round(p[4 * i + 1] / 28); if (n && Math.abs(p[4 * i] - 15 * n) < 3 && Math.abs(p[4 * i + 1] - 28 * f) < 3) Q[i] = n + 20 * f; }
+    const D = distances(Q, w, h);
+    const vu = new Uint8Array(w * h), R = [], file = new Int32Array(w * h);
+    for (let s = 0; s < w * h; s++) { if (!Q[s] || vu[s]) continue; let a = 0, b = 0, m = s; file[b++] = s; vu[s] = 1; while (a < b) { const i = file[a++]; if (D[i] > D[m]) m = i; for (const j of [i - 1, i + 1, i - w, i + w]) if (j >= 0 && j < w * h && !vu[j] && Q[j] === Q[s]) { vu[j] = 1; file[b++] = j; } } if (D[m] <= (vigi() ? 1.8 : 6.5)) continue; const l = [m]; for (let e = 0; e < 5; e++) { let g = -1; for (let i = 0; i < b; i += 3) { const j = file[i]; if (D[j] > 6 && (g < 0 || D[j] > D[g]) && l.every((o) => Math.hypot(o % w - j % w, Math.floor(o / w) - Math.floor(j / w)) > 34)) g = j; } if (g < 0) break; l.push(g); }
+      R.push({ n: Q[s] % 20, f: Math.floor(Q[s] / 20), l: l.map((i) => ({ x: (i % w + 0.5) * W / w, y: (Math.floor(i / w) + 0.5) * H / h, r: D[i] * W / w })) }); }
+    z.codes = { Q, k, w, h }; return R.sort((a, b) => b.l[0].r - a.l[0].r);
+  }
+
+  // ---------- Le champ du saisonnier : dégradé continu et isolignes ------------
+  // Les classes peintes sont lissées sur une dizaine de kilomètres en France, une soixantaine sur l'Euro-Atlantique, sans déborder du trait de côte
+  function nouveauChamp(L) {
+    const w = L > 1200 ? 480 : 360, h = Math.round(w * H / W), k = w / W, code = toile(w, h), c = code.getContext('2d', { willReadFrequently: true }), m = toile(w, h).getContext('2d', { willReadFrequently: true }), n = w * h, r = Math.round(w / 120); m.setTransform(k, 0, 0, k, 0, 0); m.fill(M.zone);
+    const d = m.getImageData(0, 0, w, h).data, masque = new Float32Array(n), flouMasque = new Float32Array(n), t = new Float32Array(n); for (let i = 0; i < n; i++) flouMasque[i] = masque[i] = d[4 * i + 3] / 255; flouter(flouMasque, t, w, h, r); c.setTransform(k, 0, 0, k, 0, 0);
+    const sortie = toile(w, h), s = sortie.getContext('2d'); return { w, h, k, r, c, masque, flouMasque, t, a: new Float32Array(n), v: new Float32Array(n), sortie, s, image: s.createImageData(w, h), teintes: degrade(N()), lignes: null, vieux: true };
+  }
+  function flouter(a, t, w, h, r) {   // trois moyennes glissantes de suite : presque une gaussienne
+    const f = 1 / (2 * r + 1); for (let p = 0; p < 3; p++) {
+      for (let y = 0; y < h; y++) { const o = y * w; let s = 0; for (let x = 0; x < r; x++) s += a[o + x]; for (let x = 0; x < w; x++) { if (x + r < w) s += a[o + x + r]; if (x - r - 1 >= 0) s -= a[o + x - r - 1]; t[o + x] = s * f; } }
+      for (let x = 0; x < w; x++) { let s = 0; for (let y = 0; y < r; y++) s += t[y * w + x]; for (let y = 0; y < h; y++) { if (y + r < h) s += t[(y + r) * w + x]; if (y - r - 1 >= 0) s -= t[(y - r - 1) * w + x]; a[y * w + x] = s * f; } }
+    }
+  }
+  // Entre deux classes, la couleur passe par OKLab : le dégradé reste lumineux, sans gris au milieu
+  function degrade(V) {
+    const lin = (x) => { x /= 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }, gam = (x) => Math.max(0, Math.min(255, Math.round(255 * (x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055)))), P = V.map((q) => { const [r, g, b] = [1, 3, 5].map((i) => lin(parseInt(q.c.slice(i, i + 2), 16))), l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b); return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s]; });
+    const n = (V.length - 1) * 32 + 1, T = new Uint8Array(3 * n); for (let i = 0; i < n; i++) { const a = Math.min(V.length - 2, i >> 5), f = i / 32 - a, [L, A, B] = [0, 1, 2].map((j) => P[a][j] * (1 - f) + P[a + 1][j] * f), l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3, m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3, s = (L - 0.0894841775 * A - 1.291485548 * B) ** 3; T[3 * i] = gam(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s); T[3 * i + 1] = gam(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s); T[3 * i + 2] = gam(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s); } return T;
+  }
+  function calculer(f) {
+    const { w, h, a, v, t, masque, flouMasque, teintes, r } = f, n = w * h, d = f.c.getImageData(0, 0, w, h).data, o = f.image.data; for (let i = 0; i < n; i++) { a[i] = d[4 * i + 3] / 255 * masque[i]; v[i] = d[4 * i] / 18 * a[i]; } flouter(a, t, w, h, r); flouter(v, t, w, h, r);
+    for (let i = 0; i < n; i++) { v[i] = a[i] > 0.004 ? v[i] / a[i] : 0; a[i] = flouMasque[i] > 0.02 ? a[i] / flouMasque[i] : 0; }   // v : la classe, a : la part peinte
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x, j = 4 * i; if (a[i] < 0.12) { o[j + 3] = 0; continue; } const c = 3 * Math.max(0, Math.min(384, Math.round(32 * (v[i] - 1)))), e = Math.min(1, (a[i] - 0.12) / 0.7);
+      const p = x > 1 && y > 1 && x < w - 2 && y < h - 2 && a[i - 2] > 0.5 && a[i + 2] > 0.5 && a[i - 2 * w] > 0.5 && a[i + 2 * w] > 0.5 ? 1 + Math.max(-0.13, Math.min(0.13, 0.5 * (Math.abs(v[i + 1 + w] - 7) - Math.abs(v[i - 1 - w] - 7)))) : 1;   // un léger relief, éclairé d'en haut à gauche
+      o[j] = teintes[c] * p; o[j + 1] = teintes[c + 1] * p; o[j + 2] = teintes[c + 2] * p; o[j + 3] = 246 * e * e * (3 - 2 * e);
+    }
+    f.s.putImageData(f.image, 0, 0); f.vieux = false;
+  }
+  // Isolignes entre les classes : pleines au-dessus de la normale, en tirets au-dessous, comme sur la page Circulation
+  function isolignes(f) {
+    const { w, h, k, a, v, masque } = f, plein = new Path2D(), tirets = new Path2D(), bord = new Path2D();
+    const suivre = (g, s, p, ok) => {
+      const V = new Map(), lier = (e, b) => { const l = V.get(e); l ? l.push(b) : V.set(e, [b]); }, u = (i, j) => (s - g[i]) / (g[j] - g[i]);
+      for (let y = 0; y < h - 1; y++) for (let x = 0; x < w - 1; x++) { const i = y * w + x, A = g[i] > s, B = g[i + 1] > s, C2 = g[i + w + 1] > s, D2 = g[i + w] > s; if (A === B && B === C2 && C2 === D2) continue; if (!ok(i)) continue; const e = []; if (A !== B) e.push(2 * i); if (B !== C2) e.push(2 * (i + 1) + 1); if (C2 !== D2) e.push(2 * (i + w)); if (D2 !== A) e.push(2 * i + 1); for (let q = 0; q + 1 < e.length; q += 2) { lier(e[q], e[q + 1]); lier(e[q + 1], e[q]); } }
+      const pt = (e) => { const i = e >> 1, x = i % w, y = (i - x) / w; return e & 1 ? [x + 0.5, y + 0.5 + u(i, i + w)] : [x + 0.5 + u(i, i + 1), y + 0.5]; }, vus = new Set();
+      const chaine = (d) => { const l = [d]; vus.add(d); for (let e = d; ;) { const n = V.get(e).find((q) => !vus.has(q)); if (n == null) break; vus.add(n); l.push(n); e = n; } return l; };
+      const poserLigne = (l) => { if (l.length < 14) return; const ferme = V.get(l[l.length - 1]).includes(l[0]) && l.length > 14, q = l.filter((_, i) => i % 3 === 0 || i === l.length - 1).map((e) => pt(e).map((z) => z / k)), m = (i, j) => [(q[i][0] + q[j][0]) / 2, (q[i][1] + q[j][1]) / 2], n = q.length; if (ferme) { p.moveTo(...m(n - 1, 0)); for (let i = 0; i < n; i++) p.quadraticCurveTo(...q[i], ...m(i, (i + 1) % n)); p.closePath(); } else { p.moveTo(...q[0]); for (let i = 1; i < n - 1; i++) p.quadraticCurveTo(...q[i], ...m(i, i + 1)); p.lineTo(...q[n - 1]); } };
+      for (const [e, l] of V) if (l.length === 1 && !vus.has(e)) poserLigne(chaine(e)); for (const e of V.keys()) if (!vus.has(e)) poserLigne(chaine(e));
+    };
+    const dans = (i) => a[i] > 0.5 && a[i + 1] > 0.5 && a[i + w] > 0.5 && a[i + w + 1] > 0.5; for (let s = 1.5; s < 13; s++) suivre(v, s, s > 7 ? plein : tirets, dans); suivre(a, 0.5, bord, (i) => masque[i] > 0 || masque[i + w + 1] > 0); return { plein, tirets, bord };
+  }
+  // Méridiens et parallèles : projection équivalente centrée sur l'Atlantique, ou Lambert 93 pour la France
+  function graticule(E) {
+    const R = Math.PI / 180, p = new Path2D(), e = 0.08181919112, laea = (lo, la) => { const f = la * R, f0 = 54 * R, l = (lo + 14) * R, k = Math.sqrt(2 / (1 + Math.sin(f0) * Math.sin(f) + Math.cos(f0) * Math.cos(f) * Math.cos(l))) * 6371000, u = 6800000 / 2236; return [(k * Math.cos(f) * Math.sin(l) + 3400000) / u, (2720000 - k * (Math.cos(f0) * Math.sin(f) - Math.sin(f0) * Math.cos(f) * Math.cos(l))) / u]; };
+    const l93 = (lo, la) => { const n = 0.725607765, f = la * R, L = Math.log(Math.tan(Math.PI / 4 + f / 2) * ((1 - e * Math.sin(f)) / (1 + e * Math.sin(f))) ** (e / 2)), r = 11754255.426 * Math.exp(-n * L), g = n * (lo - 3) * R; return [(700000 + r * Math.sin(g) - 124127) / 500, (7110413 - 12655612.05 + r * Math.cos(g)) / 500]; }, P = E ? laea : l93, [pas, lo0, lo1, la0, la1, fin] = E ? [10, -110, 80, 20, 80, 1] : [2, -14, 20, 38, 56, 0.25];
+    for (let lo = lo0; lo <= lo1; lo += pas) for (let la = la0; la <= la1; la += 2 * fin) p[la === la0 ? 'moveTo' : 'lineTo'](...P(lo, la)); for (let la = la0; la <= la1; la += pas) for (let lo = lo0; lo <= lo1; lo += 2 * fin) p[lo === lo0 ? 'moveTo' : 'lineTo'](...P(lo, la)); return p;
+  }
+
+  // ---------- Rendu : le même pour l'écran et pour l'image ---------------------
+  function lueur(c, texte, x, y, police, teinte, f) { c.font = police; c.save(); c.shadowColor = teinte; for (const b of [f * 1.3, f * 0.6, f * 0.22]) { c.shadowBlur = b; c.fillStyle = teinte; c.fillText(texte, x, y); } c.shadowBlur = 0; c.fillStyle = '#F2FCFF'; c.fillText(texte, x, y); c.restore(); }
+  function fond(c, w, h, u, s, ox, oy) {
+    c.fillStyle = saison() ? '#050814' : '#04070E'; c.fillRect(0, 0, w, h); const halo = (x, y, r, t, o) => { const g = c.createRadialGradient(w * x, h * y, 0, w * x, h * y, Math.max(w, h) * r); g.addColorStop(0, t + o); g.addColorStop(1, t + '00'); c.fillStyle = g; c.fillRect(0, 0, w, h); };
+    if (!saison()) { halo(0.5, 0.52, 0.62, O().accent, '1F'); c.fillStyle = 'rgba(170,200,240,.13)'; for (let y = 9 * u; y < h; y += 18 * u) for (let x = 9 * u; x < w; x += 18 * u) c.fillRect(x, y, 1.3 * u, 1.3 * u); return; }
+    halo(0.08, 0.1, 0.7, N()[3].c, '30'); halo(0.96, 0.94, 0.7, N()[9].c, '2B'); if (M.rectangle) return; c.save(); c.setTransform(s, 0, 0, s, ox, oy); c.strokeStyle = 'rgba(165,195,240,.12)'; c.lineWidth = u / s; c.stroke(M.grille); c.restore();
+  }
+  function encre(c, z, s, ox, oy) {   // ce que la main a peint
+    const f = z.champ; if (f && f.vieux) calculer(f);
+    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.globalCompositeOperation = 'lighter'; c.globalAlpha = f ? 0.42 : 0.5; const m = 0.12 * W * s; if (!f || !M.rectangle) c.drawImage(z.flou, ox - m, oy - m, W * s * 1.24, H * s + 2 * m); c.restore();
+    c.save(); c.setTransform(s, 0, 0, s, ox, oy); c.fillStyle = f ? (M.rectangle ? '#070C1C' : '#0D1529') : M.rectangle ? '#070D1A' : '#0C1424'; c.fill(M.zone); c.fillStyle = `rgba(150,185,235,${M.rectangle ? 0.13 : 0.07})`; c.fill(M.terres);
+    if (f) { c.clip(M.zone); if (M.rectangle) { c.strokeStyle = 'rgba(165,195,240,.17)'; c.lineWidth = z.trait / s; c.stroke(M.grille); } c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(f.sortie, 0, 0, W, H); c.restore(); return; }
+    c.restore(); c.drawImage(z.coupe, ox, oy, W * s, H * s);
+  }
+  // Une étiquette de verre sombre, avec la valeur en blanc
+  function pastille(c, t, x, y, k, u, teinte) { c.font = `700 ${k}px "Exo 2", sans-serif`; const L = c.measureText(t).width + k * 0.95, h = k * 1.55; c.beginPath(); c.roundRect ? c.roundRect(x - L / 2, y - h / 2, L, h, k * 0.42) : c.rect(x - L / 2, y - h / 2, L, h); c.fillStyle = 'rgba(5,8,20,.72)'; c.fill(); c.strokeStyle = teinte; c.lineWidth = 1.3 * u; c.stroke(); c.textAlign = 'center'; c.fillStyle = '#fff'; c.fillText(t, x, y + k * 0.05); return [x - L / 2 - 3 * u, y - h / 2 - 3 * u, x + L / 2 + 3 * u, y + h / 2 + 3 * u]; }
+  // Le logo néon d'un phénomène, sur un disque sombre cerclé de la couleur de vigilance
+  function logo(c, d, x, y, r, teinte, u) {
+    c.save(); c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = '#050914'; c.fill(); c.lineWidth = Math.max(1.6 * u, r * 0.11); c.strokeStyle = teinte; c.shadowColor = teinte; for (const b of [16, 7]) { c.shadowBlur = b * u; c.stroke(); } c.shadowBlur = 0; c.strokeStyle = 'rgba(255,255,255,.92)'; c.lineWidth = Math.max(0.8 * u, r * 0.04); c.stroke();
+    const e = r * 1.28 / 24, p = new Path2D(d); c.translate(x - 12 * e, y - 12 * e); c.scale(e, e); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = teinte; c.lineWidth = 3; c.shadowColor = teinte; for (const b of [12, 5]) { c.shadowBlur = b * u; c.stroke(p); } c.shadowBlur = 0; c.strokeStyle = '#fff'; c.lineWidth = 1.7; c.stroke(p); c.restore();
+  }
+  function traits(c, z, s, ox, oy, u, w, h, dessin) {   // par-dessus : limites, lisières, côte, valeurs, logos et villes
+    const A = accent(), S4 = saison(), f = z.champ, E = M.rectangle, dans = () => c.setTransform(s, 0, 0, s, ox, oy); c.save(); c.lineJoin = c.lineCap = 'round';
+    if (!S4) { c.save(); dans(); c.clip(M.zone); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = 'rgba(0,0,0,.11)'; for (let y = Math.max(0, Math.floor(oy)); y < Math.min(h, oy + H * s); y += 3 * u) c.fillRect(0, y, w, 1.1 * u); c.restore(); }
+    c.save(); dans(); c.lineWidth = 1.7 * u / s; c.strokeStyle = 'rgba(3,7,14,.5)'; if (!S4) c.stroke(M.limites); c.lineWidth = 0.8 * u / s; c.strokeStyle = `rgba(255,255,255,${S4 ? (E ? 0.42 : 0.24) : 0.34})`; c.stroke(M.limites); c.restore();
+    if (!dessin && !f) { c.save(); c.shadowColor = '#fff'; c.shadowBlur = 5 * u; c.globalAlpha = 0.9; c.drawImage(z.lisiere, ox, oy, W * s, H * s); c.restore(); }
+    if (!dessin && f && f.lignes) { c.save(); dans(); c.clip(M.zone); c.shadowColor = '#fff'; c.shadowBlur = 4 * u; c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 0.9 * u / s; c.stroke(f.lignes.bord); c.strokeStyle = 'rgba(255,255,255,.86)'; c.lineWidth = 1.15 * u / s; c.stroke(f.lignes.plein); c.lineCap = 'butt'; c.setLineDash([4.5 * u / s, 3.6 * u / s]); c.stroke(f.lignes.tirets); c.restore(); }
+    c.save(); dans(); if (S4) { c.shadowColor = '#9FD8FF'; c.shadowBlur = (E ? 5 : 14) * u; c.strokeStyle = 'rgba(255,255,255,.95)'; c.lineWidth = (E ? 1.05 : 1.7) * u / s; if (E) c.clip(M.zone); c.stroke(M.cote); }
+    else { c.shadowColor = A; c.shadowBlur = 16 * u; c.strokeStyle = A; c.lineWidth = 2.2 * u / s; c.stroke(M.cote); c.shadowBlur = 6 * u; c.stroke(M.cote); c.shadowBlur = 0; c.strokeStyle = 'rgba(255,255,255,.88)'; c.lineWidth = 0.9 * u / s; c.stroke(M.cote); } c.restore();
+    if (E) { c.save(); const g = c.createLinearGradient(ox, oy, ox + W * s, oy + H * s); g.addColorStop(0, N()[3].c); g.addColorStop(0.5, '#8FA6D8'); g.addColorStop(1, N()[9].c); c.strokeStyle = g; c.lineWidth = 2.2 * u; c.shadowColor = '#7FA0FF'; c.shadowBlur = 10 * u; c.strokeRect(ox, oy, W * s, H * s); c.restore(); }
+    c.textBaseline = 'middle'; const S = centres(), pris = [], coupe = (b) => pris.some((p) => b[0] < p[2] && b[2] > p[0] && b[1] < p[3] && b[3] > p[1]);
+    // Centres A et D : un point, son halo et la valeur peinte à cet endroit
+    for (const o of S) { const x = ox + o.x * s, y = oy + o.y * s, q = z.codes && z.codes.Q[Math.floor(o.y * z.codes.k) * z.codes.w + Math.floor(o.x * z.codes.k)], v = q ? N()[q % 20 - 1] : null, k = N()[o.s === 'A' ? 10 : 2].c; c.save(); for (const [r, a] of [[15, 0.16], [9.5, 0.26]]) { c.beginPath(); c.arc(x, y, r * u, 0, 7); c.fillStyle = `rgba(255,255,255,${a})`; c.fill(); } c.beginPath(); c.arc(x, y, 4 * u, 0, 7); c.fillStyle = '#fff'; c.shadowColor = '#fff'; c.shadowBlur = 8 * u; c.fill(); c.shadowBlur = 0; pris.push([x - 15 * u, y - 15 * u, x + 15 * u, y + 15 * u], pastille(c, v && q % 20 !== 7 && etat.chiffres ? `${o.s} ${v.p}` : o.s, x, y - 26 * u, 19 * u, u, k)); c.restore(); }
+    if (vigi()) for (const l of logos(z)) { const r = Math.max(9 * u, Math.min(22 * u, l.r * s * 0.74)), x = ox + l.x * s, y = oy + l.y * s, b = [x - r, y - r, x + r, y + r]; if (coupe(b)) continue; logo(c, PHEN[l.f - 1][2], x, y, r, N()[l.n].c, u); pris.push([b[0] - 3 * u, b[1] - 3 * u, b[2] + 3 * u, b[3] + 3 * u]); }
+    else if (etat.chiffres && !dessin) for (const e of z.zones) {   // chaque valeur prend la première place libre de sa zone
+      const q = N()[e.n - 1]; for (const l of e.l) { const x = ox + l.x * s, y = oy + l.y * s, T = S4 ? q.p : q.t; let t = S4 ? Math.max(11.5 * u, Math.min(17 * u, l.r * s * 0.42)) : Math.max(15 * u, Math.min(34 * u, l.r * s * 0.62)); c.font = `700 ${t}px "Exo 2", sans-serif`; const trop = S4 ? 1 : c.measureText(T).width / (2.05 * l.r * s); if (trop > 1) { t = Math.max(12.5 * u, t / trop); c.font = `700 ${t}px "Exo 2", sans-serif`; } const L = c.measureText(T).width / 2 + (S4 ? t * 0.5 : 5 * u); if (coupe([x - L, y - t * 0.8, x + L, y + t * 0.8])) continue;
+        if (S4) { pris.push(pastille(c, T, x, y, t, u, q.c)); break; } c.textAlign = 'center'; c.strokeStyle = q.c; c.lineWidth = t * 0.26; c.strokeText(T, x, y); c.fillStyle = clair(q.c) ? '#050A16' : '#FFFFFF'; c.fillText(T, x, y); pris.push([x - L, y - t * 0.7, x + L, y + t * 0.7]); break; }
+    }
+    // Les villes : le nom à droite du point, sinon à gauche, sinon rien, pour qu'aucun ne se chevauche
+    if (etat.villes) for (const [n, X, Y] of M.villes) {
+      const x = ox + X * s, y = oy + Y * s; if (x < 0 || y < 0 || x > w || y > h) continue; c.font = `600 ${12.5 * u}px "Exo 2", sans-serif`; c.textAlign = 'left'; const L = c.measureText(n).width, g0 = M.rectangle ? ox : 0, d0 = M.rectangle ? ox + W * s : w, libre = (b) => b[0] > g0 + 2 * u && b[2] < d0 - 2 * u && !coupe(b);
+      const t0 = [x + 7 * u, x - 7 * u - L].find((t) => libre([Math.min(t, x - 4 * u), y - 9 * u, Math.max(t + L, x + 4 * u), y + 9 * u])); if (!libre([x - 3 * u, y - 3 * u, x + 3 * u, y + 3 * u])) continue;
+      if (t0 == null) continue; c.fillStyle = '#fff'; c.strokeStyle = 'rgba(3,7,14,.9)'; c.lineWidth = 3.6 * u; c.beginPath(); c.arc(x, y, 2.7 * u, 0, 7); c.stroke(); c.fill(); pris.push([Math.min(t0, x - 4 * u) - 2 * u, y - 9 * u, Math.max(t0 + L, x + 4 * u) + 2 * u, y + 9 * u]); c.strokeText(n, t0, y + 0.5 * u); c.fillText(n, t0, y + 0.5 * u);
+    }
+    c.restore();
+  }
+
+  // ---------- L'écran ------------------------------------------------------
+  const can = $('#carte'), ctx = can.getContext('2d'), petit = Math.min(screen.width, screen.height) < 700, v = { z: 1, x: 0, y: 0, base: 1, w: 0, h: 0, d: 1 };
+  const dessous = toile(1, 1), dessus = toile(1, 1); let Z = null, sale = true, attente = false, cours = null, souris = null;
+  const ech = () => v.base * v.z, monde = (e) => { const b = can.getBoundingClientRect(); return [(e.clientX - b.left - v.x) / ech(), (e.clientY - b.top - v.y) / ech()]; };
+  function borner() { const m = 40, w = W * ech(), h = H * ech(); v.x = w < v.w ? (v.w - w) / 2 : Math.max(v.w - w - m, Math.min(m, v.x)); v.y = h < v.h ? (v.h - h) / 2 : Math.max(v.h - h - m, Math.min(m, v.y)); $('#z-tout').hidden = v.z < 1.02; $('#z-moins').disabled = v.z < 1.02; }
+  function mesurer() { const b = $('#ecran').getBoundingClientRect(); if (!b.width) return; v.w = b.width; v.h = b.height; v.d = Math.min(2, devicePixelRatio || 1); for (const c of [can, dessous, dessus]) { c.width = Math.round(v.w * v.d); c.height = Math.round(v.h * v.d); } v.base = Math.min((v.w - 26) / W, (v.h - 26) / H); borner(); refaire(); }
+  function refaire() { sale = true; demander(); } function demander() { if (!attente) { attente = true; requestAnimationFrame(peindre); } }
+  function peindre() {
+    attente = false; if (!Z) return; const s = ech() * v.d, ox = v.x * v.d, oy = v.y * v.d, w = can.width, h = can.height;
+    if (sale) { sale = false; const a = dessous.getContext('2d'), b = dessus.getContext('2d'); fond(a, w, h, v.d, s, ox, oy); Z.trait = v.d; b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, w, h); traits(b, Z, s, ox, oy, v.d, w, h, cours && cours.t === 'p'); }
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(dessous, 0, 0); encre(ctx, Z, s, ox, oy); ctx.drawImage(dessus, 0, 0);
+    if (cours && cours.t === 'z' && cours.q.length > 2) { const c = couleur(cours.n) || FICHES.vigi.niv[0].c; ctx.save(); ctx.setTransform(s, 0, 0, s, ox, oy); tracer(ctx, cours.q, true); ctx.fillStyle = c + '66'; ctx.fill(); tracer(ctx, cours.q); ctx.lineJoin = ctx.lineCap = 'round'; ctx.shadowColor = c; ctx.shadowBlur = 14 * v.d; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3 * v.d / s; ctx.stroke(); ctx.restore(); }
+    if (cours && cours.t === 'd') { ctx.save(); ctx.setTransform(s, 0, 0, s, ox, oy); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.4 * v.d / s; cours.c.forEach((i) => ctx.stroke(M.deps[i].p)); ctx.restore(); }
+    if (souris && !cours && K().mode === 'dep' && souris.dep != null) { ctx.save(); ctx.setTransform(s, 0, 0, s, ox, oy); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.2 * v.d / s; ctx.stroke(M.deps[souris.dep].p); ctx.restore(); }
+    if (souris && souris.fine && ['pince', 'gomme'].includes(K().mode)) { ctx.save(); ctx.setTransform(s, 0, 0, s, ox, oy); ctx.beginPath(); ctx.arc(souris.p[0], souris.p[1], K().taille, 0, 7); ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = 4 * v.d / s; ctx.stroke(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8 * v.d / s; ctx.stroke(); ctx.restore(); }
+  }
+  const depAu = (p) => { const i = M.deps.findIndex((d) => ctx.isPointInPath(d.p, p[0], p[1])); return i < 0 ? null : i; };
+  function depSous(p) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const i = depAu(p); ctx.restore(); return i; }
+  const niveauAu = (p) => { const d = Z.clecture.getImageData(Math.round(p[0] * Z.k), Math.round(p[1] * Z.k), 1, 1).data; let b = 60, n = 0; N().forEach((q, i) => { const e = [1, 3, 5].reduce((s, j, k) => s + Math.abs(parseInt(q.c.slice(j, j + 2), 16) - d[k]), 0); if (d[3] > 200 && e < b) { b = e; n = vigi() ? i : i + 1; } }); return n; };
+  // Même niveau mais autre phénomène : on change le logo au lieu d'effacer
+  function memeLogo(i, p) { if (!vigi()) return true; const k = K(), o = k.ops.filter((x) => x.t === 'd' && x.c.includes(i)).pop(), z = Z.codes, q = z && z.Q[Math.floor(p[1] * z.k) * z.w + Math.floor(p[0] * z.k)]; return (o ? rang(o.f) : q ? Math.floor(q / 20) : 0) === rang(k.phen); }
+  function lieu(i) { const e = $('#lieu'); e.hidden = i == null; if (i != null) e.textContent = M.deps[i].nom + (M.deps[i].code ? ` (${M.deps[i].code})` : ''); }
+
+  // Les doigts et la souris : un seul point dessine, deux points zooment
+  const doigts = new Map(); let pince = null, glisse = null;
+  function commencer(p) {
+    const k = K(), m = k.mode; if (m === 'main') return; if (m === 'A' || m === 'D') { if (p[0] < 0 || p[1] < 0 || p[0] > W || p[1] > H) return; k.ops.push({ t: 's', s: m, x: Math.round(p[0]), y: Math.round(p[1]) }); k.annules = []; garder(); boutons(); return refaire(); }
+    if (m === 'dep') { const i = depSous(p); cours = { t: 'd', n: i != null && k.niv === niveauAu(p) && memeLogo(i, p) ? 0 : k.niv, c: i == null ? [] : [i] }; if (i != null) { poser(Z, Object.assign({}, cours, { c: [i] })); couper(Z); lieu(i); } }
+    else { cours = { t: m === 'zone' ? 'z' : 'p', n: m === 'gomme' ? 0 : k.niv, q: p.map(Math.round) }; if (m !== 'zone') { cours.r = k.taille; poser(Z, cours); couper(Z); sale = true; } } demander();
+  }
+  function continuer(p) {
+    const o = cours; if (o.t === 'd') { const i = depSous(p); if (i != null && !o.c.includes(i)) { o.c.push(i); poser(Z, { t: 'd', n: o.n, c: [i] }); couper(Z); } lieu(i); return demander(); }
+    const q = o.q, n = q.length, min = 2.5 / ech(); if (Math.hypot(p[0] - q[n - 2], p[1] - q[n - 1]) < min) return; q.push(Math.round(p[0]), Math.round(p[1]));
+    if (o.t === 'p') { poser(Z, { t: 'p', n: o.n, r: o.r, q: q.slice(-8) }); couper(Z); } demander();
+  }
+  function terminer(annule) {
+    const o = cours, k = K(); cours = null; if (!o) return; const bon = !annule && (o.t === 'd' ? o.c.length : o.t === 'z' ? o.q.length >= 8 : true);
+    if (bon) { if (vigi() && o.n && k.phen) o.f = k.phen; k.ops.push(o); k.annules = []; } rejouer(Z); garder(); boutons(); refaire(); if (o.t === 'z' && !bon && !annule) dire('Trait trop court : entoure une zone plus grande.');
+  }
+  can.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button > 2) return; e.preventDefault(); can.setPointerCapture(e.pointerId); doigts.set(e.pointerId, [e.clientX, e.clientY]); souris = e.pointerType === 'mouse' ? souris : null;
+    if (doigts.size === 2) { terminer(true); const [a, b] = [...doigts.values()]; pince = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: v.z, m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], x: v.x, y: v.y }; glisse = null; return; }
+    if (doigts.size > 2) return; if (K().mode === 'main' || e.button) { glisse = [e.clientX, e.clientY, v.x, v.y]; return; } commencer(monde(e));
+  });
+  can.addEventListener('pointermove', (e) => {
+    if (doigts.has(e.pointerId)) doigts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pince && doigts.size >= 2) { const [a, b] = [...doigts.values()], r = can.getBoundingClientRect(), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], z = Math.max(1, Math.min(7, pince.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pince.d)), f = z / pince.z; v.x = m[0] - r.left - (pince.m[0] - r.left - pince.x) * f; v.y = m[1] - r.top - (pince.m[1] - r.top - pince.y) * f; v.z = z; borner(); return refaire(); }
+    if (glisse) { v.x = glisse[2] + e.clientX - glisse[0]; v.y = glisse[3] + e.clientY - glisse[1]; borner(); return refaire(); }
+    if (cours) return (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]).forEach((x) => cours && continuer(monde(x)));
+    if (e.pointerType === 'mouse') { const p = monde(e), d = K().mode === 'dep' ? depSous(p) : null; souris = { p, fine: true, dep: d }; if (K().mode === 'dep') lieu(d); demander(); }
+  });
+  const lever = (annule) => (e) => { if (!doigts.delete(e.pointerId)) return; if (pince) { if (doigts.size < 2) pince = null; return; } glisse = null; if (cours) terminer(annule); if (e.pointerType !== 'mouse') lieu(null); };
+  can.addEventListener('pointerup', lever(false)); can.addEventListener('pointercancel', lever(true)); can.addEventListener('pointerleave', () => { souris = null; if (!cours) lieu(null); demander(); }); can.addEventListener('contextmenu', (e) => e.preventDefault());
+  function zoomer(f, cx, cy) { const z = Math.max(1, Math.min(7, v.z * f)), g = z / v.z; cx = cx == null ? v.w / 2 : cx; cy = cy == null ? v.h / 2 : cy; v.x = cx - (cx - v.x) * g; v.y = cy - (cy - v.y) * g; v.z = z; borner(); refaire(); }
+  can.addEventListener('wheel', (e) => { if (!e.ctrlKey) return; e.preventDefault(); const b = can.getBoundingClientRect(); zoomer(Math.exp(-e.deltaY / 240), e.clientX - b.left, e.clientY - b.top); }, { passive: false });
+  $('#z-plus').onclick = () => zoomer(1.6); $('#z-moins').onclick = () => zoomer(1 / 1.6); $('#z-tout').onclick = () => { v.z = 1; borner(); refaire(); };
+
+  // ---------- Les commandes --------------------------------------------------
+  const dire = (t) => { $('#annonce').textContent = t; const a = $('#aide'); a.textContent = t; clearTimeout(dire.t); dire.t = setTimeout(aide, 3200); };
+  const aide = () => { const t = MODES[K().mode][2]; $('#aide').textContent = M.rectangle && K().mode === 'dep' ? 'Touche un pays pour le colorer, ou glisse pour en prendre plusieurs. Touche-le encore pour l\'effacer.' : t; };
+  function boutons() { const k = K(); $('#annuler').disabled = !k.ops.length; $('#refaire').disabled = !k.annules.length; $('#vider').disabled = !k.ops.length; }
+  function palette() {
+    const k = K(), P = $('#palette'); P.className = 'at-palette' + (vigi() ? ' quatre' : saison() ? ' sept' : N().length > 10 ? ' seize' : ''); P.replaceChildren(...N().map((q, i) => { const n = vigi() ? i : i + 1, b = el('button', { type: 'button', 'aria-pressed': String(n === k.niv && k.mode !== 'gomme') }, [q.p || q.t, q.b && el('small', { text: q.b })]); if (q.p) b.setAttribute('aria-label', q.t); b.style.setProperty('--k', q.c); b.style.setProperty('--kt', clair(q.c) ? '#050A16' : '#fff'); b.onclick = () => { k.niv = n; if (['gomme', 'main', 'A', 'D'].includes(k.mode)) k.mode = vigi() ? 'dep' : 'zone'; garder(); commandes(); }; return b; }));
+  }
+  function rond() { const k = K(), r = $('#rond'), t = Math.max(5, Math.min(38, 2 * k.taille * v.base * 0.62)); r.style.width = r.style.height = t + 'px'; r.style.setProperty('--k', k.mode === 'gomme' ? '#8C9BB5' : couleur(k.niv) || FICHES.vigi.niv[0].c); }
+  function commandes() {
+    const k = K(); palette(); $('#modes').replaceChildren(...Object.entries(MODES).filter(([m]) => !'AD'.includes(m) || (saison() && etat.dom === 'ea')).map(([m, [nom, d]]) => { if (m === 'dep' && M.rectangle) nom = 'Pays'; const b = el('button', { type: 'button', 'aria-pressed': String(m === k.mode), html: ico(d) }); b.append(el('span', { text: nom })); b.onclick = () => { k.mode = m; garder(); commandes(); }; return b; }));
+    $('#bloc-taille').hidden = !['pince', 'gomme'].includes(k.mode); $('#bloc-dep').hidden = k.mode !== 'dep'; $('#taille').value = k.taille; $('#ecran').className = `at-ecran ${k.mode === 'gomme' ? 'pince' : k.mode}${M.rectangle ? ' ea' : ''}`; $('#modes').classList.toggle('sept', M.rectangle); rond(); aide(); boutons(); demander();
+  }
+  // Le domaine change le fond de carte : les calques sont refaits à sa taille
+  function domaine() { const d = saison() ? etat.dom : 'fr'; if (!CARTES[d]) CARTES[d] = lireCarte(GEO_EA, GEO_EA.v, true); if (M !== CARTES[d] || !Z) { M = CARTES[d]; W = M.w; H = M.h; Z = calques(petit ? 1150 : 1500); v.z = 1; Z.trait = v.d; $('#carte').setAttribute('aria-label', d === 'fr' ? 'Carte de France à colorier' : 'Carte euro-atlantique à colorier');
+    $('#choix-dep').replaceChildren(el('option', { value: '', text: 'Choisir' }), ...M.deps.map((x, i) => el('option', { value: i, text: `${x.code} ${x.nom}`.trim() }))); if (v.w) { v.base = Math.min((v.w - 26) / W, (v.h - 26) / H); borner(); } }
+    if (!saison()) Z.champ = null; else if (!Z.champ) Z.champ = nouveauChamp(Z.L); else Z.champ.teintes = degrade(N()); }
+  // Les réglettes au-dessus de la carte : le mode du froid et de la neige, le domaine et le paramètre du saisonnier
+  function reglette(id, choix, actif, poserChoix) { const e = $(id); e.hidden = !choix; if (choix) e.replaceChildren(...choix.map(([k, n]) => { const b = el('button', { type: 'button', 'aria-pressed': String(k === actif), text: n }); b.onclick = () => { poserChoix(k); changer(etat.outil); $(id + ' [aria-pressed="true"]').focus({ preventScroll: true }); }; return b; })); }
+  function regler() {
+    const S = saison(), F = etat.outil === 'froid', G = etat.outil === 'neige'; $('#saison').hidden = $('#unite').hidden = vigi(); if (S && etat.dom === 'fr' && etat.par === 'm') etat.par = 't'; $('#unite').textContent = vigi() ? '' : C().leg; $('#s-dom').setAttribute('aria-label', S ? 'Domaine' : 'Mode'); $('#s-par').setAttribute('aria-label', S ? 'Paramètre' : 'Ce que montre l\'échelle');
+    reglette('#s-dom', S ? Object.entries(DOMAINES) : F ? [['f', 'Fréquence'], ['i', 'Intensité']] : G ? [['f', 'Fréquence'], ['c', 'Cumul']] : null, S ? etat.dom : F ? etat.vf : etat.vn, (k) => { etat[S ? 'dom' : F ? 'vf' : 'vn'] = k; });
+    reglette('#s-par', S ? Object.entries(PARAMS).filter(([k]) => k !== 'm' || etat.dom === 'ea').map(([k, p]) => [k, p.nom]) : F && etat.vf === 'i' ? Object.entries(FROIDS).map(([k, f]) => [k, f[0]]) : null, S ? etat.par : etat.ref, (k) => { etat[S ? 'par' : 'ref'] = k; }); if (S) dates();
+  }
+  function dates() {
+    const o = (v, t, s) => { const e = el('option', { value: v, text: t }); e.selected = String(v) === String(s); return e; }, an = new Date().getFullYear(), ans = [...new Set([...Array.from({ length: 9 }, (_, i) => an - 3 + i), etat.an])].sort();
+    $('#periode').replaceChildren(el('optgroup', { label: 'Saisons' }, Object.entries(SAISONS).map(([k, [n, d]]) => o(k, `${n} (${d})`, etat.per))), el('optgroup', { label: 'Mois' }, MOIS.map((n, i) => o(i, n, etat.per)))); $('#annee').replaceChildren(...ans.map((x) => o(x, anTexte(etat.per, x), etat.an)));
+  }
+  function changer(o) {
+    etat.outil = o; regler(); domaine(); $('#atelier').dataset.outil = o; $('#atelier').dataset.par = etat.par; document.querySelectorAll('.at-outil').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === o))); const k = K();
+    $('#titre-carte').value = k.titre; $('#jour-carte').value = k.jour; $('.at-enseigne').hidden = $('#attention').hidden = saison(); $('#avis').hidden = !saison(); $('#bloc-jour').hidden = saison(); $('#bloc-periode').hidden = !saison(); $('#precision').value = k.precision; $('#precision').placeholder = C().precision; $('#bloc-phen').hidden = !vigi(); $('#b-chiffres').hidden = vigi(); $('#b-chiffres').lastChild.textContent = N()[0].t.includes('%') && !saison() ? 'Pourcentages' : 'Valeurs'; phenomenes(); rejouer(Z); commandes(); refaire(); garder();
+  }
+  // Un phénomène choisi suit les gestes d'après, et complète les zones qui n'ont pas encore de logo
+  function phenomenes() { const k = K(); $('#phen').replaceChildren(...PHEN.map(([c, n, d]) => { const b = el('button', { type: 'button', 'aria-pressed': String(k.phen === c), html: ico(d) }); b.append(el('span', { text: n })); b.onclick = () => { k.phen = k.phen === c ? '' : c; if (k.phen) k.ops.forEach((o) => { if (o.n && !o.f) o.f = c; }); rejouer(Z); garder(); phenomenes(); refaire(); if (k.phen) dire(`${n} : son logo se pose dans les zones que tu colories.`); }; return b; })); }
+  $('#outils').replaceChildren(...Object.entries(OUTILS).map(([k, o]) => { const b = el('button', { type: 'button', class: 'at-outil', 'data-v': k, html: `<i>${ico(o.icone)}</i><span><b>${o.nom}</b><small>${o.sous}</small></span>` }); if (o.accent) b.style.setProperty('--c', o.accent); b.onclick = () => changer(k); return b; }));
+  $('#annuler').onclick = () => { const k = K(); if (k.ops.length) k.annules.push(k.ops.pop()); rejouer(Z); garder(); boutons(); refaire(); }; $('#refaire').onclick = () => { const k = K(); if (k.annules.length) k.ops.push(k.annules.pop()); rejouer(Z); garder(); boutons(); refaire(); };
+  $('#vider').onclick = () => { const k = K(); k.annules = k.ops.slice().reverse(); k.ops = []; rejouer(Z); garder(); boutons(); refaire(); dire('Carte effacée. « Refaire » la ramène, geste par geste.'); };
+  $('#taille').oninput = (e) => { K().taille = Number(e.target.value); rond(); demander(); }; $('#taille').onchange = garder;
+  $('#choix-dep').onchange = (e) => { if (e.target.value === '') return; const i = Number(e.target.value), k = K(); k.ops.push(Object.assign({ t: 'd', n: k.niv, c: [i] }, vigi() && k.niv && k.phen ? { f: k.phen } : {})); k.annules = []; rejouer(Z); garder(); boutons(); refaire(); dire(`${M.deps[i].nom} : ${N()[vigi() ? k.niv : k.niv - 1].t.toLowerCase()}.`); e.target.value = ''; };
+  for (const [id, c] of [['#titre-carte', 'titre'], ['#jour-carte', 'jour'], ['#precision', 'precision']]) $(id).oninput = (e) => { K()[c] = e.target.value; garder(); }; $('#signature').value = etat.signature; $('#signature').oninput = (e) => { etat.signature = e.target.value; garder(); };
+  $('#periode').onchange = (e) => { const v = e.target.value; etat.per = SAISONS[v] ? v : Number(v); dates(); garder(); }; $('#annee').onchange = (e) => { etat.an = Number(e.target.value); garder(); };   // la même période pour toutes les cartes du saisonnier
+  for (const [id, c] of [['#b-villes', 'villes'], ['#b-chiffres', 'chiffres']]) { const b = $(id); b.setAttribute('aria-pressed', String(etat[c])); b.onclick = () => { etat[c] = !etat[c]; b.setAttribute('aria-pressed', String(etat[c])); garder(); refaire(); }; }
+  const formats = () => document.querySelectorAll('#format button').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.v === etat.format)); b.onclick = () => { etat.format = b.dataset.v; garder(); formats(); }; }); formats();
+
+  // ---------- L'image finale -------------------------------------------------
+  const jourTexte = (j) => { const d = new Date(j + 'T12:00:00'); return isNaN(d) ? '' : new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d).replace(/ 1 /, ' 1er '); };
+  function ajuster(c, t, poids, taille, max) { let k = taille; do { c.font = `${poids} ${k}px "Exo 2", sans-serif`; k -= 2; } while (c.measureText(t).width > max && k > 16); return k + 2; }
+  function cadre(c, x, y, w, h, b, teinte, ep) { c.save(); c.beginPath(); c.moveTo(x + b, y); c.lineTo(x + w, y); c.lineTo(x + w, y + h - b); c.lineTo(x + w - b, y + h); c.lineTo(x, y + h); c.lineTo(x, y + b); c.closePath(); c.strokeStyle = teinte + '66'; c.lineWidth = 2; c.stroke(); c.strokeStyle = teinte; c.lineWidth = ep; c.shadowColor = teinte; c.shadowBlur = 16; const e = b * 1.3; c.beginPath(); c.moveTo(x + w - e, y); c.lineTo(x + w, y); c.lineTo(x + w, y + e); c.moveTo(x, y + h - e); c.lineTo(x, y + h); c.lineTo(x + e, y + h); c.moveTo(x, y + b); c.lineTo(x + b, y); c.moveTo(x + w - b, y + h); c.lineTo(x + w, y + h - b); c.stroke(); c.restore(); }
+  function enseigne(c, x, y, w, h) {   // le panneau néon : triangle attention, mention et renvoi vers Météo-France
+    const P = '#25CFFF', d = h * 0.62, tx = x + h * 0.24, xc = tx + d + (x + w - tx - d) / 2, l = w - (tx + d - x) - 34; c.save(); c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, 20) : c.rect(x, y, w, h); c.fillStyle = 'rgba(2,24,44,.62)'; c.fill(); c.strokeStyle = P; c.lineWidth = 4; c.shadowColor = P; for (const b of [34, 14]) { c.shadowBlur = b; c.stroke(); } c.shadowBlur = 0; c.strokeStyle = '#E2F9FF'; c.lineWidth = 1.6; c.stroke();
+    const J = '#FFD21C', p = new Path2D('M12 3.500L22 20.500H2zM12 10v5M12 17.900v.100'); c.save(); c.translate(tx, y + (h - d) / 2 - h * 0.02); c.scale(d / 24, d / 24); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = J; c.lineWidth = 2.3; c.shadowColor = J; for (const b of [30, 12]) { c.shadowBlur = b; c.stroke(p); } c.shadowBlur = 0; c.strokeStyle = '#FFF8D6'; c.lineWidth = 1; c.stroke(p); c.restore();
+    c.textAlign = 'center'; c.textBaseline = 'middle'; const lignes = [[MENTION[0].toUpperCase(), 700, 0.29, 0.26, 32], [MENTION[1], 600, 0.165, 0.54, 14], [RENVOI(), 600, 0.165, 0.77, 14]]; for (const [t, g, f, v2, b] of lignes) { const k = ajuster(c, t, g, Math.round(h * f), l); lueur(c, t, xc, y + h * v2, `${g} ${k}px "Exo 2", sans-serif`, P, b); } c.restore();
+  }
+  function legende(c, x, y, w, h, vertical) {
+    const V = N(), n = V.length, col = vertical && n > 13 ? 2 : 1, m = n / col; c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; const L = vertical && col < 2 ? V.slice().reverse() : V, g = vertical ? 7 : n > 10 ? 5 : 8, cw = vertical ? (w - g * (col - 1)) / col : (w - g * (n - 1)) / n, ch = vertical ? (h - g * (m - 1)) / m : h;
+    L.forEach((q, i) => { const X = vertical ? x + Math.floor(i / m) * (cw + g) : x + i * (cw + g), Y = vertical ? y + (i % m) * (ch + g) : y; c.save(); c.shadowColor = q.c; c.shadowBlur = 16; c.fillStyle = q.c; c.beginPath(); c.roundRect ? c.roundRect(X, Y, cw, ch, 10) : c.rect(X, Y, cw, ch); c.fill(); c.restore(); c.fillStyle = clair(q.c) ? '#050A16' : '#fff'; const t = q.p || (q.b ? `${q.t} (${q.b})` : q.t); ajuster(c, t, 700, Math.min(32, ch * 0.55), cw - 10); c.fillText(t, X + cw / 2, Y + ch / 2 + 1); }); c.restore();
+  }
+  // L'échelle du saisonnier : un seul ruban, les valeurs à côté et ses deux sens en toutes lettres
+  function ruban(c, x, y, w, h, vertical) {
+    const V = N(), n = V.length, par = PARAMS[etat.par], e = (vertical ? h : w) / n; c.save(); const forme = () => { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, Math.min(w, h) / 2) : c.rect(x, y, w, h); };
+    for (const [t, i] of [[V[1].c, 0], [V[11].c, 1]]) { c.save(); const G = vertical ? c.createLinearGradient(0, y + h, 0, y) : c.createLinearGradient(x, 0, x + w, 0); G.addColorStop(i, t); G.addColorStop(0.5, t + '00'); c.shadowColor = t; c.shadowBlur = 26; forme(); c.fillStyle = G; c.fill(); c.restore(); }
+    c.save(); forme(); c.clip(); V.forEach((q, i) => { c.fillStyle = q.c; if (vertical) c.fillRect(x, y + h - (i + 1) * e, w, e + 0.7); else c.fillRect(x + i * e, y, e + 0.7, h); }); c.restore(); forme(); c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 1.8; c.stroke();
+    c.font = `600 ${vertical ? 27 : 31}px "Exo 2", sans-serif`; c.fillStyle = '#EAF1FC'; c.textBaseline = 'middle'; c.textAlign = vertical ? 'left' : 'center'; V.forEach((q, i) => (vertical ? c.fillText(q.p, x + w + 20, y + h - (i + 0.5) * e + 1) : c.fillText(q.p, x + (i + 0.5) * e, y + h + 32)));
+    c.font = `600 ${vertical ? 28 : 30}px "Exo 2", sans-serif`; const [B, T] = [V[2].c, V[10].c]; if (vertical) { c.fillStyle = T; c.fillText(par.haut, x + w + 130, y + e * 0.5 + 1); c.fillStyle = B; c.fillText(par.bas, x + w + 130, y + h - e * 0.5 + 1); } else { c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.fillStyle = B; c.fillText(par.bas, x + 4, y - 22); c.textAlign = 'right'; c.fillStyle = T; c.fillText(par.haut, x + w - 4, y - 22); c.textAlign = 'center'; c.fillStyle = '#D3DEEF'; ajuster(c, par.leg, 600, 28, w - 2 * 330); c.fillText(par.leg, x + w / 2, y - 22); } c.restore();
+  }
+  async function composer() {
+    try { await Promise.all([600, 700].map((p) => document.fonts.load(`${p} 40px "Exo 2"`, 'Aé%'))); } catch (e) { /* police de secours */ }
+    const v45 = etat.format === '4x5', w = v45 ? 1620 : 1920, h = v45 ? 2025 : 1080, img = toile(w, h), c = img.getContext('2d'), k = K(), o = O(), A = accent(), m = v45 ? 70 : 56, u = v45 ? 1.9 : 1.55;
+    const E = M.rectangle, xt = E ? 1360 : 1130, S4 = saison(), zone = v45 ? { x: m, y: S4 ? 350 : 330, w: w - 2 * m, h: S4 ? (E ? 1330 : 1370) : 1236 } : { x: m, y: m, w: (E ? 1250 : 1010), h: h - 2 * m }, s = Math.min(zone.w / W, zone.h / H), ox = zone.x + (zone.w - W * s) / 2, oy = zone.y + (zone.h - H * s) / 2, z = calques(Math.round(W * s)); z.trait = u; fond(c, w, h, u, s, ox, oy); rejouer(z); encre(c, z, s, ox, oy); traits(c, z, s, ox, oy, u, w, h, false);
+    const phs = vigi() ? PHEN.filter((_, i) => z.zones.some((e) => e.f === i + 1)) : [], tx = v45 ? m + 6 : xt, tw = v45 ? w - 2 * m - 12 : w - xt - m, titre = (k.titre.trim() || C().titre), jour = saison() ? periode() : jourTexte(k.jour), J = jour && jour[0].toUpperCase() + jour.slice(1);
+    c.textBaseline = 'alphabetic'; c.textAlign = 'left'; let y = v45 ? 138 : 150; if (S4) { c.font = `700 ${v45 ? 30 : 25}px "Exo 2", sans-serif`; if ('letterSpacing' in c) c.letterSpacing = '5px'; c.fillStyle = A; c.fillText(`${PARAMS[etat.par].nom} · ${DOMAINES[etat.dom]}`.toUpperCase(), tx, y - (v45 ? 38 : 48)); if ('letterSpacing' in c) c.letterSpacing = '0px'; y += v45 ? 52 : 22; } const t = ajuster(c, titre, 700, v45 ? 92 : 68, tw); c.save(); c.shadowColor = A; c.shadowBlur = 30; c.fillStyle = '#fff'; c.fillText(titre, tx, y); c.restore(); y += v45 ? 68 : 58;
+    if (J) { ajuster(c, J, 600, v45 ? 44 : 36, tw); c.fillStyle = S4 ? '#F2F6FF' : A; c.fillText(J, tx, y); y += v45 ? 62 : 52; }
+    if (phs.length) {   // les phénomènes présents sur la carte, avec leur logo
+      let t = v45 ? 38 : 31, X = tx; const large = () => { c.font = `600 ${t}px "Exo 2", sans-serif`; return phs.reduce((a, p) => a + c.measureText(p[1]).width + t * 2.35, -t * 0.7); }; while (large() > tw && t > 15) t--; c.fillStyle = '#EAF1FC';
+      for (const p of phs) { const e = t * 1.2 / 24; c.save(); c.translate(X, y - t * 0.95); c.scale(e, e); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = A; c.lineWidth = 2.6; c.shadowColor = A; for (const b of [20, 8]) { c.shadowBlur = b; c.stroke(new Path2D(p[2])); } c.shadowBlur = 0; c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.stroke(new Path2D(p[2])); c.restore(); c.fillText(p[1], X + t * 1.5, y); X += c.measureText(p[1]).width + t * 2.35; } y += v45 ? 54 : 46;
+    }
+    if (k.precision.trim()) { const T = k.precision.trim(); ajuster(c, T, 500, v45 ? 36 : 30, tw); c.fillStyle = '#D3DEEF'; c.fillText(T, tx, y); }
+    const pied = [etat.signature.trim() && 'Par ' + etat.signature.trim(), 'Hiver Scope'].filter(Boolean).join('  ·  ');
+    const petitTexte = (t, x, y) => { c.font = `600 ${v45 ? 28 : 24}px "Exo 2", sans-serif`; c.fillStyle = '#9FB0C9'; c.fillText(t, x, y); };
+    if (v45) {
+      if (S4) ruban(c, m, 1806, w - 2 * m, 48); else { if (!vigi()) { c.font = '600 30px "Exo 2", sans-serif'; c.fillStyle = '#D3DEEF'; c.fillText(C().leg, m + 6, 1622); } legende(c, m, vigi() ? 1616 : 1642, w - 2 * m, vigi() ? 96 : 74); enseigne(c, m, 1738, w - 2 * m, 192); }
+      petitTexte(pied, m + 6, 1975); c.textAlign = 'right'; petitTexte('Dessinée à la main', w - m - 6, 1975);
+    } else {
+      const yl = Math.max(phs.length && k.precision.trim() ? 400 : 370, 0); if (!vigi()) { ajuster(c, C().leg, 600, 27, tw); c.fillStyle = '#D3DEEF'; c.fillText(C().leg, tx, yl - 14); }
+      if (S4) ruban(c, tx, yl + 12, 46, 570, true); else { legende(c, tx, yl + (vigi() ? 0 : 8), tw, vigi() ? 300 : 420, true); enseigne(c, tx, 818, tw, 156); } petitTexte(pied, tx, 1016); if (S4) { c.textAlign = 'right'; petitTexte('Dessinée à la main', tx + tw, 1016); }
+    }
+    cadre(c, 26, 26, w - 52, h - 52, 44, A, 5); return img;
+  }
+  let adresse = null; const D = $('#apercu');
+  $('#creer').onclick = async () => {
+    const b = $('#creer'), avant = b.innerHTML; b.disabled = true; b.textContent = 'Création de l\'image…'; await new Promise((r) => setTimeout(r, 40)); try {
+      const img = await composer(), blob = await new Promise((r) => img.toBlob(r, 'image/png')); if (!blob) throw new Error('image'); if (adresse) URL.revokeObjectURL(adresse); adresse = URL.createObjectURL(blob);
+      const nom = `hiver-scope-${C().fichier}-${saison() ? periode().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ /g, '-') : K().jour || 'carte'}.png`, F = typeof File === 'function' ? new File([blob], nom, { type: 'image/png' }) : null; $('#image').src = adresse; $('#image').alt = `${K().titre}, ${saison() ? periode() : jourTexte(K().jour)}.` + (saison() ? '' : ` ${MENTION.join('. ')}. ${RENVOI()}.`); const t = $('#telecharger'); t.href = adresse; t.download = nom; D.classList.toggle('large', etat.format !== '4x5');
+      const p = $('#partager'); p.hidden = !(F && navigator.canShare && navigator.canShare({ files: [F] })); p.onclick = () => navigator.share({ files: [F], title: K().titre }).catch(() => {});
+      const q = $('#copier'); q.hidden = !(p.hidden && navigator.clipboard && window.ClipboardItem); q.textContent = 'Copier'; q.onclick = async () => { try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); q.textContent = 'Copiée'; } catch (e) { q.textContent = 'Copie refusée'; } };
+      D.showModal();
+    } catch (e) { dire('L\'image n\'a pas pu être créée. Ferme quelques onglets, puis réessaie.'); } b.innerHTML = avant; b.disabled = false;
+  };
+  $('#fermer').onclick = () => D.close(); D.addEventListener('click', (e) => { if (e.target === D) D.close(); });
+
+  // Thème, partagé avec les autres pages
+  const theme = () => { $('#theme-texte').textContent = document.documentElement.dataset.theme === 'light' ? 'Thème sombre' : 'Thème clair'; }; theme();
+  $('#theme').onclick = () => { const l = document.documentElement.dataset.theme !== 'light'; if (l) document.documentElement.dataset.theme = 'light'; else delete document.documentElement.dataset.theme; try { localStorage.setItem('portail-theme', l ? 'clair' : 'sombre'); } catch (e) { /* non gardé */ } theme(); };
+  window.ResizeObserver ? new ResizeObserver(mesurer).observe($('#ecran')) : addEventListener('resize', mesurer);
+  if (document.fonts && document.fonts.ready) document.fonts.load('600 14px "Exo 2"').then(refaire, () => {});
+  changer(etat.outil); mesurer();
+})();
+</script>
+</body>
+</html>

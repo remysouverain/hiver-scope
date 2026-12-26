@@ -1281,6 +1281,20 @@ dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width
 @media (max-width: 720px) { .releve .e { font-size: 1rem; } .releve tfoot .moy .e.m { font-size: 1.1875rem; } }
 .bilan-m i.m { text-shadow: 0 0 calc(9px * var(--lueur)) color-mix(in srgb, var(--g, transparent) calc(var(--gf, 0) * 60%), transparent); }
 :root[data-theme="light"] .releve :is(.e, i) { text-shadow: none; }
+
+/* ---- Le cadre des graphiques, le même que celui de l'ITN, à la couleur de chaque onglet ---- */
+.cadre-n, .coins-n { fill: none; pointer-events: none; } .cadre-n { stroke: color-mix(in srgb, var(--o) 40%, transparent); stroke-width: 1; } .coins-n { stroke: var(--o); stroke-width: 2.4; filter: drop-shadow(0 0 calc(7px * var(--lueur)) var(--o)); } .etroit .coins-n { stroke-width: 2; }
+path.panneau { stroke: none; }
+
+/* ---- Trois pages : le menu du haut ---- */
+.page.atelier { --p: #FF7AC6; } :root[data-theme="light"] .page.atelier { --p: #B01E78; }
+.site-nav { max-width: 960px; }
+@media (min-width: 1181px) { .barre-haut .site-nav { gap: 10px; } .site-nav .page { padding: 9px 12px 9px 10px; gap: 11px; } .site-nav .page b { font-size: 1.0625rem; } .site-nav .page small { font-size: .8125rem; } .site-nav .page i { width: 40px; height: 40px; } }
+@media (max-width: 720px) { .barre-haut .site-nav { gap: 7px; } .site-nav .page { flex-direction: column; justify-content: center; gap: 6px; min-height: 86px; padding: 9px 4px 10px; text-align: center; } .site-nav .page b { font-size: .8438rem; line-height: 1.15; } .site-nav .page small { display: none; } .site-nav .page i { display: grid; width: 32px; height: 32px; } }
+@media (max-width: 359px) { .site-nav .page b { font-size: .75rem; } }
+@media (min-width: 1181px) { .site-nav .page { padding: 9px; gap: 9px; } .site-nav .page i { width: 36px; height: 36px; } .site-nav .page b { font-size: .9375rem; white-space: nowrap; } .site-nav .page small { font-size: .75rem; white-space: nowrap; } }
+@media (min-width: 1181px) and (max-width: 1279px) { .site-nav .page b { font-size: .875rem; } .site-nav .page small { font-size: .6875rem; } .site-nav .page i { width: 32px; height: 32px; } }
+/* ---- fin du menu ---- */
 </style>
 </head>
 <body>
@@ -1292,6 +1306,7 @@ dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width
     <nav class="site-nav" aria-label="Pages de Hiver Scope">
       <a class="page hiver" href="./" aria-current="page"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8M9.6 4.2L12 6.4l2.4-2.2M9.6 19.8L12 17.6l2.4 2.2"/></svg></i><span><b>Le climat hivernal</b><small>Normales, records, vagues de froid</small></span></a>
       <a class="page circ" href="circulation.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h11a3 3 0 1 0-3-3M3 14.5h15a2.8 2.8 0 1 1-2.8 2.8M3 12h6"/></svg></i><span><b>Circulation atmosphérique</b><small>Les 7 régimes de temps en hiver</small></span></a>
+      <a class="page atelier" href="atelier.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c3 0 4.500-1.300 4.500-3.500A2.500 2.500 0 0 0 4 16.500c0 1.500-.500 2.500-2 3.500zM9 14.500L19.500 4a1.400 1.400 0 0 1 2 2L11 16.500"/></svg></i><span><b>Atelier de cartes</b><small>Dessine vigilance, froid et neige</small></span></a>
     </nav>
     <button type="button" class="theme" id="theme">
       <svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></svg>
@@ -2017,11 +2032,19 @@ dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width
     degrade('orbe', 'radialGradient', { cx: 0.5, cy: 0.5, r: 0.5, fx: 0.36, fy: 0.3 }, [[0, 'vdf-eclat', 0.7], [0.4, 'vdf', 0.32], [0.8, 'vdf', 0.24], [1, 'vdf', 0.62]]);
     degrade('bande', 'linearGradient', { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, 'vdf', 0.32], [1, 'vdf', 0.07]]);
     const fond = el('g', null, svg);
-    return { W, H, svg, defs, u, etroit, fond, boite, url: (id) => `url(#${u}-${id})`,
+    return { W, H, svg, defs, u, etroit, fond, boite, cadres: [], url: (id) => `url(#${u}-${id})`,
       // Dégradé calé sur l'axe vertical : la couleur dépend de la valeur, pas de la longueur de la barre
       champ: (id, y1, y2, stops) => { degrade(id, 'linearGradient', { x1: 0, x2: 0, y1, y2, gradientUnits: 'userSpaceOnUse' }, stops); return `url(#${u}-${id})`; },
       halo: (op) => el('g', { filter: `url(#${u}-neon)`, style: `opacity:calc(${op} * var(--lueur))`, 'pointer-events': 'none' }, svg),
       couche: (op) => el('g', { filter: `url(#${u}-lueur)`, style: `opacity:calc(${op} * var(--lueur))`, 'pointer-events': 'none' }, svg) };
+  }
+
+  // Le cadre commun à tous les graphiques : deux coins biseautés et deux équerres, à la couleur de l'onglet.
+  // Il est posé au-dessus du tracé par piloter(). o : fond (un panneau sombre derrière), socle (les barres partent du bas : le coin du bas reste droit), petit, q (groupe d'une case)
+  function cadrer(T, x1, y1, x2, y2, o) {
+    o = o || {}; const s = o.petit || T.etroit, c = o.petit ? (T.etroit ? 8 : 12) : s ? 12 : 20, e = o.petit ? (T.etroit ? 9 : 16) : s ? 14 : 26, a = x1 + 0.5, b = y1 + 0.5, X = x2 - 0.5, Y = y2 + (o.socle ? 0.5 : -0.5), br = o.socle ? `V${Y}` : `V${Y - c}L${X - c},${Y}`, d = `M${a + c},${b}H${X}${br}H${a}V${b + c}Z`;
+    if (o.fond) el('path', { d, class: 'panneau ' + (o.classe || '') }, o.q || T.fond);
+    T.cadres.push([d, `M${X - e},${b}H${X}V${b + e}M${a},${Y - e}V${Y}H${a + e}M${a},${b + c}L${a + c},${b}` + (o.socle ? `M${X - e},${Y}H${X}V${Y - e}` : `M${X - c},${Y}L${X},${Y - c}`)]); return d;
   }
 
   // Échelle ajustée aux données : le tracé remplit la hauteur, les graduations restent rondes
@@ -2132,6 +2155,7 @@ dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width
       if (parler) $('#annonce').textContent = d.titre + ' : ' + d.vals.map((v) => v.l + ' ' + v.v).join(', ');
     }
 
+    T.cadres.forEach(([d, coins]) => { el('path', { d, class: 'cadre-n' }, svg); el('path', { d: coins, class: 'coins-n' }, svg); });
     const capte = el('rect', { x: 0, y: 0, width: W, height: H, class: 'capte' }, svg);
     const ou = (ev) => { const b = svg.getBoundingClientRect(), s = W / b.width; return o.cherche((ev.clientX - b.left) * s, (ev.clientY - b.top) * s); };
     let x0 = null, glisse = false;
@@ -2212,6 +2236,7 @@ dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width
     const T = toile(o.boite, o.hauteur || [400, 290], o.nom), M = marges(T), svg = T.svg, lignes = o.lignes;
     const E = echelle([...lignes.map((r) => r[o.champ]), o.ref], { zero: true, haut: 0.09, entier: o.dec === 0, mini: 3, cible: T.etroit ? 5 : 6 });
     const y = ordonnees(T, M, E, (v, d) => fmt(v, d), o.unite, 0), P = parHiver(T, M, lignes);
+    cadrer(T, M.l, M.t - 10, T.W - M.r, T.H - M.b, { socle: true });
     const finRef = o.ref != null ? reference(T, M, y, o.ref, o.refNom) : null;
     const lueur = T.couche(0.5), groupes = [];
     lignes.forEach((r, i) => {
@@ -2235,7 +2260,7 @@ dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width
     const T = toile(o.boite, o.hauteur, o.nom), M = marges(T, { t: 34, l: T.etroit ? 34 : 48, r: T.etroit ? 6 : 8, b: 38 }), svg = T.svg, lignes = o.lignes, tt = o.tendance, et = T.etroit;
     const E = echelle([0, ...(o.vals || lignes.flatMap((r) => [r.anomalie, r.loess_bas, r.loess_haut]))], { cible: et ? 6 : 7, bas: et ? 0.13 : 0.1, haut: 0.09 });
     const P = parHiver(T, M, lignes, o.annee), haut = M.t - 6, bas = T.H - M.b; P.bw = Math.max(3, Math.min(30, P.bande * 0.74));
-    el('rect', { x: M.l, y: haut, width: T.W - M.l - M.r, height: bas - haut, rx: et ? 9 : 14, class: 'panneau' }, T.fond);
+    cadrer(T, M.l, haut, T.W - M.r, bas, { fond: true });
     const couche0 = el('g', null, svg), y = ordonnees(T, M, E, signe, o.unite || '°C d\'écart à la normale', 0), y0 = y(0), pt = (i, v) => P.x(i).toFixed(1) + ',' + y(v).toFixed(1), courbe = (I, f) => douce(I.map((i) => [P.x(i), y(f(lignes[i]))]));
     // Une zone d'incertitude : un voile discret et deux bords fins, derrière les barres
     const zone = (I, f1, f2) => { const a = courbe(I, f1), b = courbe(I, f2); el('path', { d: 'M' + a + 'L' + I.slice().reverse().map((i) => pt(i, f2(lignes[i]))).join('L') + 'Z', class: 'ec-zone' }, couche0); for (const d of [a, b]) el('path', { d: 'M' + d, class: 'ec-bord' }, couche0); };
@@ -3029,7 +3054,7 @@ dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width
   function grapheDates(ici, mode, K) {
     const recs = mode === 'records', temp = mode === 'temp', per = etat.cadre[ici], D = datesHiver(C).filter((p) => per === 'djf' || p.k === per), n = D.length, m = C.meta, ref = `${m.hiver_ref[0]}-${m.hiver_ref[1]}`, depuis = labelHiver(m.hiver_analyse[0]);
     const T = toile($('#chart-' + ici), recs ? [500, 420] : [420, 350], recs ? 'Records de froid et de douceur de chaque jour' : temp ? 'Températures normales de chaque jour' : 'Fréquence du gel de chaque jour'), et = T.etroit, M = marges(T, { t: et ? 36 : 40, l: et ? (recs || temp ? 34 : 42) : 48, r: et ? 4 : 6, b: 38 }), svg = T.svg, iw = T.W - M.l - M.r, pas = iw / n, x = (i) => M.l + (i + 0.5) * pas, haut = 4, bas = T.H - M.b;
-    el('rect', { x: M.l, y: haut, width: iw, height: bas - haut, rx: et ? 10 : 14, class: 'panneau' }, T.fond);
+    cadrer(T, M.l, haut, T.W - M.r, bas, { fond: true, socle: !recs && !temp });
     const V = recs ? D.flatMap((p) => [p.r.tnBas.v, p.r.txHaut.v]) : temp ? [0, ...D.flatMap((p) => [p.tn, p.tx])] : D.flatMap((p) => [p.gel, p.sd]);
     const E = recs || temp ? echelle(V, { cible: et ? 5 : 6, bas: recs ? 0.11 : 0.12, haut: recs ? 0.11 : 0.1 }) : echelle(V, { zero: true, haut: 0.12, mini: 20, cible: 5 });
     const y = ordonnees(T, M, E, (v) => fmt(v) + (recs || temp ? '°' : '\u00a0%'), '', 0), cb = el('g', null, svg), co = (f) => D.map((p, i) => [x(i), y(f(p))]), dep = (P) => 'M' + douce(P), bande = (f, g) => dep(co(f)) + 'L' + douce(co(g).reverse()).replace(/^/, '') + 'Z';
@@ -3637,7 +3662,7 @@ dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width
     $('#legend-tend').replaceChildren(itemLegende(cle('k-tm'), 'Tendance de Sen'), itemLegende(cle('k-carre chaud'), 'Intervalle à 95 %, réchauffement'), itemLegende(cle('k-carre froid'), 'Partie sous zéro, refroidissement'));
     const T = toile($('#chart-tend'), [390, 320], 'Tendance par décennie de l\'hiver, de décembre, de janvier et de février'), M = marges(T, { t: 34, l: T.etroit ? 34 : 50, r: 2 }), svg = T.svg, bande = (T.W - M.l - M.r) / L.length, x = (i) => M.l + bande * (i + 0.5), mg = T.etroit ? 3 : 7, groupes = [];
     const E = echelle([0, ...L.flatMap((r) => [r.bas, r.haut])], { cible: 6, bas: 0.12, haut: 0.12 });
-    L.forEach((r, i) => { const d = { x: x(i) - bande / 2 + mg, y: M.t - 10, width: bande - 2 * mg, height: T.H - M.b - M.t + 10, rx: T.etroit ? 12 : 18 }, q = el('g', null, svg); el('rect', Object.assign({ class: 'panneau' + (r.cle === 'djf' ? ' hiver' : '') }, d), q); el('rect', Object.assign({ class: 'cadre', stroke: 'var(--o)' }, d), q); groupes.push(q); });
+    L.forEach((r, i) => { const d = { x: x(i) - bande / 2 + mg, y: M.t - 10, width: bande - 2 * mg, height: T.H - M.b - M.t + 10, rx: T.etroit ? 12 : 18 }, q = el('g', null, svg), p = cadrer(T, d.x, d.y, d.x + d.width, d.y + d.height, { fond: true, petit: true, q, classe: r.cle === 'djf' ? 'hiver' : '' }); el('path', { d: p, class: 'cadre', stroke: 'var(--o)' }, q); groupes.push(q); });
     const y = ordonnees(T, M, E, (v) => signe(v, 1), '°C par décennie', 0), y0 = y(0), bw = !T.etroit ? 24 : bande < 66 ? 14 : 18, dx = T.etroit ? -Math.min(20, bande * 0.24) : -bande * 0.09, halo = T.halo(0.8), amax = Math.max(...L.map((r) => Math.max(Math.abs(r.bas), Math.abs(r.haut))));
     // La couleur suit la valeur : rouge au-dessus de zéro, bleu au-dessous
     const fond = T.champ('tend', y(-amax), y(amax), [[0, 'froid-2', 1], [0.28, 'froid', 1], [0.5, 'froid-1', 1], [0.5, 'chaud-1', 1], [0.72, 'chaud', 1], [1, 'chaud-2', 1]]);
@@ -3684,6 +3709,7 @@ dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width
     $('#note-' + ici).textContent = phraseTendance(tt, S + ' la plus basse', '\u00a0°C', 1);
     const T = toile($('#chart-' + ici), [380, 290], S + ' la plus basse de chaque hiver'), M = marges(T), svg = T.svg, E = echelle([0, ref, ...vals], { cible: T.etroit ? 5 : 6, bas: 0.12, haut: 0.03 });
     const y = ordonnees(T, M, E, (v) => fmt(v) + '°', '', 0), P = parHiver(T, M, lignes), y0 = y(0), fond = T.champ('pointe', y0, y(bas[ch]), [[0, coul + '-1', 1], [0.45, coul, 1], [1, coul + '-2', 1]]), lueur = T.couche(0.5);
+    cadrer(T, M.l, M.t - 10, T.W - M.r, T.H - M.b);
     const groupes = lignes.map((r, i) => r[ch] == null ? null : Math.abs(y(r[ch]) - y0) < 1 ? el('circle', { cx: P.x(i), cy: y0, r: 2, class: 'zero' }, svg) : barreNeon(T, lueur, coul, P.x(i) - P.bw / 2, y0, y(r[ch]), P.bw, i, r.complet_gel, fond));
     reference(T, M, y, ref, '', `var(--${coul}-vif)`)();
     const lb = fmtT(bas[ch]) + ' · ' + bas.label, d = lb.length * 3.8; txt('text', { x: Math.max(M.l + d, Math.min(T.W - d - 2, P.x(lignes.indexOf(bas)))), y: y(bas[ch]) + 17, 'text-anchor': 'middle', class: 'direct' }, lb, svg);
@@ -3729,6 +3755,7 @@ dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width
     const an = (s) => { const d = parseISO(s), a = d.getUTCFullYear(); return a + (d - Date.UTC(a, 0, 1)) / (365.25 * 864e5); };
     const pas = T.etroit ? 10 : 5;
     C.hivers.forEach((r) => { if ((r.hiver - 1) % pas === 0) { const d = 26; txt('text', { x: Math.max(d, Math.min(T.W - d, x(r.hiver + 0.04))), y: T.H - M.b + 23, 'text-anchor': 'middle', class: 'tick tick-x' }, r.label, svg); } });
+    cadrer(T, M.l, M.t - 10, T.W - M.r, T.H - M.b);
     const ligne = (v, c) => { const yy = Math.round(y(v)) + 0.5; el('line', { x1: M.l, x2: T.W - M.r, y1: yy, y2: yy, class: c }, svg); };
     ligne(m.seuil, 'line-seuil'); if (aPic(m)) ligne(m.seuil_pic, 'line-pic');
     const pos = eps.map((e) => ({ cx: x(an(e.debut)), cy: y(e.t_min), r: rayon(e) })), lueur = T.couche(0.55), groupes = [], ys = y(m.seuil);
@@ -3834,7 +3861,7 @@ dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width
     // Deux cadres superposés sur le même axe des jours : la température, puis son écart à la normale
     const haut = M.t, milieu = T.etroit ? 348 : 420, bas0 = milieu + (T.etroit ? 42 : 50), bas = T.H - M.b, iw = T.W - M.l - M.r, pas = iw / n, x = (i) => M.l + (i + 0.5) * pas;
     const M1 = Object.assign({}, M, { b: T.H - milieu }), M2 = Object.assign({}, M, { t: bas0 }), ec = (p) => p.t != null && p.norm != null ? p.t - p.norm : null;
-    for (const [y1, y2] of [[haut, milieu], [bas0, bas]]) el('rect', { x: M.l, y: y1, width: iw, height: y2 - y1, rx: T.etroit ? 8 : 12, class: 'panneau' }, T.fond);
+    for (const [y1, y2] of [[haut, milieu], [bas0, bas]]) cadrer(T, M.l, y1, T.W - M.r, y2, { fond: true });
     const cb = el('g', null, svg), rangJ = new Map(dates.map((d, i) => [d, i]));
     const y = ordonnees(T, M1, echelle([...pts.flatMap((p) => [p.t, p.norm]), ...(enTm ? [m.seuil, m.seuil_pic] : [])], { cible: T.etroit ? 7 : 8, bas: 0.32, haut: 0.3 }), (v) => fmt(v) + '°', '', 0), pt = (i, v) => x(i).toFixed(1) + ',' + y(v).toFixed(1);
     const ye = ordonnees(T, M2, echelle([0, ...pts.map(ec)], { cible: 5, bas: 0.4, haut: 0.4 }), signe, '', 0);
@@ -4023,7 +4050,7 @@ dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width
       : `*${per === 'djf' ? "L'hiver" : MOIS3[per].nom} est ${d ? `plus ${doux ? 'doux' : 'froid'} de ${abs}` : 'resté au même niveau'} dans la seconde moitié de la période.* La ${X.s} médiane est de ${mB} de ${B.nom.replace(/^.*: /, '')}, contre ${mA} de ${A.nom.replace(/^.*: /, '')}.`);
     $('#legend-dist').replaceChildren(itemLegende(cle('k-comp', cA), A.nom), itemLegende(cle('k-comp', cB), B.nom));
     const T = toile($('#chart-dist'), [440, 330], $('#titre-dist').textContent), M = marges(T, { t: 28, l: T.etroit ? 34 : 48, r: T.etroit ? 10 : 14 }), svg = T.svg, iw = T.W - M.l - M.r, ih = T.H - M.t - M.b, bas = M.t + ih, dens = etat.dist === 'densite';
-    el('rect', { x: M.l, y: M.t - 10, width: iw, height: ih + 10, rx: T.etroit ? 10 : 14, class: 'panneau' }, T.fond);
+    cadrer(T, M.l, M.t - 10, T.W - M.r, bas, { fond: true, socle: dens });
     const jours = (S, v) => S.tri.length / S.n * rang(S.tri, v) / S.tri.length, trace = (pts) => 'M' + pts.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join('L'), an = anime() ? { pathLength: 1 } : {}, cl = anime() ? ' trace' : '';
     const courbe = (dd, col, halo) => { el('path', { d: dd, class: 'dist-ligne', style: `stroke:${col}` }, halo); el('path', Object.assign({ d: dd, class: 'dist-ligne' + cl, style: `stroke:${col}` }, an), svg); el('path', Object.assign({ d: dd, class: 'coeur-l' + cl }, an), svg); };
     const nomme = (S, col, x, y, ancre) => { const l = S.court.length * 7.6, x0 = ancre === 'end' ? Math.max(M.l + l + 22, x) : Math.min(T.W - M.r - l - 22, x), sg = ancre === 'end' ? -1 : 1;
@@ -4093,7 +4120,7 @@ dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width
     $('#legend-dist').replaceChildren(...leg);
     const repereV = moy ? m.seuil : 0, clR = moy ? 'line-seuil' : 'line-seuil gelee';   // la vague de froid se définit sur la Tm ; pour Tn et Tx, le repère est le gel
     const T = toile($('#chart-dist'), [470, 340], $('#titre-dist').textContent), M = marges(T, { t: 28, l: T.etroit ? 34 : 48, r: T.etroit ? 10 : 14 }), svg = T.svg, iw = T.W - M.l - M.r, ih = T.H - M.t - M.b, bas = M.t + ih;
-    el('rect', { x: M.l, y: M.t - 10, width: iw, height: ih + 10, rx: T.etroit ? 10 : 14, class: 'panneau' }, T.fond);
+    cadrer(T, M.l, M.t - 10, T.W - M.r, bas, { fond: true, socle: etat.dist === 'densite' });
     const coupe = (geo, part, ordre) => {   // rupture nette de couleur sur la normale
       const g = el('linearGradient', Object.assign({ id: T.u + '-split', gradientUnits: 'userSpaceOnUse' }, geo), T.defs); part = Math.max(0, Math.min(1, part));
       const [p0, p1] = ordre;
@@ -4157,7 +4184,7 @@ dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width
     $('#legend-dist').replaceChildren(...SER.map(([, c, n]) => itemLegende(cle('k-ligne', `var(--${c})`), n)), itemLegende(cle('k-points', 'var(--ink-2)'), 'Tendance de Sen'));
     const T = toile($('#chart-dist'), [470, 350], $('#titre-dist').textContent), M = marges(T, { l: T.etroit ? 34 : 48 }), svg = T.svg, P = parHiver(T, M, L, per !== 'djf');
     const E = echelle(L.flatMap((r) => [r[10], r[90]]), { cible: 7, bas: 0.05, haut: 0.05 }), y = ordonnees(T, M, E, (v) => fmt(v) + '°', '', 0), pt = (i, v) => P.x(i).toFixed(1) + ',' + y(v).toFixed(1), lueur = T.halo(0.55), ronds = [];
-    el('rect', { x: M.l, y: M.t - 10, width: T.W - M.l - M.r, height: T.H - M.t - M.b + 10, rx: T.etroit ? 10 : 14, class: 'panneau' }, T.fond);
+    cadrer(T, M.l, M.t - 10, T.W - M.r, T.H - M.b, { fond: true });
     for (const [q, c] of SER) {
       let d = '', lever = true; L.forEach((r, i) => { if (r[q] == null) { lever = true; return; } d += (lever ? 'M' : 'L') + pt(i, r[q]); lever = false; });
       const st = `--t:var(--${c})`; if (c !== 'fort') el('path', { d, class: 'line-t', style: st }, lueur);
