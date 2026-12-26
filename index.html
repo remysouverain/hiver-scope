@@ -40,8 +40,8 @@
   --border: rgba(160, 190, 230, .14);
   --border-2: rgba(160, 190, 230, .28);
   --wash: rgba(160, 190, 230, .08);
-  --chaud: #FF2E51;  --chaud-1: #EE1463;  --chaud-2: #FF8A4A;  --chaud-vif: #FF9DAE;  --chaud-eclat: #FFC2CB;
-  --froid: #1A8CFF;  --froid-1: #3A5BFF;  --froid-2: #3DD0FF;  --froid-vif: #8FD0FF;  --froid-eclat: #BDE7FF;
+  --chaud: #FF3F62;  --chaud-1: #D0146A;  --chaud-2: #FF9A78;  --chaud-0: #5A0D4B;  --chaud-m: #D0146A;  --chaud-vif: #FF9DAE;  --chaud-eclat: #FFC2CB;
+  --froid: #38A3FF;  --froid-1: #2F4BFF;  --froid-2: #86E3FF;  --froid-0: #1B1C78;  --froid-m: #2F4BFF;  --froid-vif: #8FD0FF;  --froid-eclat: #BDE7FF;
   --neutre: #7F8EA8; --neutre-vif: #C4CFE0; --neutre-eclat: #C4CFE0;
   --vdf: #00BDD0;    --vdf-vif: #8FF1F8;    --vdf-eclat: #C9FAFD;
   --gel: #8F6DFF;    --gel-vif: #CBBBFF;    --gel-eclat: #E0D6FF;
@@ -58,7 +58,8 @@
   --panneau: #04070E; --panneau-2: #070C18; --bouton: #FFFFFF; --coeur: #FFFFFF; --t-doux: #FFF6A0; --t-froid: #CDB6FF; --t-glace: #A8FFEE;
   --nav-texte: #0A0F1C;
   /* Teintes des régimes de temps de la page Circulation atmosphérique */
-  --nav-normales: #FFE559; --nav-tendances: #DE9CA7; --nav-hivers: #B799CD; --nav-frequence: #74B98A; --nav-gel: #9999FF; --nav-vagues: #7ED0DC; --nav-methode: #A9B4C6;
+  --nav-normales: #FFE559; --nav-tendances: #DE9CA7; --nav-hivers: #B799CD; --nav-frequence: #64A77A; --nav-gel: #9999FF; --nav-vagues: #85C8BD; --nav-itn: #E9DEA7; --nav-methode: #ACACAC;
+  --filet-normales: #FFD700; --filet-tendances: #CC6677; --filet-hivers: #6A1BA8; --filet-frequence: #117733; --filet-gel: #2B2BFF; --filet-vagues: #44AA99; --filet-itn: #DDCC77; --filet-methode: #808080;
   --nav-clair: #FFFFFF; --titre-grad: linear-gradient(90deg, #B799CD, #9999FF 35%, #85C8BD 65%, #FFE559);
   --titre: "Exo 2", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -78,8 +79,8 @@
   --border: rgba(30, 60, 110, .15);
   --border-2: rgba(30, 60, 110, .30);
   --wash: rgba(30, 60, 110, .06);
-  --chaud: #EC1246;  --chaud-1: #BE0A5E;  --chaud-2: #FF5A2E;  --chaud-vif: #A50D2C;  --chaud-eclat: #FFB9C5;
-  --froid: #0A6CF5;  --froid-1: #2F45DC;  --froid-2: #0095E8;  --froid-vif: #0A549F;  --froid-eclat: #B5DCFF;
+  --chaud: #EC1246;  --chaud-1: #BE0A5E;  --chaud-2: #FF5A2E;  --chaud-0: #FFC9DA;  --chaud-m: #F5749E;  --chaud-vif: #A50D2C;  --chaud-eclat: #FFB9C5;
+  --froid: #1F5BFF;  --froid-1: #2F45DC;  --froid-2: #0095E8;  --froid-0: #C9D4FF;  --froid-m: #7C95FF;  --froid-vif: #0A549F;  --froid-eclat: #B5DCFF;
   --neutre: #66758D; --neutre-vif: #3B4A61; --neutre-eclat: #CBD5E3;
   --vdf: #007F90;    --vdf-vif: #005C69;    --vdf-eclat: #A9E9F0;
   --gel: #6A45E0;    --gel-vif: #4B2BB3;    --gel-eclat: #D6CAFF;
@@ -89,7 +90,7 @@
   --temp-1: #6A2BE8; --temp-2: #2F6FE8; --temp-3: #00B39A; --temp-4: #E8B400;
   --comp-a: #0F8A3C; --comp-b: #C2289A;
   --panneau: #F4F7FC; --panneau-2: #EAF0F9; --bouton: #FFFFFF; --coeur: #FFFFFF; --t-doux: #7A5C00; --t-froid: #5320C4; --t-glace: #006B5C;
-  --nav-texte: #FFFFFF; --nav-normales: #8A6A00; --nav-tendances: #A83A52; --nav-hivers: #6B3FA0; --nav-frequence: #117733; --nav-gel: #3B49C9; --nav-vagues: #0E7490; --nav-methode: #56657D;
+  --nav-texte: #FFFFFF; --nav-normales: #8A6A00; --nav-tendances: #A83A52; --nav-hivers: #6B3FA0; --nav-frequence: #117733; --nav-gel: #3B49C9; --nav-vagues: #0E7490; --nav-itn: #74681A; --nav-methode: #56657D;
   --nav-clair: #0A1424; --titre-grad: linear-gradient(90deg, #6B3FA0, #3B49C9 35%, #14776A 68%, #8A6A00);
   --ci: rgba(20, 45, 90, .10);
   --lueur: .45;
@@ -208,12 +209,14 @@ h1 .grad {
 [data-cible="frequence"], [data-cible-de="frequence"] { --o: var(--nav-frequence); }
 [data-cible="gel"], [data-cible-de="gel"] { --o: var(--nav-gel); }
 [data-cible="vagues"], [data-cible-de="vagues"] { --o: var(--nav-vagues); }
+[data-cible="itn"], [data-cible-de="itn"] { --o: var(--nav-itn); }
 #normales { --o: var(--nav-normales); }
 #tendances { --o: var(--nav-tendances); }
 #hivers { --o: var(--nav-hivers); }
 #frequence { --o: var(--nav-frequence); }
 #gel { --o: var(--nav-gel); }
 #vagues { --o: var(--nav-vagues); }
+#itn { --o: var(--nav-itn); }
 #methode { --o: var(--nav-methode); }
 .rubriques b { font-weight: inherit; }
 .puce { flex: none; display: inline-grid; place-items: center; }
@@ -487,7 +490,7 @@ footer p { margin: 4px 0; }
 
 /* noms longs seulement quand les rubriques ont une ligne pour elles */
 .rubriques b { display: none; }
-@media (min-width: 1010px) and (max-width: 1262px) { .rubriques b { display: inline; } }
+@media (min-width: 1120px) and (max-width: 1262px) { .rubriques b { display: inline; } }
 @media (max-width: 1262px) {
   .toolbar { flex-wrap: wrap; }
   .rubriques { flex: 1 0 100%; }
@@ -717,10 +720,11 @@ footer p { margin: 4px 0; }
 }
 @media (max-width: 720px) { #legend-fiche { order: 0; margin: 0 2px 10px; } }
 @media (max-width: 335px) { .page b { font-size: .7812rem; } .page i { display: none; } .page { justify-content: center; text-align: center; } }
-@media (min-width: 721px) and (max-width: 860px) { .rubriques .puce { display: none; } }
+@media (min-width: 721px) and (max-width: 960px) { .rubriques .puce { display: none; } }
 
 /* ---- Barre d'options : les choix essentiels de la page, toujours sous la main ---- */
 .options[data-vue="hivers"] { --o: var(--nav-hivers); }
+.options[data-vue="itn"] { --o: var(--nav-itn); }
 .options[data-vue="tendances"] { --o: var(--nav-tendances); }
 .options[data-vue="frequence"] { --o: var(--nav-frequence); }
 .options { border-top: 1px solid color-mix(in srgb, var(--o) 38%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--o) 17%, transparent), color-mix(in srgb, var(--o) 7%, transparent)); }
@@ -927,6 +931,199 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
 }
 @media (max-width: 345px) { .opt .nav-hiver .rond-btn { width: 36px; } .opt #seg-vj button { min-width: 33px; font-size: .875rem; } .opt .nav-hiver select { font-size: 1rem; padding-left: 4px; } }
 @media (min-width: 1311px) { .opt[data-pour="hivers"] { gap: 10px 16px; } .opt[data-pour="hivers"] select { width: 196px; } .opt[data-pour="hivers"] .raccourcis { gap: 5px; } .opt[data-pour="hivers"] .raccourcis button { padding: 6px 9px; gap: 6px; } }
+
+/* Hivers : les deux affichages, Station et Carte de France */
+.menu-vues { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; } .menu-vues[hidden] { display: none; }
+.menu-vues button { display: flex; align-items: center; gap: 16px; min-height: 84px; padding: 14px 22px 14px 16px; border-radius: 20px; cursor: pointer; text-align: left; color: var(--ink); border: 2px solid color-mix(in srgb, var(--o) 36%, var(--surface)); background: linear-gradient(180deg, color-mix(in srgb, var(--o) 11%, var(--surface)), var(--surface)); transition: transform .16s, box-shadow .16s, border-color .16s; }
+.menu-vues i { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px; background: color-mix(in srgb, var(--o) 20%, transparent); } .menu-vues svg { width: 30px; height: 30px; fill: none; stroke: var(--o); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.menu-vues span { min-width: 0; } .menu-vues b { display: block; font: 700 1.375rem/1.2 var(--titre); color: color-mix(in oklab, var(--o) 45%, var(--nav-clair)); } .menu-vues small { display: block; margin-top: 3px; font-size: .9375rem; line-height: 1.35; color: var(--ink-2); }
+.menu-vues button:hover { transform: translateY(-2px); border-color: var(--o); }
+.menu-vues button[aria-pressed="true"] { border-color: var(--o); background: linear-gradient(180deg, color-mix(in srgb, var(--o) 30%, var(--surface)), color-mix(in srgb, var(--o) 10%, var(--surface))); box-shadow: 0 0 calc(34px * var(--lueur)) -8px var(--o), inset 0 0 calc(24px * var(--lueur)) -12px var(--o); }
+.menu-vues button[aria-pressed="true"] i { background: var(--o); box-shadow: 0 0 calc(20px * var(--lueur)) -3px var(--o); } .menu-vues button[aria-pressed="true"] svg { stroke: var(--nav-texte); } .menu-vues button[aria-pressed="true"] b { color: var(--fort); }
+.raccourcis.retrait { display: none; }
+
+/* Relevé du mois : Tn et Tx de chaque jour */
+.nav-mois { display: flex; align-items: center; gap: 9px; } .nav-mois .seg button { min-height: 40px; font-weight: 650; padding: 6px 18px; }
+#card-releve .tiles { margin: 6px 0 20px; } #tiles-releve:empty { display: none; }
+.releve { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 44px; align-items: start; }
+.releve table { table-layout: fixed; font-variant-numeric: tabular-nums; } .releve th, .releve td { padding: 0 4px; height: 38px; border-bottom: 1px solid var(--grid); text-align: center; }
+.releve thead th { height: 34px; border-bottom: 1px solid var(--axis); font: 650 .9375rem/1 var(--titre); color: var(--ink-2); } .releve thead .cn { color: var(--gel-vif); } .releve thead .cx { color: var(--tx-vif); }
+.releve th:first-child { width: 76px; padding: 0; text-align: left; position: relative; } .releve thead th:first-child { padding-left: 10px; } .releve th:nth-child(2), .releve th:nth-child(5) { width: 74px; } .releve .ec { width: 66px; }
+.releve th button, .releve .jj { display: flex; align-items: baseline; justify-content: flex-start; gap: 8px; width: 100%; padding: 8px 6px 8px 10px; border-radius: 9px; font: 500 .875rem/1.2 Inter, system-ui, sans-serif; color: var(--ink-2); } .releve th button span, .releve .jj span { width: 1.75rem; text-align: left; } .releve th strong { font: 700 1.0625rem/1 var(--titre); color: var(--fort); }
+.releve th button:hover { background: color-mix(in srgb, var(--o) 24%, transparent); color: var(--fort); }
+.releve .v { display: block; padding: 6px 0; border-radius: 9px; font-weight: 700; font-size: .9375rem; line-height: 1.15; color: var(--e); background: color-mix(in srgb, var(--c) 21%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 48%, transparent); text-shadow: 0 0 calc(9px * var(--lueur)) color-mix(in srgb, var(--c) 70%, transparent); }
+.releve .v.ext { box-shadow: inset 0 0 0 2px var(--c), 0 0 calc(16px * var(--lueur)) -2px var(--c); background: color-mix(in srgb, var(--c) 34%, var(--surface)); }
+.releve .e { display: inline-block; min-width: 3.4rem; padding: 4px 0; border-radius: 8px; font-size: .875rem; font-weight: 650; line-height: 1.15; color: var(--e); background: color-mix(in srgb, var(--c) calc(26% * var(--a)), transparent); }
+.releve .amp { padding: 0 10px; } .releve .amp div { position: relative; height: 22px; } .releve thead .amp div { height: 14px; } .releve thead .amp span { position: absolute; transform: translateX(-50%); font: 500 .75rem/14px Inter, system-ui, sans-serif; color: var(--muted); }
+.releve td.amp { background: none !important; padding: 0; vertical-align: top; border-bottom-color: var(--axis); } .ruban-t { display: block; overflow: visible; } .r-vf { fill: var(--vdf); fill-opacity: .09; }
+.r-norme { fill: color-mix(in srgb, var(--fort) 10%, transparent); } .r-bord { fill: none; stroke: color-mix(in srgb, var(--fort) 26%, transparent); stroke-width: 1; } .r-zero { stroke: color-mix(in srgb, var(--fort) 42%, transparent); stroke-width: 1.4; stroke-dasharray: 2 5; stroke-linecap: round; }
+.r-halo { opacity: calc(.85 * var(--lueur)); } .r-nappe { fill-opacity: .5; } .r-lueur { fill: none; stroke-width: 5; opacity: calc(.95 * var(--lueur)); } .r-trait { fill: none; stroke-width: 2.8; stroke-linejoin: round; stroke-linecap: round; } .r-coeur { fill: none; stroke: var(--coeur); stroke-width: 1; stroke-opacity: .75; } .r-point { fill: var(--coeur); stroke: var(--surface); stroke-width: 1; }
+.releve .vf th::before { content: ""; position: absolute; left: 0; top: 0; bottom: -1px; width: 3.5px; background: var(--vdf-vif); box-shadow: 0 0 calc(10px * var(--lueur)) var(--vdf); } .releve .vf th, .releve .vf td { background: color-mix(in srgb, var(--vdf) 9%, transparent); }
+#legend-releve { margin: 16px 0 0; } .k-norme { width: 20px; height: 12px; border-radius: 4px; background: color-mix(in srgb, var(--fort) 18%, transparent); } .k-ruban { width: 22px; height: 10px; border-radius: 99px; background: linear-gradient(90deg, #A74FFF, #27B0FF, #1BF3B2); box-shadow: 0 0 calc(9px * var(--lueur)) #27B0FF; } .k-zero { width: 2px; height: 14px; background: color-mix(in srgb, var(--fort) 45%, transparent); } .k-vf { width: 4px; height: 14px; border-radius: 2px; background: var(--vdf-vif); }
+.rel-bas { display: none; justify-content: space-between; gap: 10px; margin-top: 14px; } .rel-bas .voir { display: inline-flex; align-items: center; gap: 7px; } .rel-bas .voir[hidden] { display: none; } .rel-bas .voir:last-child { margin-left: auto; } .rel-bas svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Carte jour par jour : valeurs brutes */
+#card-carte.charge > :not(.card-head) { display: none; }
+.cj-menu { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 4px 0 20px; } .cj-menu .seg.grand button { min-height: 46px; padding: 8px 20px; font-weight: 650; }
+.cj-menu .temps { margin-left: auto; } .pas-temps.dates select { padding: 10px 22px 10px 13px; background-position: right 4px center; cursor: pointer; } .pas-temps.dates #cj-j { padding-left: 16px; } .pas-temps.dates select[hidden] { display: none; } .pas-temps.dates #cj-j[hidden] + select { padding-left: 16px; } .pas-temps.dates #cj-a { margin-right: 8px; }
+.ruban.brut { height: 84px; } .ruban.brut input, .ruban.brut input::-webkit-slider-thumb { height: 84px; } .ruban.brut input::-moz-range-thumb { height: 84px; }
+.ruban.brut .egal { display: block; } .ruban.brut svg { display: block; overflow: visible; } .cu-halo { opacity: calc(.55 * var(--lueur)); } .cu-aire { fill-opacity: .34; } .cu-zero { stroke: var(--axis); } .cu-trait { fill: none; stroke-width: 2.8; stroke-linejoin: round; stroke-linecap: round; } .cu-point { fill: var(--fort); stroke: var(--c); stroke-width: 3; filter: drop-shadow(0 0 6px var(--c)); }
+.ruban.brut input::-webkit-slider-thumb { background: color-mix(in srgb, var(--fort) 7%, transparent); border-color: color-mix(in srgb, var(--fort) 45%, transparent); }
+.cj-mois { display: flex; gap: 5px; margin: 8px 0 16px; } .cj-mois button { min-width: 0; min-height: 40px; padding: 6px 8px; border-radius: 11px; cursor: pointer; border: 1px solid color-mix(in srgb, var(--o) 34%, transparent); background: color-mix(in srgb, var(--o) 9%, transparent); font: 600 .9375rem/1.1 var(--titre); color: var(--ink-2); white-space: nowrap; }
+.cj-mois button:hover { border-color: var(--o); color: var(--fort); } .cj-mois button[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 34%, transparent); border-color: var(--o); color: var(--fort); }
+.reperes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; } .reperes button { display: flex; align-items: baseline; gap: 9px; min-height: 40px; padding: 7px 15px; border-radius: 999px; cursor: pointer; border: 1px solid var(--border-2); background: var(--surface-2); color: var(--ink-2); font: 500 .875rem/1.25 Inter, system-ui, sans-serif; }
+.reperes b { font-weight: 650; color: var(--ink); } .reperes button:hover { border-color: var(--o); } .reperes button[aria-pressed="true"] { border-color: var(--o); box-shadow: inset 0 0 0 1px var(--o); }
+.cv.large { grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: 34px; } .cv.large .carte-fr { max-width: 690px; }
+.carte-fr.brut .halos { opacity: calc(1 * var(--lueur)); } .carte-fr.brut .pt .forme { fill: color-mix(in srgb, var(--page) 80%, var(--c)); }
+.echelle-ec.brut { max-width: 520px; } .echelle-ec.brut i { box-shadow: 0 0 calc(18px * var(--lueur)) -4px #7A5CFF; } .echelle-ec.brut div { position: relative; height: 1.2rem; } .echelle-ec.brut span { position: absolute; transform: translateX(-50%); } .echelle-ec.brut .zero { color: var(--fort); font-weight: 700; } .echelle-ec.brut .zero::before { content: ""; position: absolute; left: 50%; top: -18px; width: 2px; height: 15px; margin-left: -1px; background: var(--fort); }
+.ec-bilan.brut { flex-wrap: wrap; gap: 14px 30px; margin-bottom: 20px; } .ec-bilan.brut b { font-size: 2.25rem; } #lec-carte .f-corps dd { color: var(--e); }
+#cj-tout { margin-top: 22px; } #tab-carte .vb { font-weight: 650; color: var(--e); } #tab-carte tbody th { font-weight: 500; } #tab-carte .gr th { font: 700 1rem/1.2 var(--titre); color: var(--fort); padding-top: 18px; } #tab-carte .moi th { color: var(--fort); font-weight: 700; }
+@media (max-width: 1180px) { .cj-menu .temps { margin-left: 0; } .releve { gap: 0 26px; } .releve .amp { padding: 0 4px; } }
+@media (max-width: 1020px) { .releve { grid-template-columns: minmax(0, 1fr); } .releve table + table thead { display: none; } .releve table + table { margin-top: 0; } .releve table + table tr:first-child th:first-child { width: 76px; } .rel-bas { display: flex; } .cv.large { grid-template-columns: minmax(0, 1fr); gap: 22px; } .cv.large .carte-fr { max-width: 620px; } }
+@media (max-width: 720px) {
+  .menu-vues { gap: 8px; margin-top: 14px; } .menu-vues button { gap: 10px; min-height: 66px; padding: 9px 10px 9px 9px; border-radius: 16px; } .menu-vues i { width: 38px; height: 38px; border-radius: 12px; } .menu-vues svg { width: 23px; height: 23px; } .menu-vues b { font-size: 1.0625rem; } .menu-vues small { font-size: .8125rem; line-height: 1.25; }
+  .nav-mois { width: 100%; } .nav-mois .seg { flex: 1; } .nav-mois .seg button { flex: 1; padding: 6px 8px; }
+  .releve th, .releve td { padding: 0 3px; height: 36px; } .releve th:first-child { width: 63px; } .releve table + table tr:first-child th:first-child { width: 63px; } .releve th button, .releve .jj { padding: 8px 2px 8px 7px; gap: 5px; font-size: .8125rem; } .releve th button span, .releve .jj span { width: 1.55rem; } .releve thead th:first-child { padding-left: 7px; } .releve th:nth-child(2), .releve th:nth-child(5) { width: auto; } .releve .ec { width: auto; }
+  .cj-menu { gap: 9px; margin-bottom: 14px; } .cj-menu .seg.grand { width: auto; flex: 0 1 auto; } .cj-menu #seg-vc { flex: 1 1 auto; } .cj-menu .seg.grand button { padding: 8px 12px; min-height: 42px; } .cj-menu .seg b { display: none; } .cj-menu .seg.grand button { flex: 1 0 auto; }
+  .pas-temps.dates { justify-content: space-between; gap: 5px; } .pas-temps.dates select, .pas-temps.dates #cj-j, .pas-temps.dates #cj-j[hidden] + select, .pas-temps.dates #cj-a { flex: 1 1 auto; width: auto; min-width: 0; margin: 0; padding: 9px 4px; font-size: 1.0625rem; text-indent: 0; text-align: center; text-align-last: center; background-image: none; background-color: color-mix(in srgb, var(--fort) 10%, transparent); border-radius: 11px; }
+  .ruban.brut, .ruban.brut input, .ruban.brut input::-webkit-slider-thumb { height: 72px; } .ruban.brut input::-moz-range-thumb { height: 72px; }
+  .cj-mois { margin-bottom: 12px; } .reperes { flex-wrap: nowrap; overflow-x: auto; margin: 0 -12px 16px; padding: 2px 12px; scrollbar-width: none; } .reperes::-webkit-scrollbar { display: none; } .reperes button { flex: none; }
+}
+@media (max-width: 560px) { .releve .amp { display: none; } }
+@media (max-width: 345px) { .menu-vues small { display: none; } .menu-vues button { min-height: 56px; } .cj-menu .seg.grand button { padding: 8px 8px; } }
+#h-carte { font-size: 1.875rem; font-weight: 700; letter-spacing: -.01em; } .carte-fr.brut svg g > text { letter-spacing: -.025em; } .carte-fr.brut .pic { fill: var(--c); stroke: var(--page); }
+@media (max-width: 720px) { #h-carte { font-size: 1.4375rem; } }
+@media (max-width: 359px) { .releve th:first-child, .releve table + table tr:first-child th:first-child { width: 54px; } .releve th button, .releve .jj { padding-left: 6px; gap: 3px; font-size: .75rem; } .releve th button span, .releve .jj span { width: 1.4rem; } .releve th strong { font-size: .9375rem; } .releve th, .releve td { padding: 0 2px; } .releve .v { font-size: .8125rem; } .releve .e { font-size: .75rem; min-width: 0; padding: 4px 3px; } }
+@media (min-width: 721px) { .pas-temps.dates select { text-indent: 3px; } }
+@media (max-width: 359px) { .pas-temps.dates { gap: 3px; } .pas-temps.dates .rond-btn { width: 38px; height: 38px; } .pas-temps.dates select, .pas-temps.dates #cj-j, .pas-temps.dates #cj-j[hidden] + select, .pas-temps.dates #cj-a { padding: 8px 1px; font-size: 1rem; } }
+
+/* Indicateur thermique national */
+[data-cible][hidden] { display: none !important; }
+#itn.charge > :not(.rubrique-head):not(#card-itn), #itn.charge #card-itn > :not(.itn-hero), #itn.charge .ih-k, #itn.charge .ih-n { display: none; }
+.itn-regl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; } .itn-regl .seg button { min-height: 40px; font-weight: 650; }
+.bascule { display: inline-flex; align-items: center; gap: 11px; min-height: 48px; padding: 6px 18px 6px 12px; border-radius: 999px; cursor: pointer; border: 1.5px solid color-mix(in srgb, var(--o) 45%, transparent); background: color-mix(in srgb, var(--o) 10%, var(--surface-2)); font: 650 .9688rem/1 var(--titre); color: var(--ink-2); }
+.bascule i { position: relative; width: 38px; height: 22px; border-radius: 99px; background: color-mix(in srgb, var(--fort) 16%, transparent); transition: background .15s; } .bascule i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--ink-2); transition: transform .15s, background .15s; }
+.bascule[aria-pressed="true"] { color: var(--fort); border-color: var(--o); } .bascule[aria-pressed="true"] i { background: var(--o); box-shadow: 0 0 calc(14px * var(--lueur)) -2px var(--o); } .bascule[aria-pressed="true"] i::after { transform: translateX(16px); background: var(--nav-texte); } .bascule:hover { border-color: var(--o); }
+#chart-itn .col-trait { display: none; } .norme-itn { fill: none; stroke: var(--fort); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; } .etroit .norme-itn { stroke-width: 2; } .norme-itn.lueur-n { stroke-width: 7; stroke-opacity: calc(.2 * var(--lueur)); }
+.bulle-val.deux .b-ec { fill: color-mix(in oklab, var(--t) 60%, var(--nav-clair)); }
+.norme-duo { fill: none; stroke: color-mix(in oklab, var(--t) 45%, var(--fort)); stroke-width: 1.7; stroke-dasharray: 2 6; stroke-linecap: round; }
+.tm-duo { fill: none; stroke: var(--fort); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; } .tm-duo.fond { stroke: var(--panneau); stroke-width: 5.5; stroke-opacity: .7; } .etroit .tm-duo { stroke-width: 1.6; } .etroit .tm-duo.fond { stroke-width: 4; }
+.k-nitn { width: 24px; height: 3px; border-radius: 2px; background: var(--fort); } .k-duo { width: 24px; height: 3.5px; border-radius: 2px; background: var(--t); box-shadow: 0 0 calc(9px * var(--lueur)) var(--t); } #note-itn { text-align: center; margin-left: auto; margin-right: auto; } #note-itn:empty { display: none; }
+.itn-pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 30px; padding-top: 16px; border-top: 1px solid var(--border); } .itn-pied p { flex: 1 1 480px; margin: 0; font-size: .9375rem; line-height: 1.55; color: var(--ink-2); } .itn-pied b { color: var(--ink); }
+#seg-itn { flex: none; } #seg-itn button { min-width: 48px; font-weight: 700; }
+@media (max-width: 720px) {
+  .opt[data-pour="itn"] { gap: 7px; } .opt[data-pour="itn"] #seg-itn { flex: none; padding: 3px; gap: 1px; } .opt[data-pour="itn"] #seg-itn button { min-width: 34px; min-height: 40px; padding: 6px 4px; font-size: .875rem; } .opt[data-pour="itn"] .nav-hiver .rond-btn { width: 38px; }
+  .itn-regl { width: 100%; gap: 9px; } .itn-regl .seg { flex: 1 1 auto; } .itn-regl .seg button { flex: 1; padding: 6px 8px; } .bascule { min-height: 44px; padding: 5px 13px 5px 9px; gap: 8px; font-size: .9063rem; }
+}
+/* Sept onglets sur téléphone : des noms un peu plus petits, jamais coupés */
+@media (max-width: 720px) { .onglets { gap: 3px; } .onglets a { min-width: 37px; padding: 0 2px; } }
+@media (max-width: 440px) { .onglets a { font-size: .7188rem; letter-spacing: -.012em; } .onglets .puce svg { width: 22px; height: 22px; } }
+@media (max-width: 380px) { .onglets a { font-size: .6719rem; padding: 0 1px; letter-spacing: -.02em; min-width: 33px; } }
+@media (max-width: 350px) { .onglets { gap: 2px; } .onglets a { font-size: .6094rem; padding: 0; min-width: 29px; } }
+[data-cible="normales"] { --fi: var(--filet-normales); } [data-cible="hivers"] { --fi: var(--filet-hivers); } [data-cible="itn"] { --fi: var(--filet-itn); } [data-cible="tendances"] { --fi: var(--filet-tendances); } [data-cible="frequence"] { --fi: var(--filet-frequence); } [data-cible="gel"] { --fi: var(--filet-gel); } [data-cible="vagues"] { --fi: var(--filet-vagues); } [data-cible="methode"] { --fi: var(--filet-methode); }
+
+/* Les rubriques, dans le style et les couleurs des sept régimes de temps ; la méthode prend le gris de « sans régime » */
+:root[data-theme="light"] [data-cible] { --fi: var(--o); }
+.rubriques { gap: 8px; } .rubriques a { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; flex: 1 1 0; min-width: 0; min-height: 58px; padding: 9px 10px 8px 14px; border-radius: 12px; background: var(--surface); border-color: var(--border); text-align: left; }
+.rubriques a::before { width: 3px; background: var(--fi); opacity: .85; } .rubriques a span { font: 700 1.0625rem/1.1 var(--titre); letter-spacing: .01em; color: var(--o); } .rubriques a small { font: 400 .8125rem/1.25 Inter, system-ui, sans-serif; color: var(--ink-2); }
+.rubriques a:hover { border-color: var(--border-2); box-shadow: none; }
+.rubriques a[aria-current="true"], .onglets a[aria-current="true"], :root[data-theme="light"] .rubriques a[aria-current="true"], :root[data-theme="light"] .onglets a[aria-current="true"] { color: var(--fort); background: linear-gradient(180deg, color-mix(in srgb, var(--o) 15%, transparent), color-mix(in srgb, var(--o) 5%, transparent)), var(--surface); border-color: var(--o); box-shadow: 0 0 0 1px var(--o), 0 0 calc(24px * var(--lueur)) -5px var(--o); }
+.rubriques a[aria-current="true"]::before { display: block; width: 4px; opacity: 1; } .rubriques a[aria-current="true"] small { color: var(--ink); }
+.onglets a { background: var(--surface); border-color: var(--border); border-radius: 12px; color: var(--o); font-weight: 700; } .onglets a::before { background: var(--fi); opacity: .85; } .onglets a[aria-current="true"]::before { display: block; opacity: 1; } .onglets a[aria-current="true"] > .puce svg { stroke: var(--o); }
+.compacte .rubriques a small { display: none; } .compacte .rubriques a { min-height: 40px; padding-top: 6px; padding-bottom: 6px; }
+@media (max-width: 1262px) and (min-width: 721px) { .rubriques a { padding-left: 12px; padding-right: 6px; } }
+@media (max-width: 1010px) and (min-width: 721px) { .rubriques { gap: 5px; } .rubriques a { min-height: 46px; padding: 6px 4px 6px 10px; } .rubriques a small { display: none; } .rubriques a span { font-size: .9375rem; } }
+@media (max-width: 800px) and (min-width: 721px) { .rubriques a span { font-size: .8438rem; letter-spacing: 0; } }
+@media (max-width: 767px) and (min-width: 721px) { .rubriques { gap: 4px; } .rubriques a { padding: 6px 2px 6px 8px; } .rubriques a span { font-size: .7813rem; } }
+@media (min-width: 1263px) { #bouton-ville.long .combien { display: none; } #bouton-ville.long b { max-width: 10.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rubriques { gap: 7px; } .rubriques a { padding-left: 12px; padding-right: 5px; } }
+.fond-itn { fill: var(--panneau); } .zero-itn { stroke-opacity: .5; }
+
+/* ITN : l'essentiel en tête, un cadre par mois, la lecture du jour en bandeau */
+#card-itn { padding-top: 24px; background: radial-gradient(760px 320px at 6% -6%, color-mix(in srgb, var(--tube) calc(8% + 20% * var(--lueur)), transparent), transparent 72%), linear-gradient(180deg, color-mix(in srgb, var(--surface) 78%, var(--page)), var(--itn-bas)); border-color: color-mix(in srgb, var(--tube) 48%, var(--border)); box-shadow: 0 0 calc(46px * var(--lueur)) -14px color-mix(in srgb, var(--tube) 75%, transparent), var(--ombre-itn); }
+.itn-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; }
+.ih-g { min-width: 0; } #titre-itn { font: 600 1.1875rem/1.2 var(--titre); color: var(--ink-2); } .ih-n { display: flex; flex-wrap: wrap; gap: 0 34px; margin: 4px 0 2px; } .ih-n b { font: 750 4rem/1.02 var(--titre); letter-spacing: -.025em; color: var(--itn-gros); text-shadow: 0 0 calc(3px * var(--lueur)) var(--tube), 0 0 calc(16px * var(--lueur)) var(--tube), 0 0 calc(48px * var(--lueur)) color-mix(in srgb, var(--tube) 80%, transparent); white-space: nowrap; } .ih-n small { display: block; font: 700 1rem/1.1 var(--titre); color: var(--ink-2); margin-bottom: 2px; } .ih-n span:nth-child(2):last-child b, .ih-n span:first-child:nth-last-child(2) b { font-size: 3rem; }
+.ih-s { margin: 0; font-size: 1.0625rem; line-height: 1.45; color: var(--ink-2); } .ih-s b { color: var(--fort); font-weight: 650; }
+.ih-k { display: grid; grid-template-columns: repeat(4, auto); border: 1px solid var(--border-2); border-radius: 18px; background: color-mix(in srgb, var(--page) 45%, transparent); overflow: hidden; }
+.kpi { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 134px; padding: 15px 20px 14px; border: 0; border-left: 1px solid var(--border); background: none; text-align: left; font: inherit; color: var(--ink); } .kpi:first-child { border-left: 0; } .kpi span { font-size: .875rem; line-height: 1.25; color: var(--ink-2); white-space: nowrap; } .kpi b { font: 700 1.625rem/1.15 var(--titre); color: var(--fort); white-space: nowrap; } .kpi small { font-size: .875rem; line-height: 1.3; color: var(--ink-2); white-space: nowrap; }
+.kpi.froid b, .kpi.chaud b { color: var(--tube); text-shadow: 0 0 calc(14px * var(--lueur)) color-mix(in srgb, var(--tube) 70%, transparent); } button.kpi { cursor: pointer; transition: background .15s; } button.kpi:hover { background: color-mix(in srgb, var(--t) 16%, transparent); } button.kpi:focus-visible { outline-offset: -3px; }
+.itn-barre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 30px; margin: 22px 0 14px; } #legend-itn.legend { margin: 0; }
+.itn-ech { flex: 0 1 380px; min-width: 260px; font-size: .8125rem; color: var(--ink-2); } .itn-ech span { display: block; margin-bottom: 6px; } .itn-ech i { display: block; height: 11px; box-shadow: -14px 0 calc(20px * var(--lueur)) -6px var(--froid-n2), 14px 0 calc(20px * var(--lueur)) -6px var(--chaud-n2); border-radius: 99px; background: linear-gradient(90deg, var(--froid-n3), var(--froid-n2) 20%, var(--froid-n1) 38.75%, var(--froid-n0) 50%, var(--chaud-n0) 50%, var(--chaud-n1) 61.25%, var(--chaud-n2) 80%, var(--chaud-n3)); } .itn-ech div { position: relative; height: 1.15rem; margin-top: 4px; font-variant-numeric: tabular-nums; } .itn-ech small { position: absolute; transform: translateX(-50%); font-size: .8125rem; } .itn-ech small:first-child { transform: none; } .itn-ech small:last-child { transform: translateX(-100%); } .itn-ech small:nth-child(3) { color: var(--fort); font-weight: 700; }
+#chart-itn .panneau { fill: var(--itn-fond); stroke: color-mix(in srgb, var(--tube) 34%, var(--border-2)); } .fond-itn { fill: var(--itn-fond) !important; } .mois-trait { filter: drop-shadow(0 0 calc(5px * var(--lueur)) var(--tube)); } .mois-fond { fill: var(--fort); fill-opacity: .032; } .mois-trait { fill: var(--tube); } .mois-nom { font: 600 14px/1 var(--titre); fill: var(--ink-2); } .mois-ec { font: 750 20px/1 var(--titre); fill: var(--tube); filter: drop-shadow(0 0 calc(6px * var(--lueur)) color-mix(in srgb, var(--tube) 80%, transparent)); } .etroit .mois-nom { font-size: 13px; } .etroit .mois-ec { font-size: 16.5px; }
+.line-t.neon.bord-itn { stroke: var(--tube); stroke-width: 3.6; } .etroit .line-t.neon.bord-itn { stroke-width: 2.7; } .chaud { --tube: var(--chaud-tube); } .froid { --tube: var(--froid-tube); } .neutre { --tube: var(--neutre); } .tx { --tube: var(--tx); } .gel { --tube: var(--gel); } .chaud, .froid, .neutre, .tx, .gel { --itn-gros: color-mix(in srgb, var(--tube) var(--blanc-tube), #fff); } .coeur-l.tube { stroke-width: 1.2; stroke-opacity: .95; } .etroit .coeur-l.tube { stroke-width: .9; } :root[data-theme="light"] .coeur-l.tube { stroke-opacity: 0; } .norme-itn { stroke-width: 2.6; paint-order: stroke; } .norme-itn.lueur-n { stroke: var(--panneau); stroke-width: 6.5; stroke-opacity: .85; }
+.lib-norme, .extreme-itn { paint-order: stroke; stroke: var(--panneau); stroke-width: 4.5px; stroke-linejoin: round; } .lib-norme { font: 600 13px/1 var(--titre); fill: var(--ink); } .extreme-itn { font: 750 16px/1 var(--titre); fill: var(--itn-gros); } .etroit .lib-norme { font-size: 12px; } .etroit .extreme-itn { font-size: 14px; }
+.itn-lect { display: flex; align-items: center; gap: 14px 26px; margin: 14px 0 6px; padding: 14px 18px; border-radius: 18px; border: 1px solid var(--border-2); background: color-mix(in srgb, var(--surface-2) 62%, transparent); } .itn-lect .voir { flex: none; margin-left: auto; }
+.itn-lect .lecture.jour { display: flex; align-items: center; gap: 26px; flex: 1 1 auto; max-width: none; margin: 0; } #lec-itn .lec-tete { flex: 0 0 372px; gap: 12px; } #lec-itn .lec-titre strong { white-space: nowrap; font-size: 1.1875rem; } #lec-itn .lec-vals { flex: 1; max-width: 500px; margin: 0; } #lec-itn .choix::after { bottom: -4px; }
+#note-itn { margin: 14px 0 0; text-align: left; max-width: none; }
+#card-frise-itn .frise i { height: 22px; } #frise-itn { margin-top: 18px; }
+@media (max-width: 1180px) { .itn-hero { align-items: flex-start; } .ih-k { width: 100%; grid-template-columns: repeat(4, 1fr); } .kpi { min-width: 0; } .itn-lect { flex-wrap: wrap; } .itn-lect .lecture.jour { flex-basis: 100%; } .itn-lect .voir { margin: 0 auto; } }
+@media (max-width: 860px) { .itn-lect .lecture.jour { flex-direction: column; align-items: stretch; gap: 12px; } #lec-itn .lec-tete { flex: none; } #lec-itn .lec-vals { max-width: none; } }
+@media (max-width: 720px) {
+  #card-itn { padding-top: 18px; } .itn-hero { gap: 14px; padding: 0 2px; } .ih-n b { font-size: 3.125rem; } .ih-n { gap: 0 24px; } .ih-n span:nth-child(2):last-child b, .ih-n span:first-child:nth-last-child(2) b { font-size: 2.25rem; } .ih-s { font-size: .9688rem; }
+  .ih-k { grid-template-columns: 1fr 1fr; border-radius: 15px; } .kpi { padding: 11px 14px; } .kpi:nth-child(odd) { border-left: 0; } .kpi:nth-child(n + 3) { border-top: 1px solid var(--border); } .kpi b { font-size: 1.375rem; } .kpi span, .kpi small { font-size: .8125rem; }
+  .itn-barre { margin: 16px 0 10px; gap: 14px; } .itn-ech { flex: 1 1 100%; padding: 0 4px; } .itn-lect { padding: 13px 10px; border-radius: 15px; } #lec-itn .lec-titre strong { white-space: normal; font-size: 1.125rem; } .itn-lect .voir { width: 100%; }
+}
+@media (max-width: 480px) { #lec-itn .lec-vals { grid-template-columns: 1.3fr 1fr 1.16fr 1.08fr; } #lec-itn .lec-vals > div { padding: 0 2px; } #lec-itn .lec-vals dd { font-size: .875rem; letter-spacing: -.02em; } #lec-itn .lec-vals > div:first-child dd { font-size: 1.0625rem; } #lec-itn .lec-vals dd i { margin-right: 4px; } }
+:root[data-theme="light"] :is(.ih-n b, .kpi b) { text-shadow: none; } :root[data-theme="light"] :is(.mois-ec, .mois-trait) { filter: none; }
+
+/* ITN, rendu épuré : dégradés francs, traits fins, presque pas de halo */
+#card-itn { background: linear-gradient(180deg, color-mix(in srgb, var(--tube) 7%, var(--surface)), var(--surface) 260px); border-color: var(--border); box-shadow: var(--ombre-itn); border-radius: 26px; }
+#titre-itn { font-weight: 600; letter-spacing: .005em; }
+.ih-n b { font-weight: 650; font-size: 4.75rem; letter-spacing: -.045em; padding-right: .06em; text-shadow: none; color: transparent; background: linear-gradient(100deg, var(--g0), var(--g1) 92%); -webkit-background-clip: text; background-clip: text; }
+.ih-s { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 6px; } .ih-s b.rang-itn { padding: 5px 12px 6px; border-radius: 99px; font: 650 .9375rem/1.2 var(--titre); color: var(--g0); background: color-mix(in srgb, var(--g1) 17%, transparent); }
+.chaud { --g0: var(--chaud-n0); --g1: var(--chaud-n1); --g2: var(--chaud-n2); } .froid { --g0: var(--froid-n0); --g1: var(--froid-n1); --g2: var(--froid-n2); } .neutre { --g0: var(--ink); --g1: var(--ink-2); --g2: var(--ink-2); }
+:root[data-theme="light"] :is(.chaud, .froid) { --g0: var(--g2); }
+.ih-k { gap: 10px; border: 0; background: none; border-radius: 0; overflow: visible; } .kpi { border: 0; border-radius: 16px; padding: 14px 18px 13px; min-width: 138px; background: color-mix(in srgb, var(--fort) 4.5%, transparent); } button.kpi:hover { background: color-mix(in srgb, var(--fort) 9%, transparent); }
+.kpi span { display: flex; align-items: center; gap: 7px; } .kpi.froid span::before, .kpi.chaud span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, var(--g0), var(--g2)); } .kpi b, .kpi.froid b, .kpi.chaud b { color: var(--fort); text-shadow: none; font-weight: 650; letter-spacing: -.02em; }
+.itn-ech i { height: 8px; box-shadow: none; }
+#chart-itn .panneau { fill: var(--itn-fond); stroke: none; } .mois-fond { fill-opacity: .022; } .mois-trait { display: none; } #chart-itn .mois { stroke-dasharray: none; stroke: var(--fort); stroke-opacity: .09; } #chart-itn .grid { stroke: var(--fort); stroke-opacity: .055; }
+.mois-ec { filter: none; fill: var(--g0); font-weight: 650; } .mois-nom { font-weight: 550; }
+.line-t.neon.bord-itn { stroke: var(--g0); stroke-width: 2; } .etroit .line-t.neon.bord-itn { stroke-width: 1.7; } .coeur-l.tube { display: none; }
+.norme-itn { stroke-width: 2; } .norme-itn.lueur-n { stroke: var(--itn-fond); stroke-width: 5; stroke-opacity: .9; } .extreme-itn { fill: var(--g0); stroke: var(--itn-fond); font-weight: 650; } .lib-norme { stroke: var(--itn-fond); }
+#chart-itn .bulle-val rect { fill: color-mix(in srgb, var(--surface-2) 88%, var(--fort)); fill-opacity: .96; stroke: none; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .45)); } #chart-itn .bulle-val .b-ec { fill: var(--g0); } #chart-itn .trait-jour { stroke-opacity: .55; stroke-width: 1; }
+.itn-lect { border: 0; background: color-mix(in srgb, var(--fort) 4.5%, transparent); }
+@media (max-width: 720px) { .ih-n b { font-size: 3.625rem; } .ih-k { grid-template-columns: 1fr 1fr; gap: 8px; border-radius: 0; } .kpi { min-width: 0; padding: 11px 14px; } .kpi:nth-child(n + 3) { border-top: 0; } }
+#itn .seg button[aria-pressed="true"], #itn .bascule { box-shadow: none; } #lec-itn .lec-vals dd i { box-shadow: none; } #lec-itn .lec-vals dd i.creux { box-shadow: inset 0 0 0 2px var(--k); }
+
+/* Couleurs propres à l'ITN (le reste du site garde les siennes) : cyan à bleu profond pour le froid, jaune à rouge pour la douceur. Les deux côtés ont la même clarté à écart égal : 0, 1,8, 4,8 et 8 °C */
+#itn { --lueur: .5; --itn-fond: #05070D; --ombre-itn: 0 24px 60px -30px #000;
+  --froid-n0: #8DF3FF; --froid-n1: #20C7FE; --froid-n2: #227CFF; --froid-n3: #1B2CB0; --froid: #20C7FE; --froid-vif: #7FE4FF; --froid-eclat: #B5F8FF; --froid-tube: #20C7FE;
+  --chaud-n0: #FFE364; --chaud-n1: #FF9B0B; --chaud-n2: #F43A2F; --chaud-n3: #900F38; --chaud: #FF8A1F; --chaud-vif: #FFC04A; --chaud-eclat: #FFE364; --chaud-tube: #FF9B0B; --m-froid: #38A3FF; --m-chaud: #FF3F62; }
+:root[data-theme="light"] #itn { --lueur: .3; --itn-fond: #FFFFFF; --ombre-itn: 0 18px 40px -28px rgba(16, 32, 72, .4);
+  --froid-n0: #7CE8F8; --froid-n1: #12B3EE; --froid-n2: #1566EA; --froid-n3: #14209A; --froid: #1566EA; --froid-vif: #0A55CC; --froid-eclat: #BDF1FF; --froid-tube: #0A55CC;
+  --chaud-n0: #FFD84A; --chaud-n1: #FF9208; --chaud-n2: #E42E26; --chaud-n3: #82082F; --chaud: #E8451A; --chaud-vif: #C01F1C; --chaud-eclat: #FFE3B0; --chaud-tube: #C81F1C; --m-froid: #1F5BFF; --m-chaud: #EC1246; }
+#frise-itn i { background: var(--c); }
+#itn .extreme-itn.tx { fill: var(--tx); } #itn .extreme-itn.gel { fill: var(--gel-vif); }
+
+/* ITN, tableau de bord : cadre à angles coupés, règles graduées, contour net, viseurs */
+#itn { --biseau: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px); }
+#chart-itn .mois-ec.froid { fill: var(--m-froid); } #chart-itn .mois-ec.chaud { fill: var(--m-chaud); } #chart-itn .mois-ec { font-weight: 700; } #chart-itn .mois-nom { font: 600 12.5px/1 var(--titre); letter-spacing: .13em; text-transform: uppercase; } .etroit #chart-itn .mois-nom, #chart-itn .etroit .mois-nom { font-size: 11px; letter-spacing: .07em; }
+#chart-itn .mois-fond { fill-opacity: .03; } #chart-itn .mois { stroke-opacity: .16; } .pt-itn { fill: var(--fort); fill-opacity: .13; } #chart-itn .grid { stroke-dasharray: 1 5; stroke-opacity: .3; shape-rendering: auto; } .regle-itn { stroke: var(--fort); stroke-opacity: .38; stroke-width: 1; fill: none; } .sep-itn { stroke: var(--fort); stroke-opacity: .1; } #chart-itn .tick { font-family: var(--titre); font-weight: 600; letter-spacing: .03em; }
+.cadre-itn { fill: none; stroke: color-mix(in srgb, var(--tube) 38%, transparent); stroke-width: 1; pointer-events: none; } .coins-itn { fill: none; stroke: var(--tube); stroke-width: 2.4; pointer-events: none; filter: drop-shadow(0 0 calc(7px * var(--lueur)) var(--tube)); }
+.trame-itn { fill: #000; fill-opacity: .1; } :root[data-theme="light"] .trame-itn { fill: #fff; fill-opacity: .13; } .arete-itn { fill: none; stroke: var(--g0); stroke-width: 2.4; stroke-opacity: .4; } .etroit .arete-itn { display: none; }
+#chart-itn .line-t.neon.bord-itn { stroke: color-mix(in srgb, var(--g0) 72%, #fff); stroke-width: 1.9; } :root[data-theme="light"] #chart-itn .line-t.neon.bord-itn { stroke: var(--g0); } #chart-itn .line-t.neon.gaine-itn { stroke: var(--g1); stroke-width: 5; stroke-opacity: .5; } #chart-itn .line-t.neon.lueur-itn { stroke: var(--g1); stroke-width: 5; } #chart-itn .etroit .line-t.neon.gaine-itn { stroke-width: 3.6; } #chart-itn .etroit .line-t.neon.bord-itn { stroke-width: 1.5; }
+#chart-itn .norme-itn { stroke-width: 1.7; } .bout-itn { fill: var(--fort); } #chart-itn .lib-norme { font: 600 11.5px/1 var(--titre); letter-spacing: .12em; text-transform: uppercase; }
+.viseur { fill: none; stroke: var(--g0); stroke-width: 1.5; } .viseur.tx { stroke: var(--tx); } .viseur.gel { stroke: var(--gel-vif); }
+.faisceau-itn { fill: var(--fort); fill-opacity: .07; } #chart-itn .trait-jour { stroke-opacity: .7; } .orbite-itn { fill: none; stroke: var(--g0, var(--tube)); stroke-width: 1.8; stroke-dasharray: 13.6 6.8; transform-box: fill-box; transform-origin: center; animation: orbite 9s linear infinite; } .tx .orbite-itn { stroke: var(--tx); } .gel .orbite-itn { stroke: var(--gel-vif); } @keyframes orbite { to { transform: rotate(360deg); } } @media (prefers-reduced-motion: reduce) { .orbite-itn { animation: none; } }
+#chart-itn .dot { stroke-width: 0; r: 4.5px; } #chart-itn .bulle-val path { fill: color-mix(in srgb, var(--itn-fond) 86%, var(--tube)); fill-opacity: .95; stroke: color-mix(in srgb, var(--tube) 75%, transparent); stroke-width: 1.2; } .fil-itn { stroke: var(--tube, var(--fort)); stroke-width: 1.2; }
+.itn-ech i { display: flex; gap: 3px; height: 12px; background: none; border-radius: 0; } .itn-ech i b { flex: 1; transform: skewX(-18deg); border-radius: 1.5px; } .itn-ech span { font: 600 .75rem/1 var(--titre); letter-spacing: .12em; text-transform: uppercase; } .itn-ech div { margin-top: 6px; font-family: var(--titre); font-weight: 600; }
+.kpi, .itn-lect { border-radius: 0; clip-path: var(--biseau); background: color-mix(in srgb, var(--fort) 6%, transparent); } button.kpi:focus-visible { outline: 0; background: color-mix(in srgb, var(--fort) 20%, transparent); } .kpi span { font: 600 .75rem/1.25 var(--titre); letter-spacing: .1em; text-transform: uppercase; } .kpi.froid span::before, .kpi.chaud span::before { border-radius: 0; transform: rotate(45deg); width: 7px; height: 7px; }
+.ih-s b.rang-itn { border-radius: 0; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); padding: 6px 18px 7px 16px; }
+#frise-itn i { border-radius: 2px; transform: skewX(-12deg); }
+@media (max-width: 720px) { .kpi span { font-size: .6875rem; letter-spacing: .07em; } }
+
+/* ITN : le jour choisi parmi toutes les années */
+#card-top { border-radius: 26px; background: linear-gradient(180deg, color-mix(in srgb, var(--tube) 6%, var(--surface)), var(--surface) 220px); }
+.top-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } .top-tete h3 { margin: 0; }
+.top-rang { display: flex; align-items: center; gap: 18px; margin: 14px 0 0; } .top-rang > b { font: 650 3.5rem/1 var(--titre); letter-spacing: -.035em; color: transparent; background: linear-gradient(100deg, var(--g0), var(--g1) 92%); -webkit-background-clip: text; background-clip: text; padding-right: .05em; white-space: nowrap; } :root[data-theme="light"] .top-rang > b { background-image: linear-gradient(100deg, var(--g2), var(--g1)); }
+.top-rang strong { display: block; font: 650 1.1875rem/1.25 var(--titre); color: var(--fort); } .top-rang small { display: block; margin-top: 3px; font-size: .9688rem; line-height: 1.4; color: var(--ink-2); }
+.top-jauge { margin: 20px 0 0; } .top-jauge[hidden] { display: none; } .top-jauge div { display: flex; align-items: flex-end; gap: 4px; height: 34px; } .top-jauge b { flex: 1; height: 20px; background: var(--c); transform: skewX(-12deg); border-radius: 2px; cursor: pointer; transition: height .15s; } .top-jauge b:hover { height: 26px; } .top-jauge b.la { height: 34px; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--fort); z-index: 1; } .top-jauge p { display: flex; justify-content: space-between; margin: 9px 0 0; font: 600 .75rem/1 var(--titre); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.top-deux { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 24px; } .tab-top { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .tab-top caption { text-align: left; font: 650 1.0625rem/1.3 var(--titre); color: var(--fort); padding: 0 0 9px 12px; border-left: 0; position: relative; } .tab-top caption::before { content: ""; position: absolute; left: 0; top: .38em; width: 7px; height: 7px; transform: rotate(45deg); background: linear-gradient(135deg, var(--g0), var(--g2)); } .tab-top caption { padding-left: 18px; }
+.tab-top th { font: 600 .75rem/1 var(--titre); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); text-align: right; padding: 9px 12px; border-top: 1px solid var(--border-2); border-bottom: 1px solid var(--border-2); } .tab-top :is(th, td):first-child { text-align: left; width: 58px; } .tab-top :is(th, td):nth-child(2) { text-align: left; }
+.tab-top td { padding: 0 12px; height: 40px; text-align: right; font-size: 1rem; color: var(--ink); border-bottom: 1px solid var(--border); white-space: nowrap; } .tab-top td:first-child { font: 650 1rem/1 var(--titre); color: var(--ink-2); } .tab-top td:nth-child(3) { font-weight: 650; color: var(--fort); } .tab-top td i { display: inline-block; width: 16px; height: 11px; margin-right: 9px; border-radius: 2px; transform: skewX(-14deg); background: var(--c); vertical-align: -1px; }
+.tab-top td button { border: 0; background: none; padding: 9px 0; font: inherit; font-weight: 550; color: var(--ink); cursor: pointer; } .tab-top tbody tr { cursor: pointer; transition: background .12s; } .tab-top tbody tr:hover { background: color-mix(in srgb, var(--fort) 6%, transparent); } .tab-top tr.la { background: color-mix(in srgb, var(--o) 17%, transparent); box-shadow: inset 3px 0 0 var(--o); } .tab-top tr.la :is(td, td button) { color: var(--fort); font-weight: 700; }
+#note-top { margin: 16px 0 0; text-align: left; max-width: none; }
+@media (max-width: 860px) { .top-deux { gap: 18px; } .tab-top :is(th, td) { padding-left: 8px; padding-right: 8px; } .tab-top :is(th, td):first-child { width: 46px; } }
+@media (max-width: 720px) { .top-deux { grid-template-columns: 1fr; gap: 26px; } .top-rang { gap: 14px; } .top-rang > b { font-size: 2.875rem; } .top-tete .seg { width: 100%; } .top-tete .seg button { flex: 1; } .top-jauge div { gap: 1.5px; height: 30px; } .top-jauge b { transform: none; border-radius: 1px; } .top-jauge b.la { height: 30px; } .tab-top td { height: 42px; } }
 </style>
 </head>
 <body>
@@ -954,19 +1151,21 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
     <nav class="onglets" id="onglets" aria-label="Rubriques" hidden>
       <a href="#" data-cible="normales"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/></svg></i><span>Normales</span></a>
       <a href="#" data-cible="hivers"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 14.5l3.6-6 3.4 8.5 3.8-12 3.4 11 2.2-4h2.6"/></svg></i><span>Hivers</span></a>
+      <a href="#" data-cible="itn" title="Indicateur thermique national"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.600l8.200 4.700v9.400L12 21.400l-8.200-4.700V7.300z"/><path d="M7.300 13.200l2.500-3.400 2.600 4.700 2.100-2.900h2.300"/></svg></i><span>ITN</span></a>
       <a href="#" data-cible="tendances"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.5l5.5-5.5 4 3.5L20.5 7M15 6.5h5.800v5.800"/></svg></i><span>Tendances</span></a>
       <a href="#" data-cible="frequence"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5c4.5 0 5-13 9.5-13s5 13 9.5 13"/><path d="M2.5 19.5h19"/></svg></i><span>Fréquence</span></a>
       <a href="#" data-cible="gel"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.3V5a2.5 2.5 0 0 0-5 0v9.3a4.5 4.5 0 1 0 5 0z"/><path d="M11.5 10v7"/></svg></i><span>Gel</span></a>
       <a href="#" data-cible="vagues"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8M9.6 4.2L12 6.4l2.4-2.2M9.6 19.8L12 17.6l2.4 2.2"/></svg></i><span>Vagues</span></a>
     </nav>
     <nav class="rubriques" aria-label="Rubriques">
-      <a href="#" data-cible="normales"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/></svg></i><span>Normales<b> et records</b></span></a>
-      <a href="#" data-cible="hivers"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 14.5l3.6-6 3.4 8.5 3.8-12 3.4 11 2.2-4h2.6"/></svg></i><span>Hivers</span></a>
-      <a href="#" data-cible="tendances"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.5l5.5-5.5 4 3.5L20.5 7M15 6.5h5.800v5.800"/></svg></i><span>Tendances</span></a>
-      <a href="#" data-cible="frequence"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5c4.5 0 5-13 9.5-13s5 13 9.5 13"/><path d="M2.5 19.5h19"/></svg></i><span>Fréquence</span></a>
-      <a href="#" data-cible="gel"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.3V5a2.5 2.5 0 0 0-5 0v9.3a4.5 4.5 0 1 0 5 0z"/><path d="M11.5 10v7"/></svg></i><span>Gel</span></a>
-      <a href="#" data-cible="vagues"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8M9.6 4.2L12 6.4l2.4-2.2M9.6 19.8L12 17.6l2.4 2.2"/></svg></i><span>Vagues<b> de froid</b></span></a>
-      <a href="#" data-cible="methode"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.5h9l4 4v13h-13z"/><path d="M8.7 11h6.6M8.7 15h6.6"/></svg></i><span>Méthode</span></a>
+      <a href="#" data-cible="normales"><span>Normales</span><small>et records</small></a>
+      <a href="#" data-cible="hivers"><span>Hivers</span><small>jour par jour</small></a>
+      <a href="#" data-cible="itn" title="Indicateur thermique national"><span>ITN</span><small>en France</small></a>
+      <a href="#" data-cible="tendances"><span>Tendances</span><small>depuis 1980</small></a>
+      <a href="#" data-cible="frequence"><span>Fréquence</span><small>percentiles</small></a>
+      <a href="#" data-cible="gel"><span>Gel</span><small>et froid vif</small></a>
+      <a href="#" data-cible="vagues"><span>Vagues</span><small>de froid</small></a>
+      <a href="#" data-cible="methode"><span>Méthode</span><small>les calculs</small></a>
     </nav>
     <div class="pilules" id="pilules" role="group" aria-label="Choix de la ville"></div>
   </div>
@@ -983,6 +1182,19 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
         <button type="button" data-v="tx" aria-label="Tx, maximale">Tx</button>
       </div>
       <div class="raccourcis" id="raccourcis" role="group" aria-label="Aller à un hiver remarquable"></div>
+    </div>
+    <div class="opt" data-pour="itn">
+      <div class="nav-hiver">
+        <button type="button" class="rond-btn" id="itn-prev" aria-label="Hiver précédent"></button>
+        <select id="itn-sel" aria-label="Choisir un hiver"></select>
+        <button type="button" class="rond-btn" id="itn-next" aria-label="Hiver suivant"></button>
+      </div>
+      <div class="seg" role="group" aria-label="Température affichée" id="seg-itn">
+        <button type="button" data-v="tn" aria-label="Tn, minimale">Tn</button>
+        <button type="button" data-v="t" aria-label="Tm, moyenne">Tm</button>
+        <button type="button" data-v="tx" aria-label="Tx, maximale">Tx</button>
+        <button type="button" data-v="duo" aria-label="Tn et Tx ensemble"><span class="lg">Tn et Tx</span><span class="ct">Tn+Tx</span></button>
+      </div>
     </div>
     <div class="opt" data-pour="tendances">
       <div class="seg" role="group" aria-label="Période affichée" id="seg-tper">
@@ -1172,11 +1384,16 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
       <h2 id="h-hivers"><i class="puce" data-cible-de="hivers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 14.5l3.6-6 3.4 8.5 3.8-12 3.4 11 2.2-4h2.6"/></svg></i><span>Un hiver, jour par jour</span></h2>
       <p class="rubrique-intro" id="intro-hivers"></p>
     </div>
+    <div class="menu-vues" id="menu-hivers" role="group" aria-label="Choisir l'affichage">
+      <button type="button" data-v="station"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3.500V20.500H21"/><path d="M6.500 14.500l3.500-5 3 6 3.500-9 3 5"/></svg></i><span><b>Station</b><small id="mv-station"></small></span></button>
+      <button type="button" data-v="carte"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6.500l5.500-2.500 6 2.500 5.500-2.500v13.500l-5.500 2.500-6-2.500-5.500 2.500z"/><path d="M9 4v13.500M15 6.500V20"/></svg></i><span><b>Carte<span class="lg"> de France</span></b><small id="mv-carte"></small></span></button>
+    </div>
+    <div id="vue-station">
     <section class="card neutre" id="card-jour" aria-labelledby="titre-jour">
       <div class="card-head"><div>
         <h3 id="titre-jour"></h3>
         <p class="essentiel" id="sub-jour"></p>
-      </div><button type="button" class="voir" id="vers-carte">Voir la carte de cet hiver</button></div>
+      </div><button type="button" class="voir" id="vers-carte">Carte des écarts de cet hiver</button></div>
       <div class="chart" id="chart-jour"></div>
       <div class="lecture jour" id="lec-jour"></div>
       <div class="legend" id="legend-jour"></div>
@@ -1190,6 +1407,62 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
       <p class="essentiel">Choisis-en un pour l'ouvrir. Rouge, il était plus doux que la normale ; bleu, plus froid. Un point signale une vague de froid.</p>
       <div class="frise" id="frise" role="group" aria-label="Tous les hivers"></div>
     </section>
+    <section class="card neutre" id="card-releve" aria-labelledby="h-releve">
+      <div class="card-head"><div>
+        <h3 id="h-releve"></h3>
+        <p class="essentiel" id="ess-releve"></p>
+      </div>
+        <div class="nav-mois">
+          <button type="button" class="rond-btn" id="rel-prev" aria-label="Mois précédent"></button>
+          <div class="seg" role="group" aria-label="Mois du relevé" id="seg-releve"></div>
+          <button type="button" class="rond-btn" id="rel-next" aria-label="Mois suivant"></button>
+        </div>
+      </div>
+      <div class="tiles" id="tiles-releve"></div>
+      <div class="releve" id="releve"></div>
+      <div class="legend" id="legend-releve"></div>
+      <div class="rel-bas"><button type="button" class="voir" id="rel-prev2"></button><button type="button" class="voir" id="rel-next2"></button></div>
+    </section>
+    </div>
+
+    <div id="vue-carte" hidden>
+    <section class="card neutre" id="card-carte" aria-labelledby="h-carte">
+      <div class="card-head"><div>
+        <h3 id="h-carte"></h3>
+        <p class="essentiel" id="ess-carte"></p>
+      </div>
+        <div class="seg relief" role="group" aria-label="Catégorie de stations" id="seg-relief-cj" hidden></div>
+      </div>
+      <div class="cj-menu">
+        <div class="seg grand" role="group" aria-label="Jour ou mois" id="seg-cj">
+          <button type="button" data-v="jour">Jour</button>
+          <button type="button" data-v="mois">Mois</button>
+        </div>
+        <div class="seg grand" role="group" aria-label="Température affichée sur la carte" id="seg-vc">
+          <button type="button" data-v="tn">Tn<b> minimale</b></button>
+          <button type="button" data-v="t">Tm<b> moyenne</b></button>
+          <button type="button" data-v="tx">Tx<b> maximale</b></button>
+        </div>
+        <div class="temps">
+          <div class="pas-temps dates">
+            <button type="button" class="rond-btn" id="cj-prev" aria-label="Précédent"></button>
+            <select id="cj-j" aria-label="Jour"></select><select id="cj-m" aria-label="Mois"></select><select id="cj-a" aria-label="Année"></select>
+            <button type="button" class="rond-btn" id="cj-next" aria-label="Suivant"></button>
+          </div>
+          <button type="button" class="voir lire" id="cj-lire" aria-pressed="false"></button>
+        </div>
+      </div>
+      <div class="ruban brut"><div class="egal" id="cj-ruban" aria-hidden="true"></div><input type="range" id="cj-range" step="1"></div>
+      <div class="cj-mois" id="cj-mois"></div>
+      <div class="reperes" id="cj-reperes" role="group" aria-label="Aller à une date remarquable"></div>
+      <div class="cv large">
+        <div class="carte-col"><div class="carte-fr ecarts brut" id="chart-carte"></div><div class="echelle-ec brut" id="cj-echelle"></div></div>
+        <div class="ecarts-col"><div class="ec-bilan brut" id="cj-bilan"></div><div id="lec-carte"></div><div id="cj-listes"></div></div>
+      </div>
+      <details class="aide" id="cj-tout"><summary>Toutes les valeurs</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Toutes les valeurs"><table id="tab-carte"></table></div></details>
+      <p class="note" id="note-carte"></p>
+    </section>
+    </div>
   </section>
 
   <section class="rubrique" id="frequence" aria-labelledby="h-frequence" hidden>
@@ -1364,6 +1637,49 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
       <div class="table-wrap" tabindex="0" role="region" aria-label="Tableau des épisodes"><table id="tab-ep"></table></div>
       <button type="button" class="plus" id="plus-ep" aria-controls="tab-ep"></button>
       <p class="note" id="note-ep"></p>
+    </section>
+  </section>
+
+  <section class="rubrique" id="itn" aria-labelledby="h-itn" hidden>
+    <div class="rubrique-head">
+      <h2 id="h-itn"><i class="puce" data-cible-de="itn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.600l8.200 4.700v9.400L12 21.400l-8.200-4.700V7.300z"/><path d="M7.300 13.200l2.500-3.400 2.600 4.700 2.100-2.900h2.300"/></svg></i><span>Indicateur thermique national</span></h2>
+      <p class="rubrique-intro" id="intro-itn"></p>
+    </div>
+    <section class="card" id="card-itn" aria-labelledby="titre-itn">
+      <div class="itn-hero">
+        <div class="ih-g"><h3 id="titre-itn"></h3><p class="ih-n" id="itn-gros"></p><p class="ih-s" id="sub-itn"></p></div>
+        <div class="ih-k" id="itn-kpi"></div>
+      </div>
+      <div class="itn-barre">
+        <div class="itn-regl">
+          <div class="seg" role="group" aria-label="Référence des écarts" id="seg-iref">
+            <button type="button" data-v="fixe"><span class="lg">Normale 1991-2020</span><span class="ct">1991-2020</span></button>
+            <button type="button" data-v="centre"><span class="lg">Climat centré</span><span class="ct">Centré</span></button>
+          </div>
+          <button type="button" class="bascule" id="itn-courbe" aria-pressed="true"><i aria-hidden="true"></i><span></span></button>
+        </div>
+        <div id="legend-itn"></div>
+      </div>
+      <div class="chart" id="chart-itn"></div>
+      <div class="itn-lect"><div class="lecture jour" id="lec-itn"></div><button type="button" class="voir" id="itn-carte"></button></div>
+      <p class="note" id="note-itn"></p>
+      <details class="aide"><summary>Comprendre ce graphique</summary>
+        <p>La ligne blanche est la normale de chaque jour. Le remplissage est l'écart à cette normale : du jaune au rouge, la France était plus douce que d'habitude ; du cyan au bleu, plus froide ; clair près de la normale, de plus en plus profond quand l'écart grandit. L'échelle de couleur va de −8 à +8 °C d'écart, la même pour tous les hivers ; au-delà, la teinte reste la plus profonde. En haut du cadre, l'écart moyen de chaque mois. Le bouton « Courbe » ajoute ou retire la température observée. En mode Tn et Tx, chaque courbe a sa normale en pointillés, sans remplissage. Touche un jour, ou fais glisser ton doigt, pour lire ses valeurs ; le tableau du dessous le compare au même jour des autres années.</p>
+      </details>
+    </section>
+    <section class="card" id="card-top" aria-labelledby="h-top">
+      <div class="top-tete"><h3 id="h-top"></h3>
+        <div class="seg" role="group" aria-label="Jours comparés" id="seg-top"><button type="button" data-v="jour">Ce jour-là</button><button type="button" data-v="tous">Tous les jours</button></div></div>
+      <p class="top-rang" id="rang-top"></p>
+      <div class="top-jauge" id="jauge-top" aria-hidden="true"><div></div><p><span>Le plus froid</span><span>Le plus doux</span></p></div>
+      <div class="top-deux"><table class="tab-top chaud" id="top-chaud"></table><table class="tab-top froid" id="top-froid"></table></div>
+      <p class="note" id="note-top">Classement par température. Touche une ligne pour ouvrir ce jour ; le jour choisi reste le même quand tu changes d'hiver.</p>
+    </section>
+    <section class="card neutre" id="card-frise-itn" aria-labelledby="h-frise-itn">
+      <h3 id="h-frise-itn">Tous les hivers</h3>
+      <p class="essentiel" id="ess-frise-itn"></p>
+      <div class="frise" id="frise-itn" role="group" aria-label="Tous les hivers"></div>
+      <div class="itn-pied"><p><b>Les 29 stations.</b> <span id="itn-stations"></span></p><button type="button" class="voir" id="itn-csv">Télécharger l'ITN (CSV)</button></div>
     </section>
   </section>
 
@@ -1796,10 +2112,10 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
   const groupes = () => (etat.relief === 'tout' ? ['plaine', 'montagne'] : [etat.relief]).filter((r) => duRelief(r).length);
   const deuxReliefs = () => duRelief('plaine').length > 0 && duRelief('montagne').length > 0;
   // Le bouton Plaine / Montagne / Tout, le même partout
-  function boutonsRelief(id, ensuite) {
+  function boutonsRelief(id, ensuite, cle = 'relief') {
     const b = $(id); b.hidden = !deuxReliefs();
-    b.replaceChildren(...Object.keys(RELIEFS).map((r) => { const x = h('button', { type: 'button', 'data-v': r, 'aria-pressed': String(r === etat.relief) }, [document.createTextNode(RELIEFS[r][0]), h('small', { text: String(duRelief(r).length) })]);
-      x.addEventListener('click', () => { if (etat.relief === r) return; etat.relief = r; ensuite(); const y = $(`${id} [data-v="${r}"]`); if (y) y.focus({ preventScroll: true }); }); return x; }));
+    b.replaceChildren(...Object.keys(RELIEFS).map((r) => { const x = h('button', { type: 'button', 'data-v': r, 'aria-pressed': String(r === etat[cle]) }, [document.createTextNode(RELIEFS[r][0]), h('small', { text: String(duRelief(r).length) })]);
+      x.addEventListener('click', () => { if (etat[cle] === r) return; etat[cle] = r; ensuite(); const y = $(`${id} [data-v="${r}"]`); if (y) y.focus({ preventScroll: true }); }); return x; }));
   }
   // Listes déroulantes : la plaine puis la montagne
   const optionsVilles = (l) => deuxReliefs() ? ['plaine', 'montagne'].map((r) => { const g = h('optgroup', { label: RELIEFS[r][0] }); l.filter((s) => reliefDe(s) === r).forEach((s) => g.appendChild(h('option', { value: s, text: INDEX[s].ville }))); return g; }) : l.map((s) => h('option', { value: s, text: INDEX[s].ville }));
@@ -1842,8 +2158,8 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
     const larg = Math.max(240, boite.clientWidth || 480), mg = 20, e = larg / (FRANCE.w + 2 * mg), px = (v) => v / e;   // px : taille à l'écran → unités de la carte
     const svg = el('svg', { viewBox: `${-mg} ${-mg} ${FRANCE.w + 2 * mg} ${FRANCE.h + 2 * mg}`, class: 'france', 'aria-hidden': 'true' });
     el('path', { d: FRANCE.d, class: 'terre' + (o.neon ? ' fine' : '') }, svg);
-    const P = o.points.map((p) => { const [x, y] = projeter(INDEX[p.cle].lon, INDEX[p.cle].lat); return Object.assign({ x0: x, y0: y, x, y, mont: deuxReliefs() && reliefDe(p.cle) === 'montagne' }, p); }), n0 = P.length, chiffres = o.valeurs && !(larg < 420 && n0 > 45);
-    const R = px(chiffres ? (larg < 420 ? (n0 > 34 ? 11 : 12.5) : n0 > 45 ? 14.5 : 15.5) : o.valeurs ? 6.5 : larg < 400 ? 4.5 : 5.5);
+    const P = o.points.map((p) => { const [x, y] = projeter(INDEX[p.cle].lon, INDEX[p.cle].lat); return Object.assign({ x0: x, y0: y, x, y, mont: deuxReliefs() && reliefDe(p.cle) === 'montagne' }, p); }), n0 = P.length, serre = larg < 420 && n0 > 45, chiffres = o.valeurs && (!serre || o.serre);
+    const R = px(chiffres ? (larg < 420 ? (serre ? 10.4 : n0 > 34 ? 11 : 12.5) : o.serre && larg > 560 ? 18 : n0 > 45 ? 14.5 : 15.5) : o.valeurs ? 6.5 : larg < 400 ? 4.5 : 5.5);
     if (o.valeurs) for (let n = 0; n < 160; n++) {   // les disques qui se touchent s'écartent, sans quitter leur coin de pays
       for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const a = P[i], b = P[j], dx = b.x - a.x || 0.01, dy = b.y - a.y, d = Math.hypot(dx, dy), m = (2 * R + px(chiffres ? 2 : 1) - d) / 2; if (m > 0) { a.x -= dx / d * m; a.y -= dy / d * m; b.x += dx / d * m; b.y += dy / d * m; } }
       for (const p of P) { p.x += (p.x0 - p.x) * 0.04; p.y += (p.y0 - p.y) * 0.04; }
@@ -1867,7 +2183,7 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
       if (p.mont && !chiffres) el('path', { d: tri(p.x, p.y, R * 1.15), class: 'forme', 'stroke-width': px(1.6) }, q); else el('circle', { cx: p.x, cy: p.y, r: R, class: 'forme', 'stroke-width': px(chiffres ? 2.6 : 1.6) }, q);
       if (p.mont && chiffres) el('path', { d: tri(p.x, p.y - R - px(1.5), px(4.2)), class: 'pic' }, q);   // un petit sommet au-dessus du disque
       if (o.valeurs && (!chiffres || o.plein)) q.classList.add('plein');
-      if (chiffres) p.t = txt('text', { x: p.x, y: p.y + px(larg < 420 ? 3.5 : 4.2), 'text-anchor': 'middle', style: `font-size:${px(larg < 420 ? (n0 > 34 ? 9.2 : 10) : n0 > 45 ? 11.4 : 12)}px` }, p.texte, dessus || q);
+      if (chiffres) p.t = txt('text', { x: p.x, y: p.y + px(larg < 420 ? 3.5 : 4.2), 'text-anchor': 'middle', style: `font-size:${px(larg < 420 ? (o.serre ? 10.6 : n0 > 34 ? 9.2 : 10) : o.serre && larg > 560 ? 12.2 : n0 > 45 ? 11.4 : 12)}px` }, p.texte, dessus || q);
       if (lettres) { p.l = p.t.cloneNode(true); lettres.appendChild(p.l); }
       else if (!o.valeurs) { const n = place(p); if (n) txt('text', { x: n.x, y: n.y, 'text-anchor': n.a, class: 'nom', style: `font-size:${taille}px` }, INDEX[p.cle].ville, q); else q.classList.add('muet'); }
     }
@@ -2055,11 +2371,11 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
   }
 
   // Le fond de couleur : interpolation de Barnes en deux passes (portées de 160 puis 96 km) entre les stations de plaine
-  function fondEcarts(boite, stations, amax) {
+  function fondEcarts(boite, stations, amax, o = {}) {   // o : L (portée, km), rgb(v), pas (entre deux courbes), zero, voile, duree
     const mg = 20, larg = Math.max(240, boite.clientWidth || 480), e = larg / (FRANCE.w + 2 * mg), dpr = Math.min(2, devicePixelRatio || 1), pas = 6;
     const cv = h('canvas', { class: 'fond-ec', 'aria-hidden': 'true' }); cv.width = Math.round(larg * dpr); cv.height = Math.round((FRANCE.h + 2 * mg) * e * dpr);
     const nx = Math.ceil(FRANCE.w / pas) + 1, ny = Math.ceil(FRANCE.h / pas) + 1, petit = h('canvas'); petit.width = nx; petit.height = ny;
-    const P = stations.map((s) => projeter(INDEX[s].lon, INDEX[s].lat)), a0 = projeter(3, 46), b0 = projeter(3, 47), km = 111.2 / Math.hypot(a0[0] - b0[0], a0[1] - b0[1]), L = 160 / km, G = 0.6 * L;
+    const P = stations.map((s) => projeter(INDEX[s].lon, INDEX[s].lat)), a0 = projeter(3, 46), b0 = projeter(3, 47), km = 111.2 / Math.hypot(a0[0] - b0[0], a0[1] - b0[1]), L = (o.L || 160) / km, G = 0.6 * L;
     const w = (x, y, p, l) => Math.exp(-((x - p[0]) ** 2 + (y - p[1]) ** 2) / (l * l)), cache = new Map();
     // Le résultat est une somme pondérée des stations : les poids ne se calculent qu'une fois par jeu de stations présentes
     const poids = (ok) => {
@@ -2071,27 +2387,31 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
       }
       const r = { J, n, M }; cache.set(cl, r); return r;
     };
-    const LUT = Array.from({ length: 513 }, (_, i) => couleurEcart('fond', (i - 256) / 256)), rgb = (v) => LUT[Math.max(0, Math.min(512, Math.round(256 + 256 * v / amax)))], css = getComputedStyle(document.documentElement);
+    const LUT = Array.from({ length: 513 }, (_, i) => couleurEcart('fond', (i - 256) / 256)), rgb = o.rgb || ((v) => LUT[Math.max(0, Math.min(512, Math.round(256 + 256 * v / amax)))]), css = getComputedStyle(document.documentElement);
     const France = new Path2D(FRANCE.d), Z = new Float32Array(nx * ny), g = cv.getContext('2d'), gp = petit.getContext('2d'), img = gp.createImageData(nx, ny); let avant = null, tour = 0;
     function peindre(v, fini) {
       const { J, n, M } = poids(v.map((x) => (x == null ? 0 : 1)));
       for (let c = 0, k = 0; c < Z.length; c++, k += n) { let z = 0; for (let j = 0; j < n; j++) z += M[k + j] * v[J[j]]; Z[c] = z; const q = rgb(z); img.data.set([q[0], q[1], q[2], 255], 4 * c); }
       gp.putImageData(img, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(e * dpr, 0, 0, e * dpr, mg * e * dpr, mg * e * dpr);
       g.save(); g.clip(France, 'evenodd'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(petit, -pas / 2, -pas / 2, nx * pas, ny * pas);
-      if (fini) {   // une courbe fine par degré
-        g.beginPath(); for (let t = -12; t <= 12; t++) for (let iy = 0; iy < ny - 1; iy++) for (let ix = 0; ix < nx - 1; ix++) {
-          const c = iy * nx + ix, A = Z[c] - t, B = Z[c + 1] - t, D = Z[c + nx] - t, E = Z[c + nx + 1] - t, p = []; if ((A > 0) === (B > 0) && (A > 0) === (D > 0) && (A > 0) === (E > 0)) continue;
-          if ((A > 0) !== (B > 0)) p.push([ix + A / (A - B), iy]); if ((B > 0) !== (E > 0)) p.push([ix + 1, iy + B / (B - E)]); if ((D > 0) !== (E > 0)) p.push([ix + D / (D - E), iy + 1]); if ((A > 0) !== (D > 0)) p.push([ix, iy + A / (A - D)]);
-          for (let i = 0; i + 1 < p.length; i += 2) { g.moveTo(p[i][0] * pas, p[i][1] * pas); g.lineTo(p[i + 1][0] * pas, p[i + 1][1] * pas); }
-        }
-        g.lineWidth = 1 / e; g.strokeStyle = css.getPropertyValue('--fort'); g.globalAlpha = 0.2; g.stroke(); g.globalAlpha = 1;
+      const courbe = (t) => { g.beginPath(); for (let iy = 0; iy < ny - 1; iy++) for (let ix = 0; ix < nx - 1; ix++) {
+        const c = iy * nx + ix, A = Z[c] - t, B = Z[c + 1] - t, D = Z[c + nx] - t, E = Z[c + nx + 1] - t, p = []; if ((A > 0) === (B > 0) && (A > 0) === (D > 0) && (A > 0) === (E > 0)) continue;
+        if ((A > 0) !== (B > 0)) p.push([ix + A / (A - B), iy]); if ((B > 0) !== (E > 0)) p.push([ix + 1, iy + B / (B - E)]); if ((D > 0) !== (E > 0)) p.push([ix + D / (D - E), iy + 1]); if ((A > 0) !== (D > 0)) p.push([ix, iy + A / (A - D)]);
+        for (let i = 0; i + 1 < p.length; i += 2) { g.moveTo(p[i][0] * pas, p[i][1] * pas); g.lineTo(p[i + 1][0] * pas, p[i + 1][1] * pas); }
+      } g.stroke(); };
+      if (o.voile) { g.fillStyle = css.getPropertyValue('--page'); g.globalAlpha = o.voile(); g.fillRect(0, 0, FRANCE.w, FRANCE.h); g.globalAlpha = 1; }
+      if (fini) {   // une courbe fine par degré, ou tous les o.pas degrés
+        g.lineWidth = 1 / e; g.strokeStyle = css.getPropertyValue('--fort'); g.globalAlpha = 0.2; if (o.pas) g.lineCap = 'round';
+        for (let t = o.pas ? -40 : -12; t <= (o.pas ? 30 : 12); t += o.pas || 1) if (t || !o.zero) courbe(t);
+        g.globalAlpha = 1;
       }
+      if (o.zero) { g.lineCap = 'round'; g.strokeStyle = css.getPropertyValue('--fort'); g.shadowColor = o.zero; g.shadowBlur = 9 * dpr; g.lineWidth = 1.8 / e; g.globalAlpha = 0.9; courbe(0); g.shadowBlur = 0; g.globalAlpha = 1; }   // l'isotherme 0 °C
       g.restore();
     }
     return { cv, rgb: (v) => `rgb(${rgb(v).join(',')})`, montrer: (v, doux) => {   // d'une année à l'autre, les couleurs glissent
       const moi = ++tour, d = avant, pareil = d && d.every((x, i) => (x == null) === (v[i] == null)); avant = v;
       if (!doux || !pareil || matchMedia('(prefers-reduced-motion: reduce)').matches) return peindre(v, true);
-      const t0 = performance.now(), pasSuivant = (t) => { if (moi !== tour) return; const k = Math.min(1, (t - t0) / 320), f = k * k * (3 - 2 * k); peindre(v.map((x, i) => (x == null ? null : d[i] + (x - d[i]) * f)), k === 1); if (k < 1) requestAnimationFrame(pasSuivant); };
+      const t0 = performance.now(), pasSuivant = (t) => { if (moi !== tour) return; const k = Math.min(1, (t - t0) / (o.duree || 320)), f = k * k * (3 - 2 * k); peindre(v.map((x, i) => (x == null ? null : d[i] + (x - d[i]) * f)), k === 1); if (k < 1) requestAnimationFrame(pasSuivant); };
       requestAnimationFrame(pasSuivant); } };
   }
 
@@ -2152,6 +2472,419 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
     montrer();
   }
 
+  // ---------- Hivers : Station ou Carte de France -------------------------
+  // Valeurs brutes : une palette à part, du magenta (froid extrême) à l'orangé. Le rouge et le bleu francs restent réservés aux écarts.
+  const BRUT = [[-34, '#FFD3F6'], [-25, '#FF86EC'], [-19, '#FF4FE6'], [-14, '#D947FF'], [-10, '#A74FFF'], [-6, '#7A5CFF'], [-3, '#4B7DFF'], [0, '#27B0FF'], [3, '#14DDF5'], [7, '#1BF3B2'], [11, '#8CF63F'], [15, '#F6F03A'], [19, '#FFC22E'], [23, '#FF9440'], [28, '#FF7452']];
+  const clairOn = () => document.documentElement.dataset.theme === 'light';
+  const meler = (p, q, t) => p.map((x, k) => Math.round(x + (q[k] - x) * t));
+  function couleurBrute(role, v) {   // role : fond (la carte), trait (bulles et barres), lettre (chiffres)
+    let i = 1; while (i < BRUT.length - 1 && v > BRUT[i][0]) i++;
+    const [a, p] = BRUT[i - 1], [b, q] = BRUT[i], c = meler(octets(p), octets(q), Math.max(0, Math.min(1, (v - a) / (b - a))));
+    if (clairOn()) return role === 'lettre' ? meler(c, [6, 14, 34], 0.66) : role === 'trait' ? meler(c, [10, 20, 50], 0.3) : meler(c, [255, 255, 255], 0.22);
+    return role === 'lettre' ? meler(c, [255, 255, 255], 0.5) : role === 'trait' ? c : meler(c, [4, 6, 26], 0.2);
+  }
+  const rgbDe = (c) => `rgb(${c.join(',')})`;
+  const teinter = (e, v) => { e.style.setProperty('--c', v == null ? 'var(--ink-2)' : rgbDe(couleurBrute('trait', v))); e.style.setProperty('--e', v == null ? 'var(--ink-2)' : rgbDe(couleurBrute('lettre', v))); return e; };
+  const NOMS_VA = { t: 'Température moyenne (Tm)', tn: 'Température minimale (Tn)', tx: 'Température maximale (Tx)' };
+  const CLES_MOIS = ['dec', 'jan', 'fev'], cleDe = (d) => ({ 12: 'dec', '01': 'jan', '02': 'fev' })[d.slice(5, 7)], anMois = (hv, k) => (k === 'dec' ? hv - 1 : hv);
+  const dfSem = new Intl.DateTimeFormat('fr-FR', { weekday: 'short', timeZone: 'UTC' }), dfPlein = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const datePleine = (d) => { const t = dfPlein.format(parseISO(d)).replace(/ 1 /, ' 1er '); return t[0].toUpperCase() + t.slice(1); };
+
+  // Courbe douce qui passe par tous les points sans jamais les dépasser (interpolation monotone). P : [[u, v]], u croissant ; vertical : v en abscisse
+  function douce(P, vertical) {
+    const n = P.length, f = (u, v) => (vertical ? v.toFixed(1) + ',' + u.toFixed(1) : u.toFixed(1) + ',' + v.toFixed(1)); if (n < 3) return P.map((p) => f(...p)).join('L');
+    const e = [], q = [], t = []; for (let i = 0; i < n - 1; i++) { e.push(P[i + 1][0] - P[i][0]); q.push((P[i + 1][1] - P[i][1]) / e[i]); }
+    for (let i = 1; i < n - 1; i++) t[i] = q[i - 1] * q[i] <= 0 ? 0 : 2 * Math.sign(q[i]) * Math.min(Math.abs(q[i - 1]), Math.abs(q[i]), Math.abs(q[i - 1] * e[i] + q[i] * e[i - 1]) / (e[i - 1] + e[i]) / 2);
+    t[0] = (3 * q[0] - t[1]) / 2; t[n - 1] = (3 * q[n - 2] - t[n - 2]) / 2; let s = f(...P[0]);
+    for (let i = 0; i < n - 1; i++) s += `C${f(P[i][0] + e[i] / 3, P[i][1] + t[i] * e[i] / 3)} ${f(P[i + 1][0] - e[i] / 3, P[i + 1][1] - t[i + 1] * e[i] / 3)} ${f(...P[i + 1])}`;
+    return s;
+  }
+
+  function vueHivers() {
+    const c = etat.vh === 'carte'; if (!c) arreterJours();
+    $('#vue-station').hidden = c; $('#vue-carte').hidden = !c; $('#raccourcis').classList.toggle('retrait', c);
+    document.querySelectorAll('#menu-hivers button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === etat.vh)));
+    document.querySelectorAll('#seg-vj button, #seg-vc button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === etat.vj)));
+    $('#mv-station').textContent = `Courbes et relevé ${deVille(C.meta.ville)}`; $('#mv-carte').textContent = `Les ${etat.ordre.length} stations, jour par jour`;
+    $('#menu-hivers').hidden = etat.ordre.length < 2;
+    remplirSelectHiver();
+    if (c) { $('#intro-hivers').textContent = 'Toute la France, un jour ou un mois donné. Choisis la température et la date, fais glisser le curseur, ou lance la lecture pour voir le froid se déplacer.'; return vueCarte(); }
+    // La station n'a pas toujours d'aussi vieux hivers que la carte
+    const l = C.hivers.map((x) => x.hiver); if (!l.includes(etat.hiver)) etat.hiver = Math.max(l[0], Math.min(l[l.length - 1], etat.hiver));
+    vueJour(); releve();
+  }
+  function choisirVueHiver(v) { if (v === etat.vh) return; if (v === 'carte') etat.dj = etat.sel.jour && hiverDe(etat.sel.jour) === etat.hiver ? etat.sel.jour : null; else retourStation(); etat.vh = v; etat.animeJusqua = performance.now() + 60; vueHivers(); typo(); ecrireAdresse(true); }
+  const retourStation = () => { arreterJours(); if (etat.dj) etat.sel.jour = etat.dj; };
+  function preparerHivers() {
+    document.querySelectorAll('#menu-hivers button').forEach((b) => b.addEventListener('click', () => choisirVueHiver(b.dataset.v)));
+    document.querySelectorAll('#seg-vc button').forEach((b) => b.addEventListener('click', () => { if (b.dataset.v !== etat.vj) $(`#seg-vj [data-v="${b.dataset.v}"]`).click(); }));
+    for (const [id, s] of [['#rel-prev', 'g'], ['#rel-next', 'd'], ['#cj-prev', 'g'], ['#cj-next', 'd']]) $(id).appendChild(chevron(s));
+    document.querySelectorAll('#seg-cj button').forEach((b) => b.addEventListener('click', () => { if (b.dataset.v === etat.cj) return; arreterJours(); etat.cj = b.dataset.v; vueCarte(); typo(); ecrireAdresse(false); }));
+    $('#cj-tout').addEventListener('toggle', () => { if (vueCarte.tableau) vueCarte.tableau(); });
+  }
+
+  // ---- Relevé du mois : Tn et Tx de chaque jour, avec leur écart à la normale du jour
+  function allerMois(d) {   // d : un mois avant ou après, en passant d'un hiver à l'autre
+    const i = CLES_MOIS.indexOf(etat.mr) + d, hv = etat.hiver + (i < 0 ? -1 : i > 2 ? 1 : 0); if (!C.hivers.some((x) => x.hiver === hv)) return;
+    etat.mr = CLES_MOIS[(i + 3) % 3]; if (hv === etat.hiver) { releve(); typo(); } else ouvrirHiver(hv);
+  }
+  function releve() {
+    const hv = etat.hiver, k = etat.mr || (etat.mr = cleDe(etat.sel.jour || hv + '-01-01')), X = MOIS3[k], hivers = C.hivers.map((x) => x.hiver), nTn = normaleJour(C, 'tn'), nTx = normaleJour(C, 'tx'), N = normalesDe(C).mois.find((x) => x.cle === k);
+    const L = joursHiver(hv).filter((d) => cleDe(d) === k).map((d) => { const j = C.parDate.get(d) || {}, md = d.slice(5), a = nTn.get(md), b = nTx.get(md); return { d, tn: j.tn == null ? null : j.tn, tx: j.tx == null ? null : j.tx, na: a, nb: b, ea: j.tn == null || a == null ? null : j.tn - a, eb: j.tx == null || b == null ? null : j.tx - b, vf: j.e != null }; });
+    const nomM = (c, h) => `${MOIS3[c].nom} ${anMois(h, c)}`, i = CLES_MOIS.indexOf(k), pos = hivers.indexOf(hv) * 3 + i, der = hivers.length * 3 - 1;
+    $('#h-releve').textContent = `Relevé de ${nomM(k, hv).toLowerCase()}`;
+    $('#seg-releve').replaceChildren(...CLES_MOIS.map((c) => { const b = h('button', { type: 'button', 'aria-pressed': String(c === k), 'aria-label': nomM(c, hv) }, [h('span', { class: 'lg', text: MOIS3[c].nom }), h('span', { class: 'ct', text: MOIS3[c].court[0].toUpperCase() + MOIS3[c].court.slice(1) })]);
+      b.addEventListener('click', () => { if (c === etat.mr) return; etat.mr = c; releve(); typo(); const y = $('#seg-releve [aria-pressed="true"]'); if (y) y.focus({ preventScroll: true }); }); return b; }));
+    const voisin = (d) => { const q = pos + d; return q < 0 || q > der ? null : nomM(CLES_MOIS[q % 3], hivers[Math.floor(q / 3)]); };
+    for (const [ids, d] of [[['#rel-prev', '#rel-prev2'], -1], [['#rel-next', '#rel-next2'], 1]]) ids.forEach((id) => { const b = $(id), v = voisin(d); b.disabled = !v; b.onclick = () => allerMois(d); if (id.endsWith('2')) { b.hidden = !v; b.replaceChildren(...(d < 0 ? [chevron('g'), document.createTextNode(v || '')] : [document.createTextNode(v || ''), chevron('d')])); } else b.setAttribute('aria-label', v || (d < 0 ? 'Mois précédent' : 'Mois suivant')); });
+    const la = L.filter((x) => x.tn != null), lb = L.filter((x) => x.tx != null), boite = $('#releve');
+    if (!la.length || !lb.length) { essentiel('#ess-releve', 'Pas de données pour ce mois.'); boite.replaceChildren(); $('#tiles-releve').replaceChildren(); $('#legend-releve').replaceChildren(); return; }
+    const moy = (l, c) => l.reduce((s, x) => s + x[c], 0) / l.length, mn = moy(la, 'tn'), mx = moy(lb, 'tx'), bas = la.reduce((a, b) => (b.tn < a.tn ? b : a)), haut = lb.reduce((a, b) => (b.tx > a.tx ? b : a)), gel = la.filter((x) => x.tn < 0).length, sd = lb.filter((x) => x.tx < 0).length, vf = L.filter((x) => x.vf).length;
+    const partiel = Math.min(la.length, lb.length) < 0.9 * L.length, suite = (m, n) => `normale ${fmtT(n)}` + (partiel ? ' ; mois incomplet' : `, écart ${fmtEcart(m - n)}`);
+    essentiel('#ess-releve', `${C.meta.ville} : *${gel} ${pluriel(gel, 'jour', 'jours')} de gel*, *${sd} sans dégel*` + (vf ? ` et *${vf} en vague de froid*.` : '.') + (etat.ordre.length > 1 ? ' Touche une date pour voir toute la France ce jour-là.' : ''));
+    poserTuiles('#tiles-releve', [{ c: 'gel', l: 'Tn moyenne', v: fmtT(mn), s: suite(mn, N.tn) }, { c: 'tx', l: 'Tx moyenne', v: fmtT(mx), s: suite(mx, N.tx) },
+      { c: 'gel', l: 'Tn la plus basse', v: fmtT(bas.tn), s: 'le ' + jourMois(bas.d) }, { c: 'tx', l: 'Tx la plus haute', v: fmtT(haut.tx), s: 'le ' + jourMois(haut.d) }]);
+    // Une seule échelle pour tout le mois : un ruban lumineux coule de la Tn à la Tx, jour après jour, sur le gris de la normale
+    const v0 = L.flatMap((x) => [x.tn, x.tx, x.na, x.nb]).filter((v) => v != null), lo = Math.min(...v0) - 1, hi = Math.max(...v0) + 1, p = (v) => (100 * (v - lo) / (hi - lo)).toFixed(1), zero = lo < 0 && hi > 0;
+    const val = (v, ext) => { const b = teinter(h('b', { class: 'v' + (ext ? ' ext' : ''), text: v == null ? '—' : fmt(v, 1) + '°' }), v); return h('td', null, [b]); };
+    const ecart = (v) => { const e = h('span', { class: 'e', text: v == null ? '' : signe(v, 1) + '°' }); if (v != null) { const f = v / 12; e.style.setProperty('--c', rgbDe(couleurEcart('trait', f))); e.style.setProperty('--e', rgbDe(couleurEcart('lettre', f))); e.style.setProperty('--a', Math.min(1, Math.abs(f) * 1.5).toFixed(2)); } return h('td', { class: 'ec' }, [e]); };
+    const ligne = (x, q, l) => { const jj = Number(x.d.slice(8)), nom = h('span', { text: dfSem.format(parseISO(x.d)).replace('.', '') }), num = h('strong', { text: String(jj) }), b = etat.ordre.length > 1 ? h('button', { type: 'button', 'aria-label': `${dateLongue(x.d)} : voir la carte de France`, title: 'Voir la carte de France ce jour-là' }, [nom, num]) : h('span', { class: 'jj' }, [nom, num]);
+      if (etat.ordre.length > 1) b.addEventListener('click', () => ouvrirCarteJour(x.d)); return h('tr', { class: (x.vf ? 'vf ' : '') + (x.tx != null && x.tx < 0 ? 'sd' : '') }, [h('th', { scope: 'row' }, [b]), val(x.tn, x === bas), ecart(x.ea), ...(q ? [] : [h('td', { class: 'amp', rowspan: l.length, 'aria-hidden': 'true' })]), val(x.tx, x === haut), ecart(x.eb)]); };
+    const tete = () => { const a = h('th', { scope: 'col', class: 'amp' }), g = h('div'); const pas = hi - lo > 26 ? 10 : 5; for (let v = Math.ceil(lo / pas) * pas; v <= hi; v += pas) { if (p(v) < 4 || p(v) > 96) continue; const s = h('span', { text: fmt(v) + '°' }); s.style.left = p(v) + '%'; g.appendChild(s); } a.appendChild(g);
+      return h('thead', null, [h('tr', null, [h('th', { scope: 'col', text: 'Jour' }), h('th', { scope: 'col', class: 'cn', text: 'Tn' }), h('th', { scope: 'col', class: 'ec', text: 'Écart' }), a, h('th', { scope: 'col', class: 'cx', text: 'Tx' }), h('th', { scope: 'col', class: 'ec', text: 'Écart' })])]); };
+    const bloc = (l, nom) => h('table', { 'aria-label': `Relevé de ${nomM(k, hv).toLowerCase()}, ${nom}` }, [tete(), h('tbody', null, l.map(ligne))]);
+    const M1 = L.slice(0, 16), M2 = L.slice(16); boite.replaceChildren(bloc(M1, 'du 1er au 16'), bloc(M2, `du 17 au ${L.length}`));
+    [M1, M2].forEach((l, k) => ruban(boite.children[k], l, lo, hi));
+    $('#legend-releve').replaceChildren(itemLegende(h('i', { class: 'k-ruban' }), 'De la Tn à la Tx'), itemLegende(h('i', { class: 'k-norme' }), 'Normale du jour, de Tn à Tx'), itemLegende(h('i', { class: 'k-zero' }), '0 °C'), itemLegende(cle('k-carre chaud'), 'Écart au-dessus de la normale'), itemLegende(cle('k-carre froid'), 'Au-dessous'), ...(vf ? [itemLegende(h('i', { class: 'k-vf' }), 'Vague de froid')] : []));
+  }
+  // Le ruban : deux courbes néon, Tn et Tx, reliées par une nappe de couleur qui suit la température
+  let numRuban = 0;
+  function ruban(table, l, lo, hi) {
+    const td = table.querySelector('td.amp'), w = td.clientWidth, trs = [...table.querySelectorAll('tbody tr')]; if (!w) return;
+    const y0 = trs[0].offsetTop, H = trs[trs.length - 1].offsetTop + trs[trs.length - 1].offsetHeight - y0, yc = trs.map((t) => t.offsetTop + t.offsetHeight / 2 - y0), x = (v) => 8 + (w - 16) * (v - lo) / (hi - lo), u = 'rub' + (++numRuban);
+    const svg = el('svg', { viewBox: `0 0 ${w} ${H}`, width: w, height: H, class: 'ruban-t' }), defs = el('defs', null, svg), g = el('linearGradient', { id: u, x1: x(lo), x2: x(hi), y1: 0, y2: 0, gradientUnits: 'userSpaceOnUse' }, defs);
+    for (let i = 0; i <= 20; i++) el('stop', { offset: i / 20, 'stop-color': rgbDe(couleurBrute('trait', lo + (hi - lo) * i / 20)) }, g);
+    const flou = (id, s) => el('feGaussianBlur', { stdDeviation: s }, el('filter', { id: u + id, filterUnits: 'userSpaceOnUse', x: -40, y: -40, width: w + 80, height: H + 80 }, defs)); flou('a', 11); flou('b', 4);
+    l.forEach((p, i) => { if (p.vf) el('rect', { x: 0, y: trs[i].offsetTop - y0, width: w, height: trs[i].offsetHeight, class: 'r-vf' }, svg); });
+    // les bords du ruban vont jusqu'en haut et en bas de la colonne
+    const pts = (f) => { const q = l.map((p, i) => [yc[i], x(f(p))]); return [[Math.min(0, yc[0] - 1), q[0][1]], ...q, [H, q[q.length - 1][1]]]; };
+    if (l.every((p) => p.na != null && p.nb != null)) { const a = pts((p) => p.na), b = pts((p) => p.nb); el('path', { d: 'M' + douce(a, true) + 'L' + b.slice().reverse().map(([q, v]) => v.toFixed(1) + ',' + q.toFixed(1)).join('L') + 'Z', class: 'r-norme' }, svg); for (const c of [a, b]) el('path', { d: 'M' + douce(c, true), class: 'r-bord' }, svg); }
+    if (lo < 0 && hi > 0) el('line', { x1: x(0), x2: x(0), y1: 0, y2: H, class: 'r-zero' }, svg);
+    const blocs = []; let c = []; l.forEach((p, i) => { if (p.tn != null && p.tx != null) c.push(i); else if (c.length) { blocs.push(c); c = []; } }); if (c.length) blocs.push(c);
+    for (const b of blocs) {
+      const fil = (f) => { const q = b.map((i) => [yc[i], x(l[i].tn + f * (l[i].tx - l[i].tn))]); if (!b[0]) q.unshift([0, q[0][1]]); if (b[b.length - 1] === l.length - 1) q.push([H, q[q.length - 1][1]]); return q; };
+      const A = fil(0), B = fil(1), nappe = 'M' + douce(A, true) + 'L' + douce(B.map(([q, v]) => [-q, v]).reverse(), true).replace(/,(-?[\d.]+)/g, (_, q) => ',' + (-q).toFixed(1)) + 'Z', fond = `url(#${u})`;
+      el('path', { d: nappe, fill: fond, filter: `url(#${u}a)`, class: 'r-halo' }, svg); el('path', { d: nappe, fill: fond, class: 'r-nappe' }, svg);
+      for (const q of [A, B]) { const d = 'M' + douce(q, true); el('path', { d, stroke: fond, filter: `url(#${u}b)`, class: 'r-lueur' }, svg); el('path', { d, stroke: fond, class: 'r-trait' }, svg); el('path', { d, class: 'r-coeur' }, svg); }
+      for (const i of b) for (const v of [l[i].tn, l[i].tx]) el('circle', { cx: x(v), cy: yc[i], r: 2.6, class: 'r-point' }, svg);
+    }
+    td.replaceChildren(svg);
+  }
+  function ouvrirCarteJour(d) { etat.dj = d; etat.cj = 'jour'; etat.vh = 'carte'; vueHivers(); typo(); ecrireAdresse(true); scrollTo({ top: debutPage(), behavior: 'instant' }); }
+
+  // ---- Carte de France, jour par jour ou mois par mois
+  // data/jours.js : Tn et Tx de toutes les stations, en dixièmes de degré, deux caractères par valeur
+  let JR = null;
+  async function chargerJours() {
+    if (JR) return true; if (!window.PORTAIL_JOURS && !(await (chargerJours.p || (chargerJours.p = chargerScript('data/jours.js'))))) { chargerJours.p = null; return false; }
+    const D = window.PORTAIL_JOURS; if (!D || !D.tn) return false; if (JR) return true;
+    const jours = []; for (let hv = D.debut; hv <= D.fin; hv++) jours.push(...joursHiver(hv)); if (jours.length !== D.n) return false;
+    const A = new Int16Array(128).fill(-1); '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.split('').forEach((c, i) => { A[c.charCodeAt(0)] = i; });
+    const lire = (s) => { const v = new Int16Array(D.n); for (let i = 0; i < D.n; i++) { const a = A[s.charCodeAt(2 * i)]; v[i] = a < 0 ? -9999 : 62 * a + A[s.charCodeAt(2 * i + 1)] - 1000; } return v; };
+    const T = { tn: {}, tx: {} }; for (const c in T) for (const s in D[c]) if (INDEX[s]) T[c][s] = lire(D[c][s]);
+    delete window.PORTAIL_JOURS;
+    JR = { debut: D.debut, fin: D.fin, jours, rang: new Map(jours.map((d, i) => [d, i])), T, mois: {}, rep: {} }; return true;
+  }
+  const brute = (s, i, va) => { const a = JR.T.tn[s], b = JR.T.tx[s]; if (!a) return null; if (va === 't') return a[i] === -9999 || b[i] === -9999 ? null : (a[i] + b[i]) / 20; const v = va === 'tn' ? a[i] : b[i]; return v === -9999 ? null : v / 10; };
+  function mensuelle(s, hv, k, va) {   // moyenne du mois, vide sous 90 % de jours présents
+    const c = s + hv + k + va; if (c in JR.mois) return JR.mois[c]; const i0 = JR.rang.get(`${anMois(hv, k)}-${MOIS3[k].mm}-01`); if (i0 == null) return (JR.mois[c] = null);
+    let n = 0, t = 0, m = 0; for (let i = i0; i < JR.jours.length && cleDe(JR.jours[i]) === k; i++) { n++; const v = brute(s, i, va); if (v != null) { t += v; m++; } }
+    return (JR.mois[c] = m && m >= 0.9 * n ? t / m : null);
+  }
+  function moyenneDe(l, f) { let t = 0, n = 0; for (const s of l) { const v = f(s); if (v != null) { t += v; n++; } } return n ? [t / n, n] : [null, 0]; }
+  // Dates remarquables : moyenne des stations de plaine (ou de montagne si elles sont seules à l'écran), quand au moins 9 sur 10 ont une valeur
+  function remarquablesJours(va, P = duRelief('plaine').length ? duRelief('plaine') : etat.ordre) {
+    const cl = va + P[0] + P.length; if (JR.rep[cl]) return JR.rep[cl]; const M = JR.jours.map((d, i) => { const [v, n] = moyenneDe(P, (s) => brute(s, i, va)); return n >= 0.9 * P.length ? v : null; }); return (JR.rep[cl] = M);
+  }
+  const extremeRang = (M, a, b, sens) => { let k = -1; for (let i = a; i < b; i++) if (M[i] != null && (k < 0 || sens * M[i] > sens * M[k])) k = i; return k; };
+  function arreterJours() { clearInterval(arreterJours.t); arreterJours.t = null; const b = $('#cj-lire'); if (b) etatLecture(b, false); }
+  function etatLecture(b, on) { b.setAttribute('aria-pressed', String(on)); const ic = el('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }); el('path', { d: on ? 'M8 5v14M16 5v14' : 'M8 5.500v13l10.500-6.500z', fill: on ? 'none' : 'currentColor' }, ic); b.replaceChildren(ic, on ? 'Pause' : 'Lecture'); }
+
+  async function vueCarte() {
+    const attente = !JR; if (attente) { $('#h-carte').textContent = 'Carte de France'; $('#ess-carte').textContent = 'Chargement des 46 hivers…'; $('#card-carte').classList.add('charge'); }
+    const ok = await chargerJours(); if (etat.vue !== 'hivers' || etat.vh !== 'carte') return;
+    $('#card-carte').classList.toggle('charge', !ok); if (!ok) { $('#ess-carte').textContent = "Les données de la carte (data/jours.js) n'ont pas pu être chargées. Vérifie ta connexion, puis recharge la page."; return; }
+    arreterJours();
+    const va = etat.vj, jour = etat.cj === 'jour', S = duRelief(etat.rc), GR = ['plaine', 'montagne'].filter((r) => (etat.rc === 'tout' || etat.rc === r) && duRelief(r).length), base = duRelief(GR[0]);
+    boutonsRelief('#seg-relief-cj', () => { vueCarte(); typo(); }, 'rc');
+    document.querySelectorAll('#seg-cj button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === etat.cj)));
+    // La date : celle du jour choisi dans le graphique de la station, puis la dernière affichée ici
+    let d = etat.dj && JR.rang.has(etat.dj) ? etat.dj : null;
+    if (!d) { etat.hiver = Math.max(JR.debut, Math.min(JR.fin, etat.hiver)); const a = JR.rang.get(`${etat.hiver - 1}-12-01`), k = extremeRang(remarquablesJours('t'), a, a + joursHiver(etat.hiver).length, -1); d = JR.jours[k < 0 ? a : k]; }
+    etat.dj = d; etat.hiver = hiverDe(d);
+    const hv = () => hiverDe(d), k = () => cleDe(d), valeur = (s, c = va) => (jour ? brute(s, JR.rang.get(d), c) : mensuelle(s, hv(), k(), c));
+    const nom = () => (jour ? datePleine(d) : `${MOIS3[k()].nom} ${d.slice(0, 4)}`);
+
+    // La courbe sert de curseur : les jours de l'hiver, ou le même mois d'une année à l'autre
+    let E = [], cleR = '', placerPoint = () => {};
+    const curseur = $('#cj-range'), ruban = $('#cj-ruban'), sj = $('#cj-j'), sm = $('#cj-m'), sa = $('#cj-a'), bg = $('#cj-prev'), bd = $('#cj-next'), bl = $('#cj-lire');
+    const poserRuban = () => {
+      const c = jour ? 'j' + hv() : 'm' + k(); if (c === cleR) return; cleR = c;
+      E = jour ? joursHiver(hv()) : Array.from({ length: JR.fin - JR.debut + 1 }, (_, i) => `${anMois(JR.debut + i, k())}-${MOIS3[k()].mm}-01`);
+      const M = E.map((x) => moyenneDe(base, (s) => (jour ? brute(s, JR.rang.get(x), va) : mensuelle(s, hiverDe(x), k(), va)))[0]), ok = M.filter((v) => v != null), lo = Math.min(0, ...ok), hi = Math.max(0, ...ok), e = hi - lo || 1;
+      const W = Math.max(200, ruban.clientWidth), Hr = ruban.clientHeight || 84, mh = 9, pas1 = W / E.length, xr = (i) => (i + 0.5) * pas1, yr = (v) => mh + (Hr - 2 * mh) * (hi - v) / e, u = 'cj' + (++numRuban), sv = el('svg', { viewBox: `0 0 ${W} ${Hr}`, width: W, height: Hr }), df = el('defs', null, sv), g = el('linearGradient', { id: u, x1: 0, x2: 0, y1: yr(hi), y2: yr(lo), gradientUnits: 'userSpaceOnUse' }, df);
+      for (let i = 0; i <= 16; i++) el('stop', { offset: i / 16, 'stop-color': rgbDe(couleurBrute('trait', hi - e * i / 16)) }, g); el('feGaussianBlur', { stdDeviation: 6 }, el('filter', { id: u + 'f', filterUnits: 'userSpaceOnUse', x: -30, y: -30, width: W + 60, height: Hr + 60 }, df));
+      const Q = M.map((v, i) => [i, v]).filter((p) => p[1] != null).map(([i, v]) => [xr(i), yr(v)]); if (Q.length) { Q.unshift([0, Q[0][1]]); Q.push([W, Q[Q.length - 1][1]]); const c = 'M' + douce(Q), a = `${c}L${W},${yr(0)}L0,${yr(0)}Z`, f = `url(#${u})`;
+        el('path', { d: a, fill: f, filter: `url(#${u}f)`, class: 'cu-halo' }, sv); el('path', { d: a, fill: f, class: 'cu-aire' }, sv); el('line', { x1: 0, x2: W, y1: yr(0), y2: yr(0), class: 'cu-zero' }, sv); el('path', { d: c, stroke: f, class: 'cu-trait' }, sv); }
+      const pt = el('circle', { r: 6, class: 'cu-point' }, sv); ruban.replaceChildren(sv); placerPoint = (i) => { const v = M[i]; pt.setAttribute('visibility', v == null ? 'hidden' : 'visible'); if (v != null) { pt.setAttribute('cx', xr(i)); pt.setAttribute('cy', yr(v)); teinter(pt, v); } };
+      curseur.min = 0; curseur.max = E.length - 1; curseur.setAttribute('aria-label', jour ? 'Parcourir les jours de cet hiver' : 'Parcourir les années'); curseur.style.setProperty('--l', Math.max(11, curseur.clientWidth / E.length) + 'px');
+      const L = jour ? CLES_MOIS.map((c) => { const n = E.filter((x) => cleDe(x) === c).length, b = h('button', { type: 'button', 'data-m': c }, [h('span', { class: 'lg', text: `${MOIS3[c].nom} ${anMois(hv(), c)}` }), h('span', { class: 'ct', text: `${MOIS3[c].court} ${anMois(hv(), c)}` })]); b.style.flex = String(n); b.addEventListener('click', () => { arreterJours(); viser(d.slice(8), c, anMois(hv(), c)); }); return b; })
+        : CLES_MOIS.map((c) => { const b = h('button', { type: 'button', 'data-m': c, text: MOIS3[c].nom }); b.style.flex = '1'; b.addEventListener('click', () => { arreterJours(); viser('01', c, anMois(hv(), c)); }); return b; });
+      $('#cj-mois').replaceChildren(...L);
+    };
+    const option = (v, t) => h('option', { value: String(v), text: String(t) });
+    sj.hidden = !jour; sa.replaceChildren(...Array.from({ length: JR.fin - JR.debut + 2 }, (_, i) => option(JR.fin - i, JR.fin - i)));
+    // Une date demandée hors des hivers disponibles est ramenée à la plus proche
+    const viser = (jj, c, an) => { if (c === 'dec' ? an + 1 > JR.fin : an < JR.debut) an += c === 'dec' ? -1 : 1; const n = new Date(Date.UTC(an, Number(MOIS3[c].mm), 0)).getUTCDate(); aller(`${an}-${MOIS3[c].mm}-${String(Math.min(n, Number(jj))).padStart(2, '0')}`); };
+    const dessus = () => { const an = Number(sa.value); viser(jour ? sj.value : '01', an < JR.debut ? 'dec' : an === JR.fin && sm.value === 'dec' ? 'jan' : sm.value, an); };
+    for (const s of [sj, sm, sa]) s.onchange = () => { arreterJours(); dessus(); };
+    const pas = (n) => { const i = jour ? JR.rang.get(d) + n : E.indexOf(d.slice(0, 8) + '01') + n; const x = jour ? JR.jours[i] : E[i]; if (x) aller(x); };
+    bg.onclick = () => { arreterJours(); pas(-1); }; bd.onclick = () => { arreterJours(); pas(1); }; curseur.oninput = () => { arreterJours(); aller(E[Number(curseur.value)]); };
+    etatLecture(bl, false);
+    bl.onclick = () => { if (arreterJours.t) { arreterJours(); return ecrireAdresse(false); } if (Number(curseur.value) >= E.length - 1) aller(E[0]); etatLecture(bl, true);
+      arreterJours.t = setInterval(() => { if (Number(curseur.value) >= E.length - 1 || etat.vue !== 'hivers' || etat.vh !== 'carte') { arreterJours(); return ecrireAdresse(false); } aller(E[Number(curseur.value) + 1]); }, jour ? 330 : 800); };
+
+    // La carte
+    const boite = $('#chart-carte'), petit = boite.clientWidth < 420, entier = petit && S.length > 45, rayon = etat.rc === 'montagne' ? 0 : 105;
+    const fond = S.length >= 20 ? fondEcarts(boite, S, 1, { L: rayon, rgb: (v) => couleurBrute('fond', v), pas: 5, zero: rgbDe(couleurBrute('trait', 0)), voile: () => (clairOn() ? 0.1 : 0.16), duree: 260 }) : null;
+    const pts = () => S.map((s) => { const v = valeur(s); return v == null ? { cle: s, texte: '', sans: true } : { cle: s, texte: fmt(v, entier ? 0 : 1), force: 1, trait: rgbDe(couleurBrute('trait', v)), lettre: rgbDe(couleurBrute('lettre', v)) }; });
+    let qui = S.includes(etat.sel.cj) ? etat.sel.cj : S.includes(etat.slug) ? etat.slug : S[0];
+    const carte = carteFrance(boite, { valeurs: true, plein: true, neon: true, serre: true, fond: fond && fond.cv, points: pts(), choisir: (s) => { qui = etat.sel.cj = s; lire(true); } });
+    const barre = h('i'); barre.style.background = `linear-gradient(90deg, ${Array.from({ length: 28 }, (_, i) => rgbDe(couleurBrute('trait', -25 + 50 * i / 27))).join(', ')})`;
+    $('#cj-echelle').replaceChildren(barre, h('div', null, [-20, -10, 0, 10, 20].map((v) => { const s = h('span', { class: v ? '' : 'zero', text: fmt(v) + '°' }); s.style.left = 2 * (v + 25) + '%'; return s; })));
+
+    function lire(parler) {
+      const R = INDEX[qui], v = valeur(qui), lec = $('#lec-carte'); carte.activer(qui); lec.className = 'fiche-ec brut'; teinter(lec, v); lec.style.setProperty('--a', v == null ? 0 : 0.8);
+      const b = h('button', { type: 'button', class: 'voir', text: `Relevé de ${MOIS3[k()].nom.toLowerCase()} ${d.slice(0, 4)}` }), absent = INDEX[qui].debut > hv(); b.disabled = absent;
+      b.addEventListener('click', async () => { retourStation(); etat.vh = 'station'; etat.mr = k(); if (qui !== etat.slug) { etat.jourLien = etat.dj; await changerVille(qui); } else { vueHivers(); typo(); } ecrireAdresse(true); allerReleve(); });
+      const autres = ['tn', 't', 'tx'].filter((c) => c !== va);
+      lec.replaceChildren(h('div', { class: 'f-tete' }, [h('strong', { text: R.ville }), h('span', { text: [R.nom_dep, fmt(R.alti) + '\u00a0m'].filter(Boolean).join(', ') })]),
+        h('div', { class: 'f-corps' }, [h('div', { class: 'f-v' }, [h('b', { text: fmtT(v) }), h('span', { text: v == null ? 'pas de données' : VJ[va][0] + (jour ? '' : ' moyenne du mois') })]), h('dl', null, autres.map((c) => h('div', null, [h('dt', { text: VJ[c][0] }), teinter(h('dd', { text: fmtT(valeur(qui, c)) }), valeur(qui, c))])))]), b);
+      if (parler) $('#annonce').textContent = `${R.ville}, ${nom()} : ${VJ[va][0]} ${fmtT(v)}`;
+    }
+    vueCarte.tableau = () => {
+      if (!$('#cj-tout').open || etat.vh !== 'carte') return; const l = S.map((s) => ({ s, v: valeur(s) })).sort((a, b) => (a.v == null) - (b.v == null) || a.v - b.v), cel = (v) => h('td', { class: 'num' }, [teinter(h('b', { class: 'vb', text: v == null ? '—' : fmt(v, 1) + '°' }), v)]);
+      $('#tab-carte').replaceChildren(h('thead', null, [h('tr', null, ['Station', 'Altitude', 'Tn', 'Tm', 'Tx'].map((t, i) => h('th', { scope: 'col', class: i ? 'num' : '', text: t })))]), ...GR.map((r) => h('tbody', null, [...(GR.length > 1 ? [h('tr', { class: 'gr' }, [h('th', { colspan: 5, scope: 'rowgroup', text: r === 'plaine' ? 'Plaine' : 'Montagne' })])] : []), ...l.filter((x) => reliefDe(x.s) === r).map((x) => h('tr', { class: x.s === etat.slug ? 'moi' : '' }, [h('th', { scope: 'row', text: INDEX[x.s].ville }), h('td', { class: 'num', text: fmt(INDEX[x.s].alti) + '\u00a0m' }), ...['tn', 't', 'tx'].map((c) => cel(valeur(x.s, c)))]))])));
+    };
+    function montrer(doux) {
+      poserRuban(); const i = E.indexOf(jour ? d : d.slice(0, 8) + '01'), mm = k(), an = Number(d.slice(0, 4)); curseur.value = i; curseur.setAttribute('aria-valuetext', nom());
+      placerPoint(i); document.querySelectorAll('#cj-mois button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === mm)));
+      const ms = CLES_MOIS.filter((c) => (c === 'dec' ? an + 1 <= JR.fin && an + 1 >= JR.debut : an >= JR.debut && an <= JR.fin)); if (sm.dataset.c !== ms.join()) { sm.dataset.c = ms.join(); sm.replaceChildren(...ms.map((c) => option(c, innerWidth <= 720 ? MOIS3[c].court : MOIS3[c].nom.toLowerCase()))); }
+      const n = new Date(Date.UTC(an, Number(MOIS3[mm].mm), 0)).getUTCDate(); if (sj.options.length !== n) sj.replaceChildren(...Array.from({ length: n }, (_, q) => option(q + 1, q ? q + 1 : '1er')));
+      sj.value = String(Number(d.slice(8))); sm.value = mm; sa.value = String(an); bg.disabled = jour ? JR.rang.get(d) <= 0 : i <= 0; bd.disabled = jour ? JR.rang.get(d) >= JR.jours.length - 1 : i >= E.length - 1;
+      $('#h-carte').textContent = nom(); const L = S.map((s) => ({ s, v: valeur(s) })).filter((x) => x.v != null), froid = L.filter((x) => x.v < 0).length;
+      essentiel('#ess-carte', `${NOMS_VA[va]}${jour ? '' : ', moyenne du mois'}. ` + (froid ? `*${froid} ${pluriel(froid, 'station', 'stations')} sur ${L.length}* sous 0\u00a0°C.` : `Aucune station sous 0\u00a0°C.`));
+      $('#cj-bilan').replaceChildren(...GR.map((r) => { const [m, q] = moyenneDe(duRelief(r), (s) => valeur(s)); return teinter(h('div', null, [h('b', { text: fmtT(m) }), h('span', { text: r === 'plaine' ? 'En plaine' : 'En montagne' }), h('span', { text: `moyenne de ${q} stations` })]), m); }));
+      carte.maj(pts()); if (fond) fond.montrer(S.map((s) => valeur(s)), doux); lire();
+      $('#cj-listes').replaceChildren(...GR.map((r) => { const l = L.filter((x) => reliefDe(x.s) === r).sort((a, b) => a.v - b.v), nb = r === 'plaine' ? 5 : 3, liste = (t, q) => h('div', null, [h('h5', { text: t }), ...q.map((x) => { const b = teinter(h('button', { type: 'button' }, [h('span', { text: INDEX[x.s].ville }), h('b', { text: fmt(x.v, 1) + '\u00a0°C' })]), x.v); b.addEventListener('click', () => { qui = etat.sel.cj = x.s; lire(true); }); return b; })]);
+        return h('div', { class: 'extremes' }, [h('h4', { text: r === 'plaine' ? 'En plaine' : 'En montagne' }), liste('Les plus froides', l.slice(0, nb)), liste('Les plus douces', l.slice(-nb).reverse())]); }));
+      reperes(); vueCarte.tableau();
+    }
+    // Les raccourcis suivent la température choisie et l'hiver affiché
+    function reperes() {
+      const M = remarquablesJours(va, base), a = JR.rang.get(`${hv() - 1}-12-01`), b = a + joursHiver(hv()).length, l = [];
+      if (jour) for (const [t, x, y, s] of [['Le plus froid depuis 1980', 0, M.length, -1], ['Le plus doux depuis 1980', 0, M.length, 1], ["Le plus froid de l'hiver", a, b, -1], ["Le plus doux de l'hiver", a, b, 1]]) { const i = extremeRang(M, x, y, s); if (i >= 0) l.push([t, JR.jours[i], x || y < M.length ? jourMois(JR.jours[i]) : dateCourte(JR.jours[i])]); }
+      else { const V = Array.from({ length: JR.fin - JR.debut + 1 }, (_, i) => JR.debut + i).map((x) => { const [m, n] = moyenneDe(base, (s) => mensuelle(s, x, k(), va)); return n >= 0.9 * base.length ? m : null; });
+        for (const [t, s] of [['Le plus froid', -1], ['Le plus doux', 1]]) { const i = extremeRang(V, 0, V.length, s), an = anMois(JR.debut + i, k()); l.push([`${t} des mois de ${MOIS3[k()].nom.toLowerCase()}`, `${an}-${MOIS3[k()].mm}-01`, String(an)]); } }
+      $('#cj-reperes').replaceChildren(...l.map(([t, x, q]) => { const c = h('button', { type: 'button', 'aria-pressed': String(jour ? x === d : x.slice(0, 7) === d.slice(0, 7)) }, [h('b', { text: t }), h('span', { text: q })]); c.addEventListener('click', () => { arreterJours(); aller(x); }); return c; }));
+    }
+    function aller(x) {
+      const avant = etat.hiver; d = x; etat.dj = d; etat.hiver = hv();
+      if (etat.hiver !== avant) { $('#sel-hiver').value = String(etat.hiver); majFleches(); } montrer(true); if (!arreterJours.t) ecrireAdresse(false);
+    }
+    vueCarte.hiver = (n) => { arreterJours(); viser(d.slice(8), k(), anMois(n, k())); };   // les flèches de la barre du haut : même date, un autre hiver
+    $('#sel-hiver').value = String(etat.hiver); majFleches();
+    $('#note-carte').textContent = (fond ? `Bulles : température mesurée à chaque station. Fond : interpolation lissée entre les stations affichées, une courbe tous les 5 °C, et l'isotherme 0 °C en blanc. C'est un repère visuel : entre deux stations, surtout en relief, la vraie température peut être très différente. ` : 'Bulles : température mesurée à chaque station. Pas de fond de couleur ici : ces stations sont trop peu nombreuses pour colorer tout le pays. ') + `La courbe et les dates remarquables portent sur la moyenne des stations de ${GR[0]}.`;
+    montrer(); typo(); ecrireAdresse(false);
+  }
+  function allerReleve() { const c = $('#card-releve'), b = $('#toolbar'); scrollTo({ top: c.getBoundingClientRect().top + scrollY - 130, behavior: 'instant' }); requestAnimationFrame(() => scrollBy({ top: c.getBoundingClientRect().top - b.getBoundingClientRect().bottom - 12, behavior: 'instant' })); }
+  // En mode carte, tous les hivers sont proposés, même ceux d'avant l'ouverture de la station choisie
+  const hiversCarte = () => { const a = Math.min(...etat.ordre.map((s) => INDEX[s].debut)), b = Math.max(...etat.ordre.map((s) => INDEX[s].debut + INDEX[s].anom.length - 1)); return Array.from({ length: b - a + 1 }, (_, i) => a + i); };
+  function majFleches() { const l = etat.vh === 'carte' ? hiversCarte() : C.hivers.map((x) => x.hiver), i = l.indexOf(etat.hiver); $('#prev').disabled = i <= 0; $('#next').disabled = i >= l.length - 1; }
+
+  // ---------- Indicateur thermique national (ITN), jour par jour -----------
+  // Les 30 stations de Météo-France, sauf Reims (station ouverte en 2012 seulement)
+  const ITN = ['agen', 'bastia', 'besancon', 'bordeaux', 'bourg-saint-maurice', 'brest', 'caen', 'chateauroux', 'clermont-ferrand', 'cognac', 'dijon', 'le-mans', 'lille', 'lyon', 'marseille', 'montelimar', 'nancy', 'nantes', 'nevers', 'nice', 'nimes', 'orleans', 'paris', 'pau', 'perpignan', 'poitiers', 'rennes', 'strasbourg', 'toulouse'];
+  const avecItn = () => ITN.every((s) => INDEX[s]);
+  let NAT = null;
+  function donneesItn() {
+    if (NAT) return NAT;
+    const J = JR.jours, V = { tn: [], t: [], tx: [] }, [a, b] = C.meta.hiver_ref, cal = joursHiver(2012).map((d) => d.slice(5)), ANS = Array.from({ length: JR.fin - JR.debut + 1 }, (_, i) => JR.debut + i), H = J.map(hiverDe), K = J.map(cleDe), jour = {}, norm = {}, serie = {}, rythme = {}, moy = (l) => l.reduce((p, q) => p + q, 0) / l.length;
+    for (const va in V) {
+      V[va] = J.map((_, i) => moyenneDe(ITN, (s) => brute(s, i, va))[0]);
+      // Normale de chaque jour : moyenne 1991-2020 de la date, lissée sur 15 jours, comme pour les stations
+      const S = Object.fromEntries(cal.map((d) => [d, []])); J.forEach((d, i) => { if (H[i] >= a && H[i] <= b) S[d.slice(5)].push(V[va][i]); });
+      const brut = cal.map((d) => moy(S[d])); jour[va] = cal.map((_, i) => moy(brut.slice(Math.max(0, i - 7), i + 8)));
+      norm[va] = {}; serie[va] = {}; rythme[va] = {};
+      for (const p in PERIODES) {
+        const ok = (i) => p === 'djf' || K[i] === p, T = {}; J.forEach((_, i) => { if (ok(i)) (T[H[i]] || (T[H[i]] = [])).push(V[va][i]); });
+        serie[va][p] = ANS.map((x) => moy(T[x])); norm[va][p] = moy(ANS.filter((x) => x >= a && x <= b).flatMap((x) => T[x])); rythme[va][p] = sen(ANS, serie[va][p]).pente_decennie / 10;
+      }
+      // Climat centré : le rythme de chaque mois, relié d'un mois à l'autre sans marche, en gardant la moyenne exacte de chaque mois
+      const lim = [[0, 31], [31, 62], [62, cal.length]], c = [15, 46, 76], w = (x) => (x <= c[0] ? [1, 0, 0] : x >= c[2] ? [0, 0, 1] : x < c[1] ? [(c[1] - x) / (c[1] - c[0]), (x - c[0]) / (c[1] - c[0]), 0] : [0, (c[2] - x) / (c[2] - c[1]), (x - c[1]) / (c[2] - c[1])]);
+      const M = lim.map(([u, v], i) => { const l = Array.from({ length: v - u }, (_, q) => w(u + q)); return [0, 1, 2].map((k) => moy(l.map((x) => x[k]))).concat(rythme[va][CLES_MOIS[i]]); });
+      for (let i = 0; i < 3; i++) { const q = M[i][i]; M[i] = M[i].map((x) => x / q); for (let k = 0; k < 3; k++) if (k !== i) { const f = M[k][i]; M[k] = M[k].map((x, z) => x - f * M[i][z]); } }
+      rythme[va].jour = cal.map((_, i) => w(i).reduce((s, x, k) => s + x * M[k][3], 0));
+    }
+    return (NAT = { V, cal, rangC: new Map(cal.map((d, i) => [d, i])), ANS, jour, norm, serie, rythme, milieu: (a + b) / 2 });
+  }
+  const centreItn = () => etat.iref === 'centre';
+  const normItn = (d, va) => { const i = NAT.rangC.get(d.slice(5)); return NAT.jour[va][i] + (centreItn() ? NAT.rythme[va].jour[i] * (hiverDe(d) - NAT.milieu) : 0); };
+  const ecartItn = (hv, p, va) => NAT.serie[va][p][hv - NAT.ANS[0]] - NAT.norm[va][p] - (centreItn() ? NAT.rythme[va][p] * (hv - NAT.milieu) : 0);
+
+  function preparerItn() {
+    document.querySelectorAll('[data-cible="itn"]').forEach((a) => { a.hidden = !avecItn(); });
+    $('#itn-prev').appendChild(chevron('g')); $('#itn-next').appendChild(chevron('d'));
+    const aller = (n) => { if (!NAT || !NAT.ANS.includes(n)) return; etat.hi = n; delete etat.sel.itn; if (etat.ij) { const c = joursHiver(n), k = c.find((x) => x.slice(5) === etat.ij) || c[c.length - 1]; etat.sel.itn = k; } etat.animeJusqua = performance.now() + 60; vueItn(); ecrireAdresse(false); };
+    preparerItn.aller = aller;
+    $('#itn-prev').addEventListener('click', () => aller(etat.hi - 1)); $('#itn-next').addEventListener('click', () => aller(etat.hi + 1)); $('#itn-sel').addEventListener('change', (ev) => aller(Number(ev.target.value)));
+    segment('#seg-itn', () => etat.iva, (v) => { etat.iva = v; }); segment('#seg-iref', () => etat.iref, (v) => { etat.iref = v; });
+    $('#itn-courbe').addEventListener('click', () => { const c = etat.iva === 'duo' ? 'iTm' : 'iCourbe'; etat[c] = !etat[c]; vueItn(); });
+    $('#itn-csv').addEventListener('click', exporterItn);
+    document.querySelectorAll('#seg-top button').forEach((b) => b.addEventListener('click', () => { etat.itop = b.dataset.v; classerJour(etat.sel.itn); }));
+  }
+  function exporterItn() {
+    const n2 = (v) => (v == null ? '' : v.toFixed(2).replace('.', ',')), garde = etat.iref; etat.iref = 'fixe';
+    const l = JR.jours.map((d, i) => [d, ...['tn', 't', 'tx'].map((c) => n2(NAT.V[c][i])), ...['tn', 't', 'tx'].map((c) => n2(normItn(d, c)))].join(';')); etat.iref = garde;
+    const a = h('a', { href: URL.createObjectURL(new Blob(['date;itn_tn;itn_tm;itn_tx;normale_tn;normale_tm;normale_tx\r\n' + l.join('\r\n') + '\r\n'], { type: 'text/csv' })), download: `ITN_29_stations_hivers_${NAT.ANS[0] - 1}-${NAT.ANS[NAT.ANS.length - 1]}.csv` });
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+
+  // Le jour choisi, comparé au même jour de toutes les années (ou à tous les jours d'hiver) : son rang, les 10 plus doux et les 10 plus froids
+  function classerJour(date) {
+    const J = JR.jours, tous = etat.itop === 'tous', va = etat.iva === 'duo' ? 't' : etat.iva, md = date.slice(5), nomJour = (d) => `${Number(d.slice(8)) === 1 ? '1er' : Number(d.slice(8))} ${MOIS3[cleDe(d)].nom.toLowerCase()}`, an = (d) => d.slice(0, 4), V = NAT.V[va];
+    const L = J.map((d, i) => ({ d, v: V[i] })).filter((o) => tous || o.d.slice(5) === md), vals = L.map((o) => o.v), T = L.slice().sort((a, b) => a.v - b.v), n = L.length, lui = L.find((o) => o.d === date), rd = rangDe(vals, lui.v, true), rf = rangDe(vals, lui.v), doux = rd <= rf, rg = Math.min(rd, rf), ecart = (o) => o.v - normItn(o.d, va), de = an(L[0].d);
+    document.querySelectorAll('#seg-top button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.v === 'tous') === tous)));
+    $('#h-top').textContent = tous ? `Tous les jours d'hiver depuis décembre ${de}` : `Les ${nomJour(date)} depuis ${de}`;
+    $('#card-top').className = 'card ' + (doux ? 'chaud' : 'froid');
+    $('#rang-top').replaceChildren(h('b', { text: rg === 1 ? '1er' : fmt(rg) + 'e' }), h('span', null, [h('strong', { text: `${doux ? 'plus doux' : 'plus froid'} sur ${fmt(n)}` }), h('small', { text: `${nomJour(date)} ${an(date)} : ${fmtT(lui.v)}, écart ${fmtEcart(ecart(lui))}` })]));
+    // La jauge : une case par année, de la plus froide à la plus douce
+    const jg = $('#jauge-top'); jg.hidden = tous; if (!tous) jg.firstElementChild.replaceChildren(...T.map((o) => { const b = h('b', { title: `${an(o.d)} : ${fmtT(o.v)}, écart ${fmtEcart(ecart(o))}`, class: o.d === date ? 'la' : '' }); b.style.setProperty('--c', nuance(ecart(o), Math.abs(ecart(o)) / 8)); b.addEventListener('click', () => ouvrir(o.d)); return b; }));
+    const ouvrir = (d) => { etat.hi = hiverDe(d); etat.sel.itn = d; etat.ij = d.slice(5); ecrireAdresse(false); vueItn().then(() => { const b = document.querySelector('#card-top tr.la button'); if (b) b.focus({ preventScroll: true }); }); };
+    const table = (id, titre, l, desc) => $(id).replaceChildren(h('caption', { text: titre }), h('thead', null, [h('tr', null, ['Rang', tous ? 'Jour' : 'Année', VJ[va][0], 'Écart'].map((x) => h('th', { scope: 'col', text: x })))]), h('tbody', null, l.map((o) => {
+      const e = ecart(o), c = h('i', { 'aria-hidden': 'true' }), q = h('tr', { class: o.d === date ? 'la' : '' }, [h('td', { text: fmt(rangDe(vals, o.v, desc)) }), h('td', null, [h('button', { type: 'button', text: tous ? `${jourMois(o.d)} ${an(o.d)}` : an(o.d), title: 'Ouvrir ce jour sur le graphique' })]), h('td', { text: fmtT(o.v) }), h('td', null, [c, document.createTextNode(fmtEcart(e))])]);
+      c.style.setProperty('--c', nuance(e, Math.abs(e) / 8)); q.addEventListener('click', () => ouvrir(o.d)); return q; })));
+    const k = Math.min(10, n); table('#top-chaud', `Les ${k} plus doux`, T.slice(-k).reverse(), true); table('#top-froid', `Les ${k} plus froids`, T.slice(0, k), false);
+    typo();
+  }
+
+  // Teinte d'un écart de l'ITN : claire près de la normale, profonde aux extrêmes
+  const nuance = (v, f) => { const c = v < 0 ? 'froid' : 'chaud', P = [0, 0.225, 0.6, 1], g = Math.max(0, Math.min(1, f)), k = g < P[1] ? 0 : g < P[2] ? 1 : 2; return `color-mix(in oklab, var(--${c}-n${k + 1}) ${Math.round(100 * (g - P[k]) / (P[k + 1] - P[k]))}%, var(--${c}-n${k}))`; };
+
+  async function vueItn() {
+    if (!JR) { $('#titre-itn').textContent = 'Indicateur thermique national'; $('#sub-itn').textContent = 'Chargement des 46 hivers…'; $('#itn').classList.add('charge'); }
+    const ok = await chargerJours(); if (etat.vue !== 'itn') return;
+    $('#itn').classList.toggle('charge', !ok); if (!ok) { $('#sub-itn').textContent = "Les données de l'ITN (data/jours.js) n'ont pas pu être chargées. Vérifie ta connexion, puis recharge la page."; return; }
+    const D = donneesItn(), ANS = D.ANS; if (!ANS.includes(etat.hi)) etat.hi = ANS[ANS.length - 1];
+    const hv = etat.hi, duo = etat.iva === 'duo', va = duo ? 't' : etat.iva, nomV = duo ? 'Tn et Tx' : VJ[va][0], cen = centreItn(), refTxt = cen ? 'climat centré' : 'normale 1991-2020', courbe = duo ? etat.iTm : etat.iCourbe;
+    const s = $('#itn-sel'), court = innerWidth <= 720; s.replaceChildren(...ANS.slice().reverse().map((x) => h('option', { value: String(x), text: (court ? '' : 'Hiver ') + labelHiver(x) }))); s.value = String(hv); $('#itn-prev').disabled = hv <= ANS[0]; $('#itn-next').disabled = hv >= ANS[ANS.length - 1];
+    const bc = $('#itn-courbe'); bc.setAttribute('aria-pressed', String(courbe)); bc.lastChild.textContent = duo ? 'Ajouter la Tm' : `Courbe ${VJ[va][0]}`;
+    $('#intro-itn').textContent = `La température de la France en un seul chiffre par jour : la moyenne de ${ITN.length} stations réparties sur tout le pays.`;
+
+    // Résumé de l'hiver
+    const i0 = JR.rang.get(`${hv - 1}-12-01`), dates = joursHiver(hv), n = dates.length, P = dates.map((d, i) => ({ i, d, t: D.V.t[i0 + i], tn: D.V.tn[i0 + i], tx: D.V.tx[i0 + i], nt: normItn(d, 't'), ntn: normItn(d, 'tn'), ntx: normItn(d, 'tx') }));
+    const val = (p) => p[va], nor = (p) => p['n' + va], ec = (p, c = va) => p[c] - p['n' + c], E = ANS.map((x) => ecartItn(x, 'djf', va)), e0 = E[hv - ANS[0]], doux = e0 >= 0, rg = rangDe(E, e0, doux);
+    $('#titre-itn').textContent = `Hiver ${labelHiver(hv)} en France`;
+    const ref = cen ? 'au climat centré' : 'à la normale 1991-2020', gros = $('#itn-gros'), bloc = (v, l, cl) => h('span', { class: cl }, [...(l ? [h('small', { text: l })] : []), h('b', { text: fmtEcart(v) })]);
+    $('#card-itn').className = 'card ' + ton(e0); if (duo) gros.replaceChildren(...['tn', 'tx'].map((c) => { const v = ecartItn(hv, 'djf', c); return bloc(v, VJ[c][0], ton(v)); })); else gros.replaceChildren(bloc(e0, '', ton(e0)));
+    $('#sub-itn').replaceChildren(h('span', { text: `par rapport ${ref}` }), ...(duo ? [] : [h('b', { class: 'rang-itn', text: `${rangTexte(rg, doux ? 'plus doux' : 'plus froid').replace(/^l/, 'L')} des ${ANS.length} hivers` })]));
+    const ex = (f) => P.reduce((a, b) => (f(b) > f(a) ? b : a)), pf = ex((p) => -val(p)), pd = ex(val), sous = P.filter((p) => ec(p) < 0).length, m0 = D.serie[va].djf[hv - ANS[0]];
+    const kpi = (cl, l, v, s, d) => { const e = h(d ? 'button' : 'div', Object.assign({ class: 'kpi ' + cl }, d ? { type: 'button', title: 'Voir ce jour sur le graphique' } : {}), [h('span', { text: l }), h('b', { text: v }), h('small', { text: s })]); if (d) e.addEventListener('click', () => graphe.aller(d)); return e; };
+    $('#itn-kpi').replaceChildren(kpi('neutre', `${VJ[va][0]} moyenne`, fmtT(m0), `${cen ? 'climat centré' : 'normale'} ${fmtT(m0 - e0)}`), kpi('froid', 'Le plus froid', fmtT(val(pf)), jourMois(pf.d), pf.d), kpi('chaud', 'Le plus doux', fmtT(val(pd)), jourMois(pd.d), pd.d), kpi('neutre', 'Sous la normale', `${sous}\u00a0j`, `${pct(sous / n)} des jours`));
+    let graphe = null;
+
+    // Le graphique
+    const T = toile($('#chart-itn'), [640, 520], `Indicateur thermique national, ${nomV} de chaque jour, hiver ${labelHiver(hv)}`), cadre = 6, M = marges(T, { t: T.etroit ? 62 : 66, l: T.etroit ? 32 : 46, b: 38 }), svg = T.svg, iw = T.W - M.l - M.r, pas = iw / n, x = (i) => M.l + (i + 0.5) * pas, haut = M.t, bas = T.H - M.b;
+    const biseau = (a, b, c, d, k) => `M${a + k},${b}H${c}V${d - k}L${c - k},${d}H${a}V${b + k}Z`, bx = M.l + 0.5, by = cadre + 0.5, bX = T.W - M.r - 0.5, bY = bas + 0.5, coupe = T.etroit ? 12 : 20, bord = biseau(bx, by, bX, bY, coupe), coin = T.etroit ? 14 : 26;
+    el('path', { d: bord, class: 'panneau' }, T.fond);
+    const pts = el('pattern', { id: T.u + '-pts', width: 12, height: 12, patternUnits: 'userSpaceOnUse' }, T.defs); el('circle', { cx: 6, cy: 6, r: 0.75, class: 'pt-itn' }, pts); el('path', { d: bord, fill: `url(#${T.u}-pts)` }, T.fond);
+    // Un cadre par mois, avec son écart moyen en tête
+    const cm = el('g', { 'clip-path': `url(#${T.u}-cad)` }, T.fond); el('path', { d: bord }, el('clipPath', { id: T.u + '-cad' }, T.defs)); const cb = el('g', null, svg);
+    CLES_MOIS.forEach((k, q) => { const l = P.filter((p) => cleDe(p.d) === k), x1 = M.l + l[0].i * pas, x2 = M.l + (l[l.length - 1].i + 1) * pas, v = ecartItn(hv, k, va);
+      if (q === 1) el('rect', { x: x1, y: cadre, width: x2 - x1, height: bas - cadre, class: 'mois-fond' }, cm); el('rect', { x: x1, y: cadre, width: x2 - x1, height: 3, class: 'mois-trait ' + ton(v) }, cm); if (q) el('line', { x1, x2: x1, y1: cadre, y2: bas, class: 'mois' }, cb);
+      txt('text', { x: (x1 + x2) / 2, y: cadre + (T.etroit ? 22 : 24), 'text-anchor': 'middle', class: 'mois-nom' }, T.etroit ? MOIS3[k].nom : `${MOIS3[k].nom} ${anMois(hv, k)}`, svg); txt('text', { x: (x1 + x2) / 2, y: cadre + (T.etroit ? 42 : 46), 'text-anchor': 'middle', class: 'mois-ec ' + ton(v) }, (duo ? 'Tm ' : '') + fmtEcart(v), svg); });
+    const Ech = echelle(duo ? P.flatMap((p) => [p.tn, p.tx, p.ntn, p.ntx]) : P.flatMap((p) => [val(p), nor(p)]), { cible: T.etroit ? 5 : 6, bas: 0.12, haut: 0.08 }), y = ordonnees(T, M, Ech, (v) => fmt(v) + '°', '', 0), pt = (i, v) => x(i).toFixed(1) + ',' + y(v).toFixed(1), trace = (f) => P.map((p) => pt(p.i, f(p))).join('L');
+    dates.forEach((d, i) => { const jj = Number(d.slice(8)); if (jj !== 1 && jj !== 15 && (T.etroit || (jj !== 8 && jj !== 22))) return; txt('text', { x: x(i), y: bas + 24, 'text-anchor': 'middle', class: 'tick tick-x' }, jj === 1 ? '1er' : String(jj), svg); });
+    const regle = []; dates.forEach((d, i) => { const jj = Number(d.slice(8)), k = jj === 1 ? 11 : jj === 8 || jj === 15 || jj === 22 ? 7 : 3.5; if (!T.etroit || k > 4 || i % 2) regle.push(`M${x(i).toFixed(1)},${bas}v${-k}`); });
+    for (let v = Math.ceil(Ech.lo); v <= Ech.hi; v++) if (y(v) > haut - 6 && y(v) < bas - 4) regle.push(`M${M.l},${y(v).toFixed(1)}h${v % 5 ? 4 : 8}`);
+    el('path', { d: regle.join(''), class: 'regle-itn' }, svg); el('line', { x1: M.l, x2: T.W - M.r, y1: haut - 8.5, y2: haut - 8.5, class: 'sep-itn' }, svg);
+    const an = anime();
+    let marquer;
+    if (!duo) {
+      // Écart à la normale, rempli : un dégradé lisse et continu entre la normale et la courbe, et sa lueur
+      // Une échelle symétrique, de −8 à +8 °C d'écart, la même pour tous les hivers ; au-delà, la teinte reste la plus profonde. Chaque jour a son dégradé, calé sur sa propre normale : la couleur correspond exactement à l'écart du jour
+      const dN = trace(nor), g0 = x(0) - 20, d0 = x(n - 1) + 20, ligne = 'M' + douce(P.map((p) => [x(p.i), y(val(p))])), aire = ligne + 'L' + P.slice().reverse().map((p) => pt(p.i, nor(p))).join('L') + 'Z';
+      const couper = (id, yb) => el('path', { d: `M${g0},${yb}L${g0},${y(nor(P[0]))}L${dN}L${d0},${y(nor(P[n - 1]))}L${d0},${yb}Z` }, el('clipPath', { id: T.u + '-' + id }, T.defs)); couper('c-chaud', haut - 40); couper('c-froid', bas + 40);
+      const halo = T.halo(0.34), voile = T.couche(0.26), app = an ? { class: 'apparait' } : {}; el('path', { d: aire, class: 'fond-itn' }, svg);   // un fond opaque : la grille ne se voit plus à travers
+      const R8 = [0, 0.225, 0.6, 1], ech = (c, s) => R8.map((q, k) => [0.5 + s * q / 2, `${c}-n${k}`, 1]);
+      T.champ('ech', 0, 1, [...ech('chaud', -1).reverse(), ...ech('froid', 1)]); el('path', { d: aire }, el('clipPath', { id: T.u + '-aire' }, T.defs));
+      P.forEach((p) => el('linearGradient', { id: `${T.u}-j${p.i}`, href: `#${T.u}-ech`, gradientUnits: 'userSpaceOnUse', x1: 0, x2: 0, y1: y(nor(p) + 8), y2: y(nor(p) - 8) }, T.defs));
+      for (const parent of [voile, svg]) { const g = el('g', Object.assign({ 'clip-path': `url(#${T.u}-aire)` }, app), parent); P.forEach((p) => el('rect', { x: (x(p.i) - pas / 2 - 0.5).toFixed(1), y: haut - 60, width: (pas + 1).toFixed(1), height: bas - haut + 100, fill: `url(#${T.u}-j${p.i})` }, g)); }
+      const tr = el('pattern', { id: T.u + '-tr', width: 4, height: 4, patternUnits: 'userSpaceOnUse' }, T.defs); el('rect', { width: 4, height: 1, class: 'trame-itn' }, tr); el('path', Object.assign({ d: aire, fill: `url(#${T.u}-tr)` }, app), svg);
+      const arete = el('g', { 'clip-path': `url(#${T.u}-aire)` }, svg), flou = el('g', { filter: `url(#${T.u}-lueur)` }, arete);
+      for (const c of ['chaud', 'froid']) {
+        const clip = `url(#${T.u}-c-${c})`;
+        if (courbe) el('path', Object.assign({ d: ligne, class: 'arete-itn ' + c }, an ? { class: 'arete-itn apparait ' + c } : {}), el('g', { 'clip-path': clip }, flou));
+        if (courbe) for (const [parent, cl] of [[halo, 'lueur-itn'], [svg, 'gaine-itn'], [svg, 'bord-itn']]) el('path', Object.assign({ d: ligne, class: 'line-t neon ' + cl + (an ? ' trace' : '') }, an ? { pathLength: 1 } : {}), el('g', { 'clip-path': clip, class: c }, parent));
+      }
+      if (y(0) > haut && y(0) < bas) el('line', { x1: M.l, x2: T.W - M.r, y1: Math.round(y(0)) + 0.5, y2: Math.round(y(0)) + 0.5, class: 'axis zero-itn' }, svg);
+      el('path', { d: 'M' + dN, class: 'norme-itn lueur-n' }, svg); el('path', { d: 'M' + dN, class: 'norme-itn' }, svg); for (const p of [P[0], P[n - 1]]) el('rect', { x: x(p.i) - 3, y: y(nor(p)) - 3, width: 6, height: 6, transform: `rotate(45 ${x(p.i)} ${y(nor(p))})`, class: 'bout-itn' }, svg);
+      const fin = P[n - 1]; txt('text', { x: T.W - M.r - 8, y: y(nor(fin)) + (ec(fin) >= 0 ? 20 : -11), 'text-anchor': 'end', class: 'lib-norme' }, cen ? 'Normale centrée' : 'Normale', svg);
+      const rond = el('circle', { r: T.etroit ? 6 : 7.5, class: 'dot' }, svg);
+      marquer = (p) => { rond.setAttribute('cx', x(p.i)); rond.setAttribute('cy', y(val(p))); rond.setAttribute('class', 'dot ' + ton(ec(p))); return [y(val(p)), ec(p) < 0, ton(ec(p)), [[fmtT(val(p)), ''], [fmtEcart(ec(p)), 'b-ec']]]; };
+    } else {
+      // Tn et Tx : deux courbes néon, chacune avec sa normale, sans remplissage
+      const halo = T.halo(0.4), ronds = [];
+      for (const [c, k] of [['tx', 'tx'], ['tn', 'gel']]) {
+        const vs = P.map((p) => p[c]), d = 'M' + douce(P.map((p) => [x(p.i), y(p[c])])), trait = T.champ('d-' + c, y(Math.min(...vs)), y(Math.max(...vs)), [[0, k + '-1', 1], [0.5, k, 1], [1, k + '-2', 1]]), at = an ? { pathLength: 1 } : {};
+        el('path', { d: 'M' + trace((p) => p['n' + c]), class: 'norme-duo ' + k }, svg);
+        for (const parent of [halo, svg]) el('path', Object.assign({ d, style: `stroke:${trait}`, class: 'line-t neon' + (an ? ' trace' : '') }, at), parent); el('path', Object.assign({ d, class: 'coeur-l' + (an ? ' trace' : '') }, at), svg);
+        ronds.push([c, el('circle', { r: T.etroit ? 5 : 6.5, class: 'dot ' + k }, svg)]);
+      }
+      if (courbe) { const d = 'M' + douce(P.map((p) => [x(p.i), y(p.t)])); el('path', { d, class: 'tm-duo fond' }, svg); el('path', { d, class: 'tm-duo' }, svg); ronds.forEach(([, r]) => svg.appendChild(r)); }
+      marquer = (p) => { ronds.forEach(([c, r]) => { r.setAttribute('cx', x(p.i)); r.setAttribute('cy', y(p[c])); }); return [(y(p.tn) + y(p.tx)) / 2, false, 'neutre', [['Tx ' + fmtT(p.tx), ''], ['Tn ' + fmtT(p.tn), '']]]; };
+    }
+    // Les deux extrêmes de l'hiver, écrits sur la courbe
+    const viseur = (r, l, cl, par) => el('path', { d: `M${-r},0a${r},${r} 0 1 0 ${2 * r},0a${r},${r} 0 1 0 ${-2 * r},0M0,${-r - l}V${-r}M0,${r}V${r + l}M${-r - l},0H${-r}M${r},0H${r + l}`, class: 'viseur ' + cl }, par || svg), R = T.etroit ? 5 : 7;
+    const fixes = [], marque = (p, v, dessous, cl) => { viseur(R, 3, cl).setAttribute('transform', `translate(${x(p.i)} ${y(v)})`); const lib = fmt(v, 1) + '°', d = lib.length * 4.6, xx = Math.max(M.l + d + 4, Math.min(T.W - M.r - d - 4, x(p.i))), yy = y(v) + (dessous ? 32 : -18); fixes.push([txt('text', { x: xx, y: yy, 'text-anchor': 'middle', class: 'extreme-itn ' + cl }, lib, svg), xx - d, yy - 14, 2 * d, 18, p.i]); };
+    if (duo) { const a = ex((p) => p.tx), b = ex((p) => -p.tn); marque(a, a.tx, false, 'tx'); marque(b, b.tn, true, 'gel'); } else { marque(pd, val(pd), false, ton(ec(pd))); marque(pf, val(pf), true, ton(ec(pf))); }
+    el('path', { d: bord, class: 'cadre-itn' }, svg); el('path', { d: `M${bX - coin},${by}H${bX}V${by + coin}M${bx},${bY - coin}V${bY}H${bx + coin}M${bx},${by + coupe}L${bx + coupe},${by}M${bX - coupe},${bY}L${bX},${bY - coupe}`, class: 'coins-itn' }, svg);
+    // Le jour choisi : un trait, et une bulle avec sa valeur
+    const traitJ = el('line', { y1: haut - 8, y2: bas, class: 'trait-jour' }, cb), faisceau = el('rect', { y: haut - 8, height: bas - haut + 8, width: Math.max(10, pas), class: 'faisceau-itn' }, cb), orbites = (duo ? ['tx', 'tn'] : [va]).map((c) => { const g = el('g', { 'pointer-events': 'none' }, svg); el('circle', { r: T.etroit ? 10 : 13, class: 'orbite-itn' }, g); return [c, g]; }), gB = el('g', { 'pointer-events': 'none' }, svg), lien0 = el('line', { class: 'fil-itn' }, gB), rB = el('path', null, gB), tB = [16, 37, 57].map((dy, i) => [txt('text', { 'text-anchor': 'middle', class: i ? 'b-val' : 'b-date' }, '', gB), dy + 2]);
+    let choisi = 0;
+    const placer = (i) => { const p = P[i], [yc, , cl, l] = marquer(p); traitJ.setAttribute('x1', x(i)); traitJ.setAttribute('x2', x(i)); faisceau.setAttribute('x', x(i) - Math.max(10, pas) / 2); orbites.forEach(([c, g]) => { g.setAttribute('transform', `translate(${x(i)} ${y(p[c])})`); g.setAttribute('class', duo ? (c === 'tx' ? 'tx' : 'gel') : cl); });
+      const t = [jourMois(p.d), l[0][0], l[1][0]], w = Math.max(t[0].length * 7, ...t.slice(1).map((q) => q.length * (T.etroit ? 9.2 : 9.8))) + 22, ga = x(i) + 24 + w > T.W - M.r - 3, xx = ga ? x(i) - 24 - w : x(i) + 24, yy = Math.max(haut + 4, Math.min(bas - 70, yc - 33));   // à côté du point, pour ne rien cacher
+      gB.setAttribute('class', 'bulle-val deux ' + cl); rB.setAttribute('d', biseau(xx, yy, xx + w, yy + 66, 9)); for (const [k, q] of [['x1', ga ? xx + w : xx], ['x2', x(i) + (ga ? -13 : 13)], ['y1', duo ? yy + 33 : Math.max(yy + 12, Math.min(yy + 54, yc))], ['y2', duo ? yy + 33 : yc]]) lien0.setAttribute(k, q); tB.forEach(([e, dy], q) => { e.textContent = t[q]; e.setAttribute('x', xx + w / 2); e.setAttribute('y', yy + dy); e.classList.toggle('b-ec', q > 0 && l[q - 1][1] === 'b-ec'); });
+      fixes.forEach(([e, a, b, c, q, j]) => e.setAttribute('visibility', (!duo && j === i) || a < xx + w && a + c > xx && b < yy + 66 && b + q > yy ? 'hidden' : 'visible')); };
+    const mode = (v) => () => { $(`#seg-itn [data-v="${v}"]`).click(); };
+    const lien = $('#itn-carte'); lien.hidden = etat.ordre.length < 2;
+    graphe = piloter(T, { cle: 'itn', n, trait: true, sansTip: true, x, zone: { t: haut, b: bas }, defaut: pf.i, id: (i) => dates[i], etiquette: (i) => jourMois(dates[i]), noms: ['Jour précédent', 'Jour suivant'],
+      cherche: (px) => Math.max(0, Math.min(n - 1, Math.floor((px - M.l) / pas))), marquer: (i) => { choisi = i; if (graphe) etat.ij = dates[i].slice(5); classerJour(dates[i]); placer(i); lien.textContent = `Carte de France du ${jourMois(dates[i])}`; lien.onclick = () => { etat.dj = dates[i]; etat.cj = 'jour'; etat.vh = 'carte'; if (!duo) etat.vj = va; changerVue('hivers', true); }; }, survoler: (i) => placer(i < 0 ? choisi : i),
+      lire: (i) => { const p = P[i]; return { titre: datePleine(p.d), sous: duo ? `${cen ? 'climat centré' : 'normale'} : Tn ${fmtT(p.ntn)}, Tx ${fmtT(p.ntx)}` : `${cen ? 'normale du climat centré' : 'normale du jour'} en ${VJ[va][0]} : ${fmtT(nor(p))}`,
+        vals: duo ? [{ v: fmtT(p.tn), l: 'Tn', c: 'var(--gel)' }, { v: fmtEcart(ec(p, 'tn')), l: 'Écart Tn', c: teinte(ec(p, 'tn')) }, { v: fmtT(p.tx), l: 'Tx', c: 'var(--tx)', creux: true }, { v: fmtEcart(ec(p, 'tx')), l: 'Écart Tx', c: teinte(ec(p, 'tx')) }]
+          : [{ v: fmtEcart(ec(p)), l: 'Écart', c: teinte(ec(p)) }, ...[['t', 'Tm'], ['tn', 'Tn', 'var(--gel)'], ['tx', 'Tx', 'var(--tx)']].map(([c, l, k]) => ({ v: fmtT(p[c]), l, c: k, creux: c === 'tx', agir: mode(c), actif: va === c }))] }; } });
+    const lg = $('#legend-itn'); lg.className = duo ? 'legend' : 'itn-ech'; if (duo) lg.replaceChildren(itemLegende(h('i', { class: 'k-duo tx' }), 'Tx'), itemLegende(h('i', { class: 'k-duo gel' }), 'Tn'), itemLegende(cle('k-tirets', 'var(--ink-2)'), cen ? 'Normales centrées' : 'Normales'), ...(courbe ? [itemLegende(cle('k-ligne', 'var(--fort)'), 'Tm')] : []));
+    else lg.replaceChildren(h('span', { text: cen ? 'Écart au climat centré' : 'Écart à la normale' }), h('i', { 'aria-hidden': 'true' }, Array.from({ length: 16 }, (_, k) => { const e = h('b'); e.style.background = nuance(k - 7.5, Math.abs(k - 7.5) / 7.5); return e; })), h('div', { 'aria-hidden': 'true' }, [-8, -4, 0, 4, 8].map((v) => { const e = h('small', { text: (v ? signe(v, 0) : '0') + '°' }); e.style.left = (100 * (v + 8) / 16).toFixed(1) + '%'; return e; })));
+    $('#note-itn').textContent = cen ? `Climat centré : la normale 1991-2020 déplacée jusqu'à l'hiver ${labelHiver(hv)}, au rythme de chaque mois. En ${VJ[va][0]} : ${CLES_MOIS.map((c) => `${MOIS3[c].nom.toLowerCase()} ${signe(10 * D.rythme[va][c], 2)}`).join(', ')} °C par décennie.` : '';
+    // Tous les hivers
+    const am = Math.max(...E.map(Math.abs)), fr = $('#frise-itn'); $('#ess-frise-itn').textContent = `Écart de la ${VJ[va][0]} de l'hiver ${cen ? 'au climat centré' : 'à la normale 1991-2020'}. Plus la couleur est profonde, plus l'écart est grand. Touche un hiver pour l'ouvrir.`;
+    fr.replaceChildren(...ANS.map((a, i) => { const L = labelHiver(a), b = h('button', { type: 'button', class: ton(E[i]), title: `${L} : ${fmtEcart(E[i])}`, 'aria-label': `Hiver ${L}, ${fmtEcart(E[i])}`, 'aria-pressed': String(a === hv), tabindex: a === hv ? 0 : -1 }, [h('i'), h('span', null, [h('s', { text: L.slice(0, 2) }), document.createTextNode(L.slice(2))])]); b.style.setProperty('--c', nuance(E[i], Math.abs(E[i]) / am)); b.addEventListener('click', () => { preparerItn.aller(a); scrollTo({ top: debutPage(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); }); return b; }));
+    fr.onkeydown = async (ev) => { const d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0; if (!d) return; ev.preventDefault(); preparerItn.aller(etat.hi + d); await null; const b = fr.querySelector('[aria-pressed="true"]'); if (b) b.focus({ preventScroll: true }); };
+    const act = fr.querySelector('[aria-pressed="true"]'); fr.scrollLeft = act.offsetLeft - (fr.clientWidth - act.offsetWidth) / 2;
+    $('#itn-stations').textContent = ITN.map((q) => INDEX[q].ville).sort((a, b) => a.localeCompare(b, 'fr')).join(', ') + '.';
+    typo();
+  }
+
   // ---------- Données -----------------------------------------------------
   const METRIQUES = {
     jours_vdf: { titre: 'Jours de vague de froid par hiver', lib: (v) => fmt(v) + ' j', dec: 0, unite: 'jours', u: ' j' },
@@ -2160,9 +2893,9 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
   };
   const MOIS3 = { dec: { nom: 'Décembre', court: 'déc.', mm: '12' }, jan: { nom: 'Janvier', court: 'janv.', mm: '01' }, fev: { nom: 'Février', court: 'févr.', mm: '02' } };
   const PERIODES = { djf: "l'hiver", dec: 'décembre', jan: 'janvier', fev: 'février' };
-  const VUES = ['normales', 'hivers', 'tendances', 'frequence', 'gel', 'vagues', 'methode'];
+  const VUES = ['normales', 'hivers', 'tendances', 'frequence', 'gel', 'vagues', 'itn', 'methode'];
   // sel : la sélection de chaque graphique, indépendante des autres
-  const etat = { slug: null, vue: 'normales', sel: {}, metrique: 'jours_vdf', gel: 'n_gel', norm: 'temp', ref: 'fixe', tper: 'djf', fiche: 'norm', compF: '', cv: 'temp', cvp: 'djf', cvv: { temp: 'tm', gel: 'gel', records: 'froid' }, relief: 'plaine', va: 't', vj: 't', hiver: null, tri: { cle: 'severite', sens: -1 },
+  const etat = { slug: null, vue: 'normales', sel: {}, metrique: 'jours_vdf', gel: 'n_gel', norm: 'temp', ref: 'fixe', tper: 'djf', fiche: 'norm', compF: '', cv: 'temp', cvp: 'djf', cvv: { temp: 'tm', gel: 'gel', records: 'froid' }, relief: 'plaine', va: 't', vj: 't', vh: 'station', mr: null, cj: 'jour', rc: 'tout', iva: 't', iref: 'fixe', iCourbe: true, iTm: false, hi: null, hiver: null, tri: { cle: 'severite', sens: -1 },
     ordre: [], periode: 'djf', dist: 'densite', comp: '', compV: null, compH: null, pct: 'periode', epTous: false };
   const villes = {};
   let C = null;
@@ -2238,6 +2971,7 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
       ev.preventDefault(); changerVue(a.dataset.cible, true);
     }));
 
+    preparerHivers(); preparerItn();
     lireAdresse();
     addEventListener('scroll', coller, { passive: true });
     addEventListener('popstate', () => { lireAdresse(); });
@@ -2252,13 +2986,15 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
   // Adresse : #dijon/hivers/1985. Les anciens liens (#dijon/1985, #dijon/vagues/1985, #dijon/percentiles, #dijon/distribution) fonctionnent toujours.
   function lireAdresse() {
     const [s, a, b] = decodeURIComponent(location.hash.slice(1)).split('/');
-    const hv = Number(/^\d{4}$/.test(a || '') ? a : b);
-    etat.vue = hv ? 'hivers' : a === 'percentiles' || a === 'distribution' ? 'frequence' : a === 'anomalies' ? 'tendances' : VUES.includes(a) ? a : 'normales';
-    if (hv) etat.hiver = hv;
+    const hv = Number(/^\d{4}$/.test(a || '') ? a : b), cj = /\/carte\/(\d{4}-(?:12|01|02))(-\d\d)?(?:\/(tn|tx))?$/.exec(location.hash);
+    etat.vue = a === 'itn' && avecItn() ? 'itn' : hv ? 'hivers' : a === 'percentiles' || a === 'distribution' ? 'frequence' : a === 'anomalies' ? 'tendances' : VUES.includes(a) && a !== 'itn' ? a : 'normales';
+    if (etat.vue === 'itn') { if (hv) etat.hi = hv; } else if (hv) etat.hiver = hv;
+    if (etat.vue === 'hivers') etat.vh = cj ? 'carte' : 'station';
+    if (cj) { etat.cj = cj[2] ? 'jour' : 'mois'; etat.vj = cj[3] || 't'; etat.jourLien = cj[1] + (cj[2] || '-01'); etat.hiver = hiverDe(etat.jourLien); }
     changerVille(INDEX[s] ? s : etat.slug || (INDEX.dijon ? 'dijon' : etat.ordre[0]), true);
   }
   function ecrireAdresse(empiler) {
-    const u = '#' + etat.slug + '/' + etat.vue + (etat.vue === 'hivers' ? '/' + etat.hiver : '');
+    const u = '#' + etat.slug + '/' + etat.vue + (etat.vue === 'itn' && etat.hi ? '/' + etat.hi : '') + (etat.vue === 'hivers' ? '/' + etat.hiver + (etat.vh === 'carte' && etat.dj ? '/carte/' + etat.dj.slice(0, etat.cj === 'jour' ? 10 : 7) + (etat.vj === 't' ? '' : '/' + etat.vj) : '') : '');
     if (u === location.hash) return;
     try { history[empiler ? 'pushState' : 'replaceState'](null, '', u); } catch (e) { /* page ouverte en file:// selon le navigateur */ }
   }
@@ -2278,11 +3014,11 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
       if (!ok) { main.classList.remove('attente'); return echec(slug); }
     }
     main.classList.remove('attente'); const e = document.getElementById('echec'); if (e) e.remove();
-    etat.slug = slug; C = villes[slug]; $('#nom-ville').textContent = INDEX[slug].ville;
+    etat.slug = slug; C = villes[slug]; $('#nom-ville').textContent = INDEX[slug].ville; $('#bouton-ville').classList.toggle('long', INDEX[slug].ville.length > 11);
     if (etat.relief !== 'tout') etat.relief = reliefDe(slug);   // la catégorie affichée suit la station ouverte
     const hv = C.hivers.map((x) => x.hiver);
-    if (!hv.includes(etat.hiver)) { const av = C.hivers.filter((x) => x.n_episodes > 0); etat.hiver = av.length ? av[av.length - 1].hiver : hv[hv.length - 1]; }
-    delete etat.sel.bulles; delete etat.sel.jour; delete etat.sel.dist; delete etat.sel.cv;
+    if (!hv.includes(etat.hiver) && !(etat.vue === 'hivers' && etat.vh === 'carte')) { const av = C.hivers.filter((x) => x.n_episodes > 0); etat.hiver = av.length ? av[av.length - 1].hiver : hv[hv.length - 1]; }
+    delete etat.sel.bulles; delete etat.sel.jour; if (etat.jourLien) { etat.sel.jour = etat.dj = etat.jourLien; delete etat.jourLien; } delete etat.sel.cj; delete etat.sel.dist; delete etat.sel.cv;
     if (etat.compF === slug) etat.compF = '';
     document.querySelectorAll('[data-ville]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ville === slug)));
     entete(); remplirSelectHiver(); alerteVersion(); methode(); pied();
@@ -2308,7 +3044,7 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
 
   // Une seule rubrique à la fois : dessinée quand on l'ouvre
   function changerVue(v, parClic) {
-    etat.vue = v;
+    etat.vue = v; entete(); if (v !== 'hivers') arreterJours();
     document.querySelectorAll('.rubrique').forEach((r) => { r.hidden = r.id !== v; });
     document.querySelectorAll('[data-cible]').forEach((a) => { if (a.dataset.cible === v) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); a.setAttribute('href', '#' + etat.slug + '/' + a.dataset.cible); });
     const op = $('#options'), miennes = op.querySelectorAll('[data-pour]'); op.dataset.vue = v;
@@ -2323,10 +3059,11 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
   const DESSINS = {
     normales: () => pageNormales(),
     tendances: () => { climatCentre(); tuilesTemp(); dessinerAnomalies(); carteEcarts(); dessinerTendances(); },
-    hivers: () => vueJour(),
+    hivers: () => vueHivers(),
     frequence: () => { dessinerDistribution(); tablePercentiles(); },
     gel: () => { dessinerGel(); dessinerPointes('tn'); dessinerPointes('tx'); tableTemp(); },
     vagues: () => { tuiles(); dessinerBulles(); dessinerBarres(); tableHivers(); tableEpisodes(); },
+    itn: () => { vueItn(); },
     methode: () => {}
   };
   function dessinerVue() { if (!C) return; cacherTip(); DESSINS[etat.vue](); typo(); }
@@ -2363,6 +3100,10 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
 
   function entete() {
     const m = C.meta;
+    if (etat.vue === 'itn') {   // la seule rubrique qui ne parle pas de la station choisie
+      document.title = 'Hiver Scope · ITN'; $('#titre').replaceChildren(document.createTextNode('Le climat hivernal '), h('span', { class: 'grad', text: 'en France' }));
+      return void ($('#lede').textContent = `Indicateur thermique national, de 1980-81 à ${C.hivers[C.hivers.length - 1].label} : chaque jour d'hiver, comparé à sa normale.`);
+    }
     document.title = 'Hiver Scope · ' + m.ville;
     $('#titre').replaceChildren(document.createTextNode('Le climat hivernal ' + avecPrep(m.ville)[0]), h('span', { class: 'grad', text: avecPrep(m.ville)[1] }));
     $('#lede').replaceChildren(document.createTextNode(`Station ${m.station}${m.nom_dep && m.nom_dep !== m.ville ? ' (' + m.nom_dep + ')' : ''}, ${fmt(m.alti)} m. ${C.hivers.length} hivers, de ${C.hivers[0].label} à ${C.hivers[C.hivers.length - 1].label}`), h('span', { class: 'lg', text: `, comparés à la normale ${m.hiver_ref[0]}-${m.hiver_ref[1]}` }), document.createTextNode('.'));
@@ -2669,7 +3410,7 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
   }
   // De l'hiver d'une ville à la carte du même hiver, et retour par « Voir jour par jour »
   function voirCarte(hv) { etat.sel.anom = hv; etat.tper = 'djf'; changerVue('tendances', true); scrollTo({ top: $('#card-ecarts').getBoundingClientRect().top + scrollY - $('.toolbar').offsetHeight - 14, behavior: 'instant' }); }
-  function voirHiver(hv) { etat.hiver = hv; delete etat.sel.jour; changerVue('hivers', true); }
+  function voirHiver(hv) { etat.hiver = hv; etat.vh = 'station'; delete etat.sel.jour; changerVue('hivers', true); }
 
   function dessinerBulles() {
     const m = C.meta, eps = [...C.episodes].sort((a, b) => (a.debut < b.debut ? -1 : 1)), boite = $('#chart-bulles');
@@ -2755,14 +3496,16 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
     return [['Le dernier', C.hivers[C.hivers.length - 1].hiver], ['Le plus froid', ext(l, (x) => -x.anomalie).hiver], ['Le plus doux', ext(l, (x) => x.anomalie).hiver], ...(C.episodes.length ? [['Plus longue vague de froid', ext(C.episodes, (e) => e.duree).hiver]] : [])];
   }
   function remplirSelectHiver() {
+    if (etat.vh === 'carte' && etat.vue === 'hivers') { $('#sel-hiver').replaceChildren(...hiversCarte().reverse().map((x) => h('option', { value: String(x), text: (innerWidth <= 720 ? '' : 'Hiver ') + labelHiver(x) }))); $('#sel-hiver').value = String(etat.hiver); return; }
     const groupe = (nom, l) => { const g = h('optgroup', { label: nom }); l.forEach((o) => g.appendChild(o)); return g; };
     $('#sel-hiver').replaceChildren(groupe('Hivers remarquables', remarquables().map(([nom, k]) => h('option', { value: 'r' + k, text: nom + ' : ' + labelHiver(k) }))),
       groupe('Tous les hivers', [...C.hivers].reverse().map((x) => h('option', { value: String(x.hiver), text: (innerWidth <= 720 ? '' : 'Hiver ') + x.label }))));
   }
   function ouvrirHiver(hv) {
+    if (etat.vh === 'carte') { if (vueCarte.hiver && hiversCarte().includes(hv)) vueCarte.hiver(hv); return; }
     if (!C.hivers.some((x) => x.hiver === hv)) return;
     etat.hiver = hv; delete etat.sel.jour; etat.animeJusqua = performance.now() + 60;
-    vueJour(); typo(); ecrireAdresse(false);
+    vueHivers(); typo(); ecrireAdresse(false);
   }
   function choisirVJ(v) { if (v === etat.vj) return; $(`#seg-vj [data-v="${v}"]`).click(); const b = $('#lec-jour .choix[aria-pressed="true"]'); if (b) b.focus({ preventScroll: true }); }
   function vueJour() {
@@ -3177,6 +3920,9 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
       d('Hiver', `Décembre de l'année N-1, janvier et février de l'année N : l'hiver 2012 est noté 2011-12. Un hiver avec moins de ${Math.round(100 * m.taux_min_hiver)} % de jours disponibles est affiché en pâle et exclu des tendances.`),
       d('Normales', `Moyennes ${ref}. Les normales de l'hiver portent sur les hivers ${labelHiver(m.hiver_ref[0])} à ${labelHiver(m.hiver_ref[1])} : les décembres vont donc de ${m.hiver_ref[0] - 1} à ${m.hiver_ref[1] - 1}. La normale du jour est la moyenne de chaque date, lissée sur 15 jours.`),
       ...(etat.ordre.length > 1 ? [d('Carte des écarts', `Chaque station est comparée à sa propre normale ${ref}. En climat centré, elle l'est au climat de son époque, avec son propre rythme de réchauffement pour la période affichée : une partie des différences entre stations vient de ces rythmes, qui sont incertains. Le fond de couleur est interpolé entre les stations de plaine par la méthode de Barnes, en deux passes de 160 puis 96 km de portée. Test : en retirant chaque station pour l'estimer avec les autres (31 stations, 1981-2026), l'erreur typique est de 0,3 °C pour l'hiver et 0,4 °C pour un mois. En altitude l'erreur est plus forte : le fond s'écarte en moyenne de 0,8 °C (hiver) à 1,2 °C (mois) de ce qui a été mesuré à Bourg-Saint-Maurice. Le fond donne donc l'allure générale, la valeur exacte se lit dans les bulles. Les hivers et les mois où il manque plus de 10 % des jours restent vides.`)] : []),
+      ...(etat.ordre.length > 1 ? [d('Carte jour par jour', `Températures brutes, telles que mesurées : aucune correction d'altitude, aucune comparaison à la normale. En mode Mois, c'est la moyenne des jours du mois ; elle reste vide si moins de 90 % des jours sont disponibles. Le fond de couleur est interpolé entre les stations affichées par la méthode de Barnes, en deux passes de 105 puis 63 km de portée. Il ne connaît pas le relief : entre deux stations, c'est un repère visuel, pas une mesure. Les dates remarquables sont celles où la moyenne des stations de plaine est la plus basse ou la plus haute, parmi les jours où au moins 9 stations sur 10 ont une valeur.`)] : []),
+      d('Relevé du mois', `Tn et Tx de chaque jour, et leur écart à la normale de ce jour, calculée séparément pour la Tn et pour la Tx de la même façon que celle de la Tm. Les moyennes du mois sont comparées à la normale ${ref} du mois entier.`),
+      ...(avecItn() ? [d('Indicateur thermique national (ITN)', `Moyenne simple de ${ITN.length} stations, chaque jour. Météo-France en utilise 30 : il manque Reims, dont la station actuelle n'a pas de mesures avant 2012. Les valeurs peuvent donc s'écarter un peu des chiffres officiels : le 16 janvier 1985, on trouve ici −9,6 °C, contre −9,9 °C publiés par Météo-France. Tn, Tm et Tx sont moyennées séparément. La normale de chaque jour est la moyenne ${ref} de la date, lissée sur 15 jours. En climat centré, elle est déplacée au rythme de chaque mois (pente de Sen de l'ITN) ; ce rythme passe progressivement d'un mois au suivant, sans marche, et sa moyenne sur le mois reste celle du mois. Une station sans mesure un jour donné est laissée de côté ce jour-là.`)] : []),
       d('Climat centré', `Normale ${ref} déplacée jusqu'à l'hiver N : normale + rythme × (N − ${milieuTxt()}), avec un rythme constant d'une année à l'autre, la pente de Sen sur toute la série. L'hiver entier et chaque mois ont le leur : ${aVille(m.ville)}, ${['djf', 'dec', 'jan', 'fev'].map((p) => signe(10 * rythmeDe(C, p).an, 2) + (p === 'djf' ? ' °C par décennie pour l\'hiver' : ' en ' + MOIS3[p].nom.toLowerCase())).join(', ')}. Un mois seul varie plus d'une année à l'autre que l'hiver entier : son rythme est donc plus incertain. En moyenne sur 42 stations de plaine, février se réchauffe plus vite que janvier (0,44 °C de plus par décennie), mais cette différence n'est pas significative (p = 0,10). L'écart centré de l'hiver n'est pas exactement la moyenne de ceux des trois mois. L'intervalle à 95 % vient des rangs de Mann-Kendall. La démarche est proche de celle de MétéoSuisse et de Rigal et al. (2019) sur les normales d'un climat qui change.`),
       d('Seuil de vague de froid', `${m.percentile}e percentile de tous les jours de décembre à février des hivers ${labelHiver(m.hiver_ref[0])} à ${labelHiver(m.hiver_ref[1])} : ${fmtJ(m.seuil)}. Le choix du P10 vient des indices de froid de l'ETCCDI (Expert Team on Climate Change Detection and Indices, OMM). Eux le calculent sur la Tn et la Tx, pour chaque jour du calendrier. Ici, c'est une adaptation : un seul seuil pour tout l'hiver, sur la Tm.`),
       d('Vague de froid et pic', `Au moins ${m.duree_min} jours consécutifs strictement sous le seuil` + (aPic(m) ? `, dont au moins ${m.pic_min} jour de pic, sous le ${m.percentile_pic}e percentile (${fmtJ(m.seuil_pic)}). Le pic compte dans la durée : 2 jours sous le P10 et 1 jour sous le P5 qui se suivent font une vague de froid de 3 jours. ${fmt(m.suites_sans_pic)} ${pluriel(m.suites_sans_pic, 'série est écartée', 'séries sont écartées')} faute de pic` : '') + '. Un jour manquant interrompt l\'épisode. La recherche se limite à décembre, janvier et février. L\'exigence d\'un pic sous le P5 est un ajout de Hiver Scope. La durée de 3 jours est plus souple que celle de l\'indice de durée du froid de l\'ETCCDI (CSDI), qui en demande 6. La définition de Météo-France, elle, porte sur la température moyenne du pays : elle ne s\'applique pas à une station seule.'),
@@ -3213,6 +3959,7 @@ dialog.choix::backdrop { background: rgba(2, 4, 9, .72); -webkit-backdrop-filter
   appliquerTheme(document.documentElement.dataset.theme === 'light');
   $('#theme').addEventListener('click', () => {
     const clair = document.documentElement.dataset.theme !== 'light'; appliquerTheme(clair);
+    if (C) dessinerVue();   // les cartes et l'ITN ont des couleurs calculées : elles suivent le thème
     try { localStorage.setItem('portail-theme', clair ? 'clair' : 'sombre'); } catch (e) { /* stockage bloqué */ }
   });
 
