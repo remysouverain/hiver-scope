@@ -1273,6 +1273,14 @@ dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width
 @media (min-width: 721px) and (max-width: 900px) { .mois4 { gap: 9px; } .cm { padding: 12px 11px 13px; } .cm-v { font-size: 1.4375rem; } .cm-v small { font-size: .75rem; } .cm-d { font-size: .9063rem; } .cm-r b { font-size: 1.3125rem; } .cm-r small { font-size: .75rem; } }
 @media (max-width: 380px) { .releve tfoot th:first-child { padding-left: 4px; } .releve tfoot th small { font-size: .6875rem; letter-spacing: -.01em; } .releve tfoot th strong { font-size: .875rem; } }
 @media (max-width: 345px) { .cm { padding: 11px 9px 12px; } .cm-v { font-size: 1.3125rem; } .cm-v small { font-size: .6875rem; } .cm-d { font-size: .875rem; } .cm-d small { font-size: .75rem; } .cm-r b { font-size: 1.125rem; } .fiche2 .vb { font-size: .8125rem; letter-spacing: -.02em; } .fiche2 .vb.long { font-size: .75rem; } .releve tfoot th:first-child { white-space: normal; } }
+
+/* ---- Relevé : les écarts, en rouge et bleu francs ; ceux du mois, en clair avec une lueur ---- */
+.releve .e { font-weight: 700; font-size: 1.0625rem; text-shadow: 0 0 calc(10px * var(--lueur)) color-mix(in srgb, var(--g, transparent) calc(var(--gf, 0) * 55%), transparent); }
+.releve :is(.e, i).m { font-family: var(--titre); text-shadow: 0 0 calc(5px * var(--lueur)) color-mix(in srgb, var(--g, transparent) calc(var(--gf, 0) * 75%), transparent), 0 0 calc(15px * var(--lueur)) color-mix(in srgb, var(--g, transparent) calc(var(--gf, 0) * 90%), transparent); }
+.releve tfoot .moy .e.m { font-size: 1.4375rem; font-weight: 750; } .bilan-m i.m { font-size: 1.0313rem; }
+@media (max-width: 720px) { .releve .e { font-size: 1rem; } .releve tfoot .moy .e.m { font-size: 1.1875rem; } }
+.bilan-m i.m { text-shadow: 0 0 calc(9px * var(--lueur)) color-mix(in srgb, var(--g, transparent) calc(var(--gf, 0) * 60%), transparent); }
+:root[data-theme="light"] .releve :is(.e, i) { text-shadow: none; }
 </style>
 </head>
 <body>
@@ -2778,6 +2786,13 @@ dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width
     const i = CLES_MOIS.indexOf(etat.mr) + d, hv = etat.hiver + (i < 0 ? -1 : i > 2 ? 1 : 0); if (!C.hivers.some((x) => x.hiver === hv)) return;
     etat.mr = CLES_MOIS[(i + 3) % 3]; if (hv === etat.hiver) { releve(); typo(); } else ouvrirHiver(hv);
   }
+  // Couleur d'un écart dans le relevé. Un jour : du gris clair à 0 au rouge ou au bleu francs dès 6 °C. Un mois varie bien moins : son échelle s'arrête à 3 °C, avec un texte clair et une lueur
+  const TON_EC = { sombre: { jour: [['#E4E8F1', '#FF9DA0', '#FF5F69', '#FF3347'], ['#E4E8F1', '#93C5FF', '#4FA0FF', '#2E86FF']], mois: [['#FFE4E1', '#FFC4BF', '#FF9F9B'], ['#E1ECFF', '#BBD6FF', '#94BEFF']], lueur: ['#FF3B4C', '#2F80FF'] },
+    clair: { jour: [['#475569', '#CC4A5C', '#CB1F3B', '#AD0A28'], ['#475569', '#3F78CC', '#1C5FD6', '#0B43B4']], mois: [['#C2364C', '#BF1D38', '#A60B28'], ['#2F69C9', '#1A57CC', '#0C3FA8']], lueur: ['#FF3B4C', '#2F80FF'] } };
+  function teinterEcart(e, v, mois) {
+    if (v == null) return e; const T = TON_EC[clairOn() ? 'clair' : 'sombre'], s = v < 0 ? 1 : 0, L = (mois ? T.mois : T.jour)[s], f = Math.min(1, Math.abs(v) / (mois ? 3 : 6)), p = Math.sqrt(f) * (L.length - 1), i = Math.min(L.length - 2, Math.floor(p));
+    e.style.setProperty('--e', Math.abs(v) < 0.05 ? L[0] : rgbDe(meler(octets(L[i]), octets(L[i + 1]), p - i))); e.style.setProperty('--g', T.lueur[s]); e.style.setProperty('--gf', Math.abs(v) < 0.05 ? 0 : (mois ? 0.6 + 0.4 * f : Math.max(0, f - 0.25)).toFixed(2)); return e;
+  }
   function releve() {
     const hv = etat.hiver, k = etat.mr || (etat.mr = cleDe(etat.sel.jour || hv + '-01-01')), X = MOIS3[k], hivers = C.hivers.map((x) => x.hiver), nTn = normaleJour(C, 'tn'), nTx = normaleJour(C, 'tx'), N = normalesDe(C).mois.find((x) => x.cle === k);
     const L = joursHiver(hv).filter((d) => cleDe(d) === k).map((d) => { const j = C.parDate.get(d) || {}, md = d.slice(5), a = nTn.get(md), b = nTx.get(md); return { d, tn: j.tn == null ? null : j.tn, tx: j.tx == null ? null : j.tx, na: a, nb: b, ea: j.tn == null || a == null ? null : j.tn - a, eb: j.tx == null || b == null ? null : j.tx - b, vf: j.e != null }; });
@@ -2796,7 +2811,8 @@ dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width
       { c: 'gel', l: 'Tn la plus basse', v: fmtT(bas.tn), s: 'le ' + jourMois(bas.d) }, { c: 'tx', l: 'Tx la plus haute', v: fmtT(haut.tx), s: 'le ' + jourMois(haut.d) }]);
     // Un seul tableau, du premier au dernier jour du mois
     const val = (v, ext) => { const b = teinter(h('b', { class: 'v' + (ext ? ' ext' : ''), text: v == null ? '—' : fmt(v, 1) + '°' }), v); return h('td', null, [b]); };
-    const ecart = (v) => { const e = h('span', { class: 'e', text: v == null ? '' : signe(v, 1) + '°' }); if (v != null) e.style.setProperty('--e', rgbDe(couleurEcart('lettre', v / 12))); return h('td', { class: 'ec' }, [e]); };
+    const ecart = (v) => { const e = h('span', { class: 'e', text: v == null ? '' : signe(v, 1) + '°' }); teinterEcart(e, v); return h('td', { class: 'ec' }, [e]); };
+    const ecartM = (v) => h('td', { class: 'ec' }, [teinterEcart(h('span', { class: 'e m', text: v == null ? '' : signe(v, 1) + '°' }), v, true)]);
     const ligne = (x) => { const jj = Number(x.d.slice(8)), nom = h('span', { text: dfSem.format(parseISO(x.d)).replace('.', '') }), num = h('strong', { text: String(jj) }), b = etat.ordre.length > 1 ? h('button', { type: 'button', 'aria-label': `${dateLongue(x.d)} : voir la carte de France`, title: 'Voir la carte de France ce jour-là' }, [nom, num]) : h('span', { class: 'jj' }, [nom, num]);
       if (etat.ordre.length > 1) b.addEventListener('click', () => ouvrirCarteJour(x.d)); return h('tr', { class: (x.vf ? 'vf ' : '') + (x.tx != null && x.tx < 0 ? 'sd' : '') }, [h('th', { scope: 'row' }, [b]), val(x.tn, x === bas), ecart(x.ea), val(x.tx, x === haut), ecart(x.eb)]); };
     // Le bilan du mois, dans le même tableau : moyennes, normales, puis les décomptes
@@ -2804,8 +2820,8 @@ dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width
       const nb = (l, f) => l.filter(f).length, lm = L.map((x) => (C.parDate.get(x.d) || {}).t).filter((v) => v != null), mm = lm.reduce((s, v) => s + v, 0) / lm.length, ec = (v) => (partiel ? null : v), plat = (v) => h('td', null, [h('span', { class: 'n', text: fmt(v, 1) + '°' })]), vide = () => h('td');
       const tete = (t, s) => h('th', { scope: 'row' }, [h('strong', { text: t }), h('small', { text: s })]), dep = (v) => `${signe(v, 1)}\u00a0j`, tot = L.length, nJ = Math.min(la.length, lb.length);
       const st = (cl2, l, v, u, no, e) => h('div', { class: cl2 }, [h('span', { text: l }), h('b', null, [v, h('small', { text: u })]), h('p', null, partiel ? ['mois incomplet'] : ['écart ', h('i', { text: e }), `, normale ${no}`])]);
-      const jr = (n) => '\u00a0' + pluriel(n, 'jour', 'jours'), n0 = nb(la, (x) => x.tn < 0), n1 = nb(lb, (x) => x.tx < 0), n2 = nb(lb, (x) => x.tx > 10), sm = st('neutre', 'Moyenne du mois (Tm)', fmt(mm, 1), '\u00a0°C', fmtT(N.tm), fmtEcart(mm - N.tm)); sm.querySelector('i')?.style.setProperty('--e', rgbDe(couleurEcart('lettre', (mm - N.tm) / 6)));
-      return h('tfoot', null, [h('tr', { class: 'moy' }, [tete('Moyenne', partiel ? `${nJ} jours sur ${tot}` : `${X.nom.toLowerCase()} ${anMois(hv, k)}`), val(mn), ecart(ec(mn - N.tn)), val(mx), ecart(ec(mx - N.tx))]), h('tr', { class: 'nor' }, [tete('Normale', `${C.meta.hiver_ref[0]}-${C.meta.hiver_ref[1]}`), plat(N.tn), vide(), plat(N.tx), vide()]),
+      const jr = (n) => '\u00a0' + pluriel(n, 'jour', 'jours'), n0 = nb(la, (x) => x.tn < 0), n1 = nb(lb, (x) => x.tx < 0), n2 = nb(lb, (x) => x.tx > 10), sm = st('neutre', 'Moyenne du mois (Tm)', fmt(mm, 1), '\u00a0°C', fmtT(N.tm), fmtEcart(mm - N.tm)); const im = sm.querySelector('i'); if (im) { im.className = 'm'; teinterEcart(im, mm - N.tm, true); }
+      return h('tfoot', null, [h('tr', { class: 'moy' }, [tete('Moyenne', partiel ? `${nJ} jours sur ${tot}` : `${X.nom.toLowerCase()} ${anMois(hv, k)}`), val(mn), ecartM(ec(mn - N.tn)), val(mx), ecartM(ec(mx - N.tx))]), h('tr', { class: 'nor' }, [tete('Normale', `${C.meta.hiver_ref[0]}-${C.meta.hiver_ref[1]}`), plat(N.tn), vide(), plat(N.tx), vide()]),
         h('tr', { class: 'dec' }, [h('td', { colspan: 5 }, [h('div', { class: 'bilan-m' }, [sm, st('gel', 'Jours de gel (Tn\u00a0<\u00a00\u00a0°C)', fmt(n0), jr(n0), fmt(N.gel, 1), dep(n0 - N.gel)), st('glace', 'Sans dégel (Tx\u00a0<\u00a00\u00a0°C)', fmt(n1), jr(n1), fmt(N.sans_degel, 1), dep(n1 - N.sans_degel)), st('tx', 'Plus de 10\u00a0°C (Tx\u00a0>\u00a010\u00a0°C)', fmt(n2), jr(n2), fmt(N.dix, 1), dep(n2 - N.dix))])])])]);
     };
     boite.replaceChildren(h('table', { 'aria-label': `Relevé de ${nomM(k, hv).toLowerCase()}` }, [h('thead', null, [h('tr', null, [['Jour', ''], ['Tn', 'cn'], ['Écart', 'ec'], ['Tx', 'cx'], ['Écart', 'ec']].map(([x, c]) => h('th', { scope: 'col', class: c, text: x })))]), h('tbody', null, L.map(ligne)), bilan()]));
