@@ -7,8 +7,17 @@
 <meta name="description" content="Hiver Scope : vagues de froid, anomalies mois par mois, jours de gel et fréquence des températures : le climat hivernal de plus de 50 stations françaises, en plaine et en montagne, depuis 1980-81.">
 <meta property="og:site_name" content="Hiver Scope">
 <meta property="og:title" content="Hiver Scope, le climat hivernal ville par ville">
-<meta property="og:description" content="Vagues de froid, anomalies, gel et fréquence des températures des hivers 1980-81 à 2025-26, d'après les données Météo-France.">
+<meta property="og:description" content="Normales, records, vagues de froid et évolution des hivers dans 54 stations françaises, depuis 1980-81.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://remysouverain.github.io/hiver-scope/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://remysouverain.github.io/hiver-scope/partage.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hiver Scope : la carte de France des 54 stations et les 46 hivers en rayures, du bleu au rouge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://remysouverain.github.io/hiver-scope/partage.png">
 <meta name="theme-color" content="#05080F">
 <script>try { if (localStorage.getItem('portail-theme') === 'clair') document.documentElement.dataset.theme = 'light'; } catch (e) { /* thème sombre par défaut */ }</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/exo-2@5/500.css">
@@ -1596,9 +1605,25 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
 #bouton-vue .v-c { display: none; } .compacte #bouton-vue .v-l { display: none; } .compacte #bouton-vue .v-c { display: inline; }
 @media (max-width: 720px) { .tres-long .bv-c { display: none; } .compacte .tres-long .bv-p { display: none; } .compacte .toolbar .pilules #bouton-ville.tres-long { padding-left: 11px; } .compacte #bouton-ville.tres-long .bv-n b { font-size: .9375rem; letter-spacing: -.015em; } }
 @media (min-width: 721px) { .bv-c, .bv-a, .tres-long .bv-p { display: none !important; } .toolbar .pilules #bouton-ville.tres-long { padding-left: 12px; padding-right: 10px; gap: 5px; } #bouton-ville.tres-long .bv-n b { font-size: .875rem !important; letter-spacing: -.025em; } .toolbar .pilules #bouton-ville { min-width: 188px; max-width: 250px; } } @media (min-width: 1263px) { .toolbar .pilules #bouton-ville { width: 214px; } .toolbar .pilules #bouton-ville.long b { max-width: none; } }
+
+/* =====================================================================
+   Version 38 : sur les pages intérieures, un en-tête d'une ligne, pour que les données arrivent tout de suite
+   ===================================================================== */
+.interieur header.wrap { padding-bottom: 18px; } .interieur .barre-haut { margin-bottom: 18px; } .interieur h1 { display: inline-block; margin-right: 16px; font-size: 1.9375rem; } .interieur .lede { display: inline-block; margin: 0; max-width: none; font-size: .9688rem; } .interieur .lede .lg { display: none; }
+@media (max-width: 720px) {
+  .interieur header.wrap { padding: 8px 14px 8px; } .interieur .barre-haut, .interieur .wrap.barre-haut { margin-bottom: 0; gap: 8px; } .interieur h1, .interieur .lede { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* les trois pages du site, avec leur nom, sur une ligne basse */
+  .interieur .barre-haut .site-nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.36fr) minmax(0, 1fr); gap: 6px; } .interieur .site-nav .page { flex-direction: row; justify-content: center; gap: 7px; min-height: 46px; padding: 5px 6px; border-width: 1.5px; border-radius: 14px; text-align: left; } .interieur .site-nav .page i { width: 27px; height: 27px; border-radius: 9px; } .interieur .site-nav .page svg { width: 18px; height: 18px; } .interieur .site-nav .page b { font-size: .7813rem; line-height: 1.12; letter-spacing: -.015em; }
+  .interieur .toolbar .pilules { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; order: -1; } .interieur .toolbar .pilules.deux { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } .interieur .pilules.deux :is(.bv-c, .bv-a) { display: none; } .interieur #bouton-vue .v-l { display: none; } .interieur #bouton-vue .v-c { display: inline; }
+  .interieur .toolbar-wrap:not(.compacte) .pilules #bouton-ville { min-height: 52px; padding: 5px 11px 9px 7px; gap: 9px; } .interieur .toolbar-wrap:not(.compacte) .bv-p { width: 34px; height: 34px; } .interieur .toolbar-wrap:not(.compacte) .pilules #bouton-vue:not([hidden]) { min-height: 52px; font-size: .9375rem; gap: 7px; padding-left: 10px; padding-right: 9px; } .interieur .toolbar-wrap:not(.compacte) .bv-n b { font-size: 1.0938rem; } .interieur .bv-n small { font-size: .8125rem; } .interieur .pilules.deux .tres-long .bv-p { display: none; } .interieur .pilules.deux #bouton-ville.tres-long .bv-n b { font-size: .9375rem !important; letter-spacing: -.015em; } .interieur .toolbar .pilules.deux #bouton-ville.tres-long { padding-left: 11px; }
+}
+.legend .mot, .mot { display: inline; }
+@media (max-width: 382px) { .interieur .marque { font-size: 1.1875rem; gap: 7px; } .interieur .marque svg { width: 30px; height: 30px; } .interieur .barre-haut .site-nav { gap: 5px; } .interieur .site-nav .page { gap: 5px; padding: 5px 4px; } .interieur .site-nav .page i { width: 23px; height: 23px; } .interieur .site-nav .page b { font-size: .7188rem; } .interieur .toolbar .pilules.deux { grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr); gap: 6px; } #bouton-vue:not([hidden]) { font-size: .875rem !important; gap: 6px; } }
+@media (max-width: 345px) { .interieur .marque { font-size: 1.0625rem; } .interieur .barre-haut .theme { width: 36px; height: 36px; } .interieur .site-nav .page b { font-size: .6563rem; } .interieur .site-nav .page i { width: 20px; height: 20px; } .interieur .site-nav .page svg { width: 14px; height: 14px; } #bouton-vue:not([hidden]) > svg:first-child { display: none; } }
 </style>
 </head>
 <body>
+<script>if (/^#[^/]*\/./.test(location.hash)) document.body.classList.add('interieur');</script>
 <a class="evitement" href="#main">Aller au contenu</a>
 
 <header class="wrap">
@@ -2767,11 +2792,15 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
 
   // Écarts à la normale (hiver ou mois) : barres rouges et bleues dans un cadre, LOESS et tendance en traits fins
   function dessinerEcarts(o) {
-    const T = toile(o.boite, o.hauteur, o.nom), M = marges(T, { t: 34, l: T.etroit ? 34 : 48, r: T.etroit ? 6 : 8, b: 38 }), svg = T.svg, lignes = o.lignes, tt = o.tendance, et = T.etroit, [cH, cB] = o.tons || ['chaud', 'froid'], ton = (v) => (v == null || isNaN(v) || v === 0 ? 'neutre' : v > 0 ? cH : cB), fE = o.fE || fmtEcart, fC = o.fC || ((v) => signe(v, 1) + '°');   // o.tons, fE et fC : les couleurs et l'écriture d'une autre mesure (pluie, soleil)
-    const E = echelle([0, ...(o.vals || lignes.flatMap((r) => [r.anomalie, r.loess_bas, r.loess_haut]))], { cible: et ? 6 : 7, bas: et ? 0.13 : 0.1, haut: 0.09 });
+    const T = toile(o.boite, o.hauteur, o.nom), M = marges(T, { t: 34, l: T.etroit ? (o.tons ? 43 : 34) : 48, r: T.etroit ? 6 : 8, b: 38 }), svg = T.svg, lignes = o.lignes, tt = o.tendance, et = T.etroit, [cH, cB] = o.tons || ['chaud', 'froid'], ton = (v) => (v == null || isNaN(v) || v === 0 ? 'neutre' : v > 0 ? cH : cB), fE = o.fE || fmtEcart, fC = o.fC || ((v) => signe(v, 1) + '°');   // o.tons, fE et fC : les couleurs et l'écriture d'une autre mesure (pluie, soleil)
+    // L'échelle s'arrête juste au-delà de la plus haute et de la plus basse valeur tracées. Elle garde de quoi écrire un chiffre au-dessus et au-dessous,
+    // mais ne s'étire pas pour les bords de la zone d'incertitude, qui s'arrête alors au cadre
+    const sen = (hv) => (tt && tt.pente_decennie != null && hv != null ? tt.ordonnee + (tt.pente_decennie / 10) * hv : null), tracees = [0, ...lignes.flatMap((r) => [r.anomalie, r.loess]), ...(tt ? [sen(tt.x_debut), sen(tt.x_fin)] : [])].filter((v) => v != null && !isNaN(v)), vb = Math.min(...tracees), vh = Math.max(...tracees), [ph, pb] = et ? [24, 28] : [26, 30], u = ((vh - vb) || 1) / (T.H - M.t - M.b - ph - pb);
+    const E = echelle([vb - pb * u, vh + ph * u], { cible: et ? 6 : 7, bas: 0, haut: 0 });
     const P = parHiver(T, M, lignes, o.axe || o.annee), haut = M.t - 6, bas = T.H - M.b; P.bw = Math.max(3, Math.min(30, P.bande * 0.74));
     el('rect', { x: M.l, y: haut, width: T.W - M.l - M.r, height: bas - haut, rx: et ? 9 : 14, class: 'panneau' }, T.fond);
-    const couche0 = el('g', null, svg), y = ordonnees(T, M, E, signe, o.unite || '°C d\'écart à la normale', 0), y0 = y(0), pt = (i, v) => P.x(i).toFixed(1) + ',' + y(v).toFixed(1), courbe = (I, f) => douce(I.map((i) => [P.x(i), y(f(lignes[i]))]));
+    el('rect', { x: M.l, y: haut, width: T.W - M.l - M.r, height: bas - haut, rx: et ? 9 : 14 }, el('clipPath', { id: T.u + '-cadre' }, T.defs || el('defs', null, svg)));
+    const couche0 = el('g', { 'clip-path': `url(#${T.u}-cadre)` }, svg), y = ordonnees(T, M, E, signe, o.unite || '°C d\'écart à la normale', 0), y0 = y(0), pt = (i, v) => P.x(i).toFixed(1) + ',' + y(v).toFixed(1), courbe = (I, f) => douce(I.map((i) => [P.x(i), y(f(lignes[i]))]));
     // Une zone d'incertitude : un voile discret et deux bords fins, derrière les barres
     const zone = (I, f1, f2) => { const a = courbe(I, f1), b = courbe(I, f2); el('path', { d: 'M' + a + 'L' + I.slice().reverse().map((i) => pt(i, f2(lignes[i]))).join('L') + 'Z', class: 'ec-zone' }, couche0); for (const d of [a, b]) el('path', { d: 'M' + d, class: 'ec-bord' }, couche0); };
     const segments = []; let seg = [];
@@ -2944,7 +2973,7 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
     liste.replaceChildren(...['plaine', 'montagne'].flatMap((r) => [titres[r], ...lignes.filter((l) => reliefDe(l.dataset.ville) === r)]), h('p', { class: 'rien', id: 'rien', hidden: '', text: 'Aucune station ne correspond. Essaie un département ou une région.' }));
     const filtrer = () => {
       const q = simplifier(champ.value).split(/\s+/).filter(Boolean), ok = lignes.filter((l) => {   // une recherche porte sur toutes les stations, quelle que soit la catégorie affichée
-        const v = q.length ? q.every((m) => (' ' + l.dataset.mots).includes(' ' + m)) : etat.relief === 'tout' || reliefDe(l.dataset.ville) === etat.relief; l.hidden = !v; return v; });
+        const v = q.length ? q.every((m) => (' ' + l.dataset.mots).includes(' ' + m)) : etat.choixR === 'tout' || reliefDe(l.dataset.ville) === etat.choixR; l.hidden = !v; return v; });
       const vus = new Set(ok.map((l) => reliefDe(l.dataset.ville))); for (const r in titres) titres[r].hidden = !deuxReliefs() || !vus.has(r) || (vus.size < 2 && !q.length);
       $('#rien').hidden = ok.length > 0; dlg.classList.toggle('filtre', q.length > 0); if (carteChoix) carteChoix.filtrer(ok.map((l) => l.dataset.ville)); return ok;
     };
@@ -2958,10 +2987,10 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
   }
   function ouvrirChoix() {
     const dlg = $('#choix-ville'); if (dlg.open) return;
-    dlg.showModal(); document.documentElement.classList.add('fige');
+    etat.choixR = 'tout'; dlg.showModal(); document.documentElement.classList.add('fige');
     const montrer = () => {
-      boutonsRelief('#seg-relief-choix', () => { montrer(); $('.choix-corps').scrollTop = 0; $('#liste-villes').scrollTop = 0; if (etat.vue === 'normales') comparerVilles(); else dessinerVue(); });
-      carteChoix = carteFrance($('#carte-choix'), { points: duRelief(etat.relief).map((s) => ({ cle: s })), choisir: preparerChoix.choisir,
+      boutonsRelief('#seg-relief-choix', () => { montrer(); $('.choix-corps').scrollTop = 0; $('#liste-villes').scrollTop = 0; }, 'choixR');
+      carteChoix = carteFrance($('#carte-choix'), { points: duRelief(etat.choixR).map((s) => ({ cle: s })), choisir: preparerChoix.choisir,
         survol: (s) => document.querySelectorAll('#liste-villes .ville').forEach((l) => l.classList.toggle('vise', l.dataset.ville === s)) });
       carteChoix.activer(etat.slug); preparerChoix.filtrer();
     };
@@ -2985,7 +3014,7 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
     if (!PS && EAU[etat.cv]) etat.cv = 'temp'; const p = etat.cvp, mes = EAU[etat.cv] ? etat.cv : 't', q = mes === 't' ? etat.cv : 'eau', w = mes === 'so' ? 'so' : etat.cvv[q], eauV = q === 'eau', quand = p === 'djf' ? 'hiver entier' : MOIS3[p].nom.toLowerCase(), per = `${C.meta.hiver_ref[0]}-${C.meta.hiver_ref[1]}`, L0 = duRelief(etat.relief).filter((s) => !eauV || normaleEau(s, w, p)), GR = groupes().filter((g) => L0.some((s) => reliefDe(s) === g)), deux = GR.length > 1, seul = !deuxReliefs();
     // Deuxième choix, propre à l'indicateur : Tn / Tm / Tx, gel / sans dégel, froid / douceur
     document.querySelectorAll('#seg-cv button').forEach((b) => { b.hidden = !PS && !!EAU[b.dataset.v]; b.setAttribute('aria-pressed', String(b.dataset.v === etat.cv)); }); document.querySelectorAll('#seg-cvp button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === p))); $('#seg-cvv').hidden = mes === 'so';
-    $('#intro-carte').textContent = `Les normales et les records des ${n} stations du site, sur une carte et en classement. Choisis ce que tu veux voir, puis touche une station.`;
+    $('#intro-carte').textContent = `Les ${n} stations du site, sur une carte et en classement.`;
     $('#seg-cvv').replaceChildren(...Object.entries(VUES_CV[q]).filter(([k]) => !eauV || k !== 'so').map(([k, [nom]]) => { const [x, y] = nom.split('<b>'), b = h('button', { type: 'button', 'data-v': k, 'aria-pressed': String(k === w) }, [document.createTextNode(x)]); if (y) b.appendChild(h('b', { text: y.replace('</b>', '') }));
       b.addEventListener('click', () => { if (etat.cvv[q] === k) return; etat.cvv[q] = k; delete etat.sel.cv; comparerVilles(); typo(); $(`#seg-cvv [data-v="${k}"]`).focus({ preventScroll: true }); }); return b; }));
     if (!L0.length) { essentiel('#ess-cv', 'Aucune station de cette catégorie ne mesure cette grandeur.'); for (const c of ['#legend-cv', '#rangs-cv', '#chart-cv', '#lec-cv']) $(c).replaceChildren(); $('#plus-cv').hidden = true; $('#note-cv').textContent = ''; return; }
@@ -3247,11 +3276,11 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
     for (const x of ['graphes', 'tableau', 'carte']) $('#vue-' + x).hidden = x !== v;
     $('#nav-date').hidden = $('#seg-vj').hidden = !c; $('#seg-mr').hidden = v !== 'tableau'; $('#toolbar').classList.toggle('sur-carte', c); document.querySelector('.opt[data-pour="hivers"] .nav-hiver').hidden = $('#rb-hivers').hidden = c;
     for (const id of ['#seg-vj', '#seg-ve']) document.querySelectorAll(id + ' button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === etat.vj)));
-    if (c) { $('#intro-hivers').textContent = 'Toute la France, un jour ou un mois donné. La barre du haut choisit la date et la température, et te suit quand tu descends. Tu peux aussi toucher les rayures, ou lancer la lecture.'; return vueCarte(); }
+    if (c) { $('#intro-hivers').textContent = 'Les températures mesurées dans toute la France, un jour ou un mois donné.'; return vueCarte(); }
     // La station n'a pas toujours d'aussi vieux hivers que la carte
     const l = C.hivers.map((x) => x.hiver); if (!l.includes(etat.hiver)) etat.hiver = Math.max(l[0], Math.min(l[l.length - 1], etat.hiver));
     boutonHiver('#hv-date', etat.hiver); majFleches();
-    $('#intro-hivers').textContent = v === 'graphes' ? `Un hiver ${aVille(C.meta.ville)}, jour après jour. Glisse sur les rayures du haut pour passer d'un hiver à l'autre ; touche un jour pour lire ses valeurs.` : `Un mois ${aVille(C.meta.ville)}, jour après jour, puis le bilan de l'hiver. Glisse sur les rayures du haut pour comparer le même mois d'une année à l'autre.`;
+    $('#intro-hivers').textContent = v === 'graphes' ? `Un hiver ${aVille(C.meta.ville)}, jour après jour.` : `Un mois ${aVille(C.meta.ville)}, jour après jour, puis le bilan de l'hiver.`;
     // Le ruban des années : l'écart de l'hiver, ou celui du mois affiché dans le tableau
     const k = v === 'tableau' ? etat.mr || (etat.mr = cleDe(etat.sel.jour || etat.hiver + '-01-01')) : null, ec = (x) => (k ? ecartMoisV(x, k, 't') : (C.hivers.find((r) => r.hiver === x) || {}).anomalie);
     ruban('#rb-hivers', { cle: etat.slug + (k || ''), ans: l, v: ec, borne: k ? 4.5 : 3.2, courant: etat.hiver, texte: (x) => (k ? MOIS3[k].nom.toLowerCase() + ' ' : '') + fmtEcart(ec(x)), aller: (x, g) => ouvrirHiver(x, g) });
@@ -3865,7 +3894,7 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
     essentiel('#ess-' + v, `${X ? `${X.nom} compte` : 'Un hiver compte'} *${uni(n.v, v)}* ${v === 'rr' ? 'de pluie' : 'de soleil'} en moyenne (1991-2020${partielle(n)}). Sur les 10 derniers, *${der.filter((r) => r.anomalie > 0).length}* ont été ${E.plus[2]}.` + (tard ? ` Mesuré depuis ${X ? debut.annee : `l'hiver ${debut.label}`}.` : ''));
     pastilles('#pas-' + v, [pastilleTendance(t, u, 1)]);
     $('#legend-' + v).replaceChildren(itemLegende(cle('k-carre ' + E.plus[0]), `${X ? 'Mois' : 'Hiver'} ${E.plus[1]}`), itemLegende(cle('k-carre ' + E.moins[0]), `${X ? 'Mois' : 'Hiver'} ${E.moins[1]}`), itemLegende(cle('k-ligne', 'var(--fort)'), 'Évolution de fond (LOESS)'), itemLegende(cle('k-ci'), 'Incertitude à 95 %'), itemLegende(cle('k-points', 'var(--ink-2)'), 'Tendance de Sen'));
-    $('#aide-' + v).textContent = `Même lecture que pour la température : une barre vers le haut est un ${un} ${E.plus[1]} que la normale, une barre vers le bas un ${un} ${E.moins[1]}. ${pct ? `En %, +50 veut dire moitié plus que la normale, −50 moitié moins.` : ''} Les pointillés donnent la tendance moyenne, la courbe l'évolution de fond, avec son incertitude en voile clair.`;
+    $('#aide-' + v).textContent = `Même lecture que pour la température : une barre vers le haut est un ${un} ${E.plus[1]} que la normale, une barre vers le bas un ${un} ${E.moins[1]}. ${pct ? `En %, +50 veut dire moitié plus que la normale, −50 moitié moins.` : ''} Les pointillés donnent la tendance moyenne, la courbe l'évolution de fond, avec son incertitude en voile clair, coupée au cadre quand elle en sort.`;
     const manque = D.serie.filter((r) => r.val == null).map((r) => (X ? r.annee : r.label));
     $('#note-' + v).textContent = phraseTendance(t, 'Tendance', u, 1) + (v === 'so' ? ` Ces mesures ne sont pas homogénéisées : un changement d'appareil suffit à créer une marche dans la série, donc une tendance d'ensoleillement se lit avec prudence.` : ` Ces mesures ne sont pas homogénéisées, et la pluie varie beaucoup d'une année à l'autre : une tendance ne ressort que si elle est forte.`) + (manque.length ? ` ${X ? 'Mois' : 'Hivers'} sans total complet : ${manque.join(', ')}.` : '');
     const rang = (r) => { const p = r.anomalie >= 0, k = rangDe(l.map((x) => x.val), r.val, p); return `${k === 1 ? 'le ' : ordinal(k) + ' '}${E[p ? 'plus' : 'moins'][1]} sur ${l.length}`; };
@@ -3941,7 +3970,7 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
   const affichage = (vue, val) => { for (const g in MENUS) for (const a of MENUS[g].vues) if (a.vue === vue && (val == null || a.val === val)) return a; return null; };
   // L'onglet ouvert dit quel affichage est choisi, même en bas de page ; sous le titre, tous les affichages du même onglet
   function majMenus() {
-    const [g, ici] = ouSuisJe(); document.body.dataset.groupe = g || etat.vue;
+    const [g, ici] = ouSuisJe(); document.body.dataset.groupe = g || etat.vue; document.body.classList.toggle('interieur', etat.vue !== 'accueil');
     document.querySelectorAll('.onglets [data-cible], .rubriques [data-cible]').forEach((a) => { const c = a.dataset.cible, on = c === (g || etat.vue), p = a.querySelector('small'); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); if (p && p.dataset.repos) p.textContent = on && vuesDe(c).length > 1 ? ici.court : p.dataset.repos; if (MENUS[c]) a.setAttribute('aria-label', MENUS[c].nom + (on && vuesDe(c).length > 1 ? `, affichage : ${ici.nom}` : '')); });
     const bv = $('#bouton-vue'), multi = !!g && vuesDe(g).length > 1; bv.hidden = !multi; $('#pilules').classList.toggle('deux', multi); if (multi) { bv.dataset.cibleDe = g; bv.replaceChildren(icone(ici.ic), h('b', null, [h('span', { class: 'v-l', text: ici.nom }), h('span', { class: 'v-c', text: BREF[ici.nom] || ici.nom })]), icone('M6 9.500l6 6 6-6', 'fl')); bv.setAttribute('aria-label', `Affichage : ${ici.nom}. Changer`); }
     if (ici) { $(`#h-${ici.vue} > span`).textContent = ici.titre; const pu = $(`#h-${ici.vue} .puce`); if (pu) pu.replaceChildren(icone(ici.ic)); const n = $(`#${ici.vue} .sous-onglets`), l = vuesDe(g); if (n) { n.hidden = l.length < 2; n.dataset.n = l.length; n.replaceChildren(...(l.length < 2 ? [] : l.map((a) => { const b = h('button', { type: 'button', 'aria-pressed': String(a === ici) }, [icone(a.ic), h('span', { text: a.nom })]); b.addEventListener('click', () => allerA2(a)); return b; }))); const act = n.querySelector('[aria-pressed="true"]'); if (act && n.scrollWidth > n.clientWidth) n.scrollLeft = act.offsetLeft - (n.clientWidth - act.offsetWidth) / 2; } }
@@ -4049,7 +4078,7 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
     const hv = etat.hi, duo = etat.iva === 'duo', va = duo ? 't' : etat.iva, nomV = duo ? 'Tn et Tx' : VJ[va][0], cen = centreItn(), refTxt = cen ? 'climat centré' : 'normale 1991-2020', courbe = duo ? etat.iTm : etat.iCourbe;
     boutonHiver('#itn-date', hv); $('#itn-prev').disabled = hv <= ANS[0]; $('#itn-next').disabled = hv >= ANS[ANS.length - 1];
     const bc = $('#itn-courbe'); bc.setAttribute('aria-pressed', String(courbe)); bc.lastChild.textContent = duo ? 'Ajouter la Tm' : `Courbe ${VJ[va][0]}`;
-    $('#intro-itn').textContent = `La température de la France en un seul chiffre par jour : la moyenne de ${ITN.length} stations réparties sur tout le pays.`;
+    $('#intro-itn').textContent = `Toute la France en un seul chiffre par jour, la moyenne de ${ITN.length} stations.`;
 
     // Résumé de l'hiver
     const i0 = JR.rang.get(`${hv - 1}-12-01`), dates = joursHiver(hv), n = dates.length, P = dates.map((d, i) => ({ i, d, t: D.V.t[i0 + i], tn: D.V.tn[i0 + i], tx: D.V.tx[i0 + i], nt: normItn(d, 't'), ntn: normItn(d, 'tn'), ntx: normItn(d, 'tx') }));
@@ -4176,7 +4205,7 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
     const hv = etat.hi, p = etat.ip, va = etat.iva, S = VJ[va][0], cen = centreItn(), hiver = p === 'djf', val = (x, q = p) => D.serie[va][q][x - k0], ec = (x, q = p) => ecartItn(x, q, va), nor = (x, q = p) => val(x, q) - ec(x, q);
     boutonHiver('#itn-date', hv); $('#itn-prev').disabled = hv <= k0; $('#itn-next').disabled = hv >= ANS[ANS.length - 1];
     for (const [id, v] of [['#seg-iper', p], ['#seg-itn', va]]) document.querySelectorAll(id + ' button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
-    $('#intro-itn').textContent = `La température de la France sur tout un mois, ou tout un hiver : la moyenne des ${ITN.length} stations de l'ITN, jour après jour. La barre du haut choisit l'hiver, la période et la norme.`;
+    $('#intro-itn').textContent = `Toute la France en un seul chiffre par mois ou par hiver, la moyenne de ${ITN.length} stations.`;
     const E = ANS.map((x) => ec(x)), e0 = ec(hv), quoi = hiver ? 'hivers' : `mois de ${MOIS3[p].nom.toLowerCase()}`, ref = cen ? 'au climat centré' : 'à la normale 1991-2020';
     ruban('#rb-itn', { cle: ['itn', p, va, etat.iref].join(), ans: ANS, v: (x) => ec(x), borne: hiver ? 3 : 4.5, courant: hv, texte: (x) => (hiver ? '' : MOIS3[p].nom.toLowerCase() + ' ') + ecartFin(ec(x)), aller: (x, g) => { if (x !== etat.hi) { etat.hi = x; etat.animeJusqua = 0; vueItnMois(); } if (!g) ecrireAdresse(false); } });
 
@@ -4276,7 +4305,7 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
 
   function frequenceEau(v) {
     const m = C.meta, s = etat.slug, per = etat.periode, Eo = EAU[v], ville = aVille(m.ville), QQ = per === 'djf' ? "l'hiver entier" : 'en ' + PERIODES[per], quand = per === 'djf' ? 'en hiver' : 'en ' + PERIODES[per], ici = aEau(s, v);
-    $('#intro-dist').textContent = v === 'rr' ? `À quelle fréquence pleut-il ${ville}, et combien ? Les hivers de ${C.hivers[0].label} à ${C.hivers[C.hivers.length - 1].label}, de décembre à février.` : `Combien d'heures de soleil en hiver ${ville}, et à quelle fréquence ? De décembre à février.`;
+    $('#intro-dist').textContent = v === 'rr' ? `À quelle fréquence pleut-il ${ville}, et combien en tombe-t-il ?` : `Combien de jours gris et de beaux jours en hiver ${ville} ?`;
     for (const id of ['#tiles-feau', '#legend-feau', '#lec-feau', '#chart-feau', '#card-fpct']) $(id).hidden = !ici; $('#card-feau .aide').hidden = !ici;
     if (!ici) { $('#h-feau').textContent = Eo.nom; return essentiel('#ess-feau', v === 'so' ? `La station ${deVille(m.ville)} ne mesure pas l'ensoleillement. ${deEau('so').length} des ${etat.ordre.length} stations le font : change de station avec le bouton du haut.` : `La pluie n'est pas disponible à la station ${deVille(m.ville)}.`); }
     const parJour = !!serieJour(s, v) && nbHivers(joursEau(s, v, per)) >= 5, jour = parJour && etat.fe === 'jour'; $('#seg-fech').hidden = !parJour; $('#seg-fech [data-v="total"]').textContent = per === 'djf' ? 'Par hiver' : 'Par mois'; document.querySelectorAll('#seg-fech button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.v === 'jour') === jour)));
@@ -4673,7 +4702,7 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
         if (k === 'itn' && S.id === 'itn' && zone !== S) continue; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n, r = null;
         while ((n = w.nextNode())) { if (n.parentElement.closest('.mot, button, a')) continue; r = re.exec(n.data); if (r) break; }
         if (!r || dans(k)) continue;
-        const deb = r.index + (/^la normale/i.test(r[0]) ? 3 : 0), long = /^normale 1991/i.test(r[0]) ? 7 : r[0].length - (deb - r.index), b = h('button', { type: 'button', class: 'mot', 'data-mot': k, 'aria-label': `${n.data.substr(deb, long)} : voir la définition` }), suite = n.splitText(deb); suite.splitText(long); b.textContent = suite.data; const item = n.parentElement; suite.replaceWith(b);
+        const deb = r.index + (/^la normale/i.test(r[0]) ? 3 : 0), long = /^normale 1991/i.test(r[0]) ? 7 : r[0].length - (deb - r.index), b = h('span', { role: 'button', tabindex: '0', class: 'mot', 'data-mot': k, 'aria-label': `${n.data.substr(deb, long)} : voir la définition` }), suite = n.splitText(deb); suite.splitText(long); b.textContent = suite.data; const item = n.parentElement; suite.replaceWith(b);
         if (item.closest('.legend') && getComputedStyle(item).display.includes('flex')) { const x = h('span', { class: 'txl' }); item.insertBefore(x, n); let q = n; while (q) { const s2 = q.nextSibling; x.appendChild(q); q = s2; } }
       }
     });
@@ -4687,6 +4716,7 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
       D.replaceChildren(h('strong', { text: nom }), h('p', { text: insec(t) }), lien); D.setAttribute('aria-label', nom); D.hidden = false; par = b; b.setAttribute('aria-expanded', 'true'); y0 = scrollY;
       const q = b.getBoundingClientRect(), l = D.offsetWidth, hh = D.offsetHeight; D.style.left = Math.max(10, Math.min(innerWidth - l - 10, q.left + q.width / 2 - l / 2)) + 'px'; D.style.top = (q.bottom + 10 + hh > innerHeight - 8 ? Math.max(8, q.top - hh - 10) : q.bottom + 10) + 'px';
     });
+    document.addEventListener('keydown', (ev) => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList && ev.target.classList.contains('mot')) { ev.preventDefault(); ev.target.click(); } });
     addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !D.hidden) { const b = par; fermer(); if (b) b.focus({ preventScroll: true }); } });
     addEventListener('scroll', () => { if (!D.hidden && Math.abs(scrollY - y0) > 30) fermer(); }, { passive: true }); addEventListener('resize', fermer); addEventListener('popstate', fermer);
   }
@@ -4700,7 +4730,7 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
   const PERIODES = { djf: "l'hiver", dec: 'décembre', jan: 'janvier', fev: 'février' };
   const VUES = ['accueil', 'normales', 'hivers', 'tendances', 'frequence', 'gel', 'vagues', 'itn', 'methode'];
   // sel : la sélection de chaque graphique, indépendante des autres
-  const etat = { slug: null, vue: 'accueil', sel: {}, metrique: 'jours_vdf', bul: (() => { try { return localStorage.getItem('portail-vagues') === '3d' ? '3d' : '2d'; } catch (e) { return '2d'; } })(), gel: 'n_gel', norm: 'temp', ref: 'fixe', tper: 'djf', fiche: 'norm', cadre: { norm: 'djf', rec: 'djf', risque: 'djf' }, risq: 'tout', compF: '', cv: 'temp', cvp: 'djf', cvv: { temp: 'tm', gel: 'gel', records: 'froid', eau: 'rr' }, relief: 'plaine', va: 't', vj: 't', vi: 'jour', ip: 'djf', imL: true, vf: 't', fe: 'jour', vg: 'tout', vh: 'graphes', hTm: false, vt: 'stats', mes: 't', ta: 't', up: 'pct', mr: null, cj: 'jour', rc: 'tout', iva: 't', iref: 'fixe', iCourbe: true, iTm: false, hi: null, hiver: null, tri: { cle: 'severite', sens: -1 },
+  const etat = { slug: null, vue: 'accueil', choixR: 'tout', sel: {}, metrique: 'jours_vdf', bul: (() => { try { return localStorage.getItem('portail-vagues') === '3d' ? '3d' : '2d'; } catch (e) { return '2d'; } })(), gel: 'n_gel', norm: 'temp', ref: 'fixe', tper: 'djf', fiche: 'norm', cadre: { norm: 'djf', rec: 'djf', risque: 'djf' }, risq: 'tout', compF: '', cv: 'temp', cvp: 'djf', cvv: { temp: 'tm', gel: 'gel', records: 'froid', eau: 'rr' }, relief: 'plaine', va: 't', vj: 't', vi: 'jour', ip: 'djf', imL: true, vf: 't', fe: 'jour', vg: 'tout', vh: 'graphes', hTm: false, vt: 'stats', mes: 't', ta: 't', up: 'pct', mr: null, cj: 'jour', rc: 'tout', iva: 't', iref: 'fixe', iCourbe: true, iTm: false, hi: null, hiver: null, tri: { cle: 'severite', sens: -1 },
     ordre: [], periode: 'djf', dist: 'densite', comp: '', compV: null, compH: null, pct: 'periode', epTous: false };
   const villes = {};
   let C = null;
@@ -4967,7 +4997,7 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
     const m = C.meta, N = normalesDe(C), H = N.hiver, per = `${m.hiver_ref[0]}-${m.hiver_ref[1]}`, K = recordsDe(C), depuis = labelHiver(m.hiver_analyse[0]);
     const refs = C.hivers.filter((x) => x.hiver >= m.hiver_ref[0] && x.hiver <= m.hiver_ref[1]);
     const plusieurs = etat.ordre.length > 1; for (const id of ['#tete-carte', '#card-cv', '#seg-sec [data-v="carte"]']) $(id).hidden = !plusieurs;
-    $('#intro-norm').textContent = `Ce qui est habituel en hiver ${aVille(m.ville)} (moyennes ${per}), puis les records depuis l'hiver ${depuis}${plusieurs ? ', et la carte de toute la France' : ''}. La barre du haut mène à chaque partie.`;
+    $('#intro-norm').textContent = `Ce qui est habituel en hiver ${aVille(m.ville)}, et les extrêmes depuis ${depuis}.`;
     poserTuiles('#tiles-norm', [
       { c: 'gel', l: 'Tn, minimale', v: fmtT(H.tn), s: "moyenne de l'hiver" }, { c: 'neutre', l: 'Tm, moyenne', v: fmtT(H.tm), s: "moyenne de l'hiver" }, { c: 'tx', l: 'Tx, maximale', v: fmtT(H.tx), s: "moyenne de l'hiver" },
       { c: 'gel', l: 'Jours de gel', v: fmt(H.gel, 1), s: 'par hiver' }, { c: 'gel', l: 'Sans dégel', v: fmt(H.sans_degel, 1), s: 'jours par hiver' }, { c: 'vdf', l: 'Vague de froid', v: fmt(moyenne(refs, 'jours_vdf'), 1), s: 'jours par hiver' }, ...['rr', 'so'].filter((v) => normaleEau(etat.slug, v, 'djf')).map((v) => ({ c: v, l: v === 'rr' ? 'Pluie' : 'Soleil', v: uni(normaleEau(etat.slug, v, 'djf').v, v), s: 'par hiver' }))]);
@@ -5063,7 +5093,7 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
     const cartes = etat.vt === 'cartes' && etat.ordre.length > 1, mes = PS ? etat.mes : 't', autre = mes !== 't'; if (!cartes) etat.vt = 'stats'; else etat.barres = null;
     $('#vue-stats').hidden = cartes; $('#vue-cartes').hidden = !cartes; $('#nav-ec').hidden = $('#rb-ec').hidden = !cartes; $('#seg-ref').hidden = autre; $('#seg-ta').hidden = autre || cartes; $('#toolbar').classList.toggle('ec-carte', cartes);
     $('#bloc-ref').hidden = autre; climatCentre();
-    if (autre) $('#intro-anom').textContent = `${EAU[mes].nom} ${cartes ? 'de chaque station' : aVille(C.meta.ville)}, en écart à la normale 1991-2020. La barre du haut choisit la mesure, puis l'hiver entier ou un mois.`;
+    if (autre) $('#intro-anom').textContent = `${EAU[mes].nom} ${cartes ? 'de chaque station' : aVille(C.meta.ville)}, en écart à la normale 1991-2020.`;
     if (cartes) return carteEcarts();
     $('#card-anom').hidden = autre; for (const v of ['rr', 'so']) $('#card-' + v).hidden = v !== mes;
     if (autre) { tuilesEvolution(mes); dessinerEau(mes); etat.barres = null; } else { tuilesTemp(); dessinerAnomalies(); } dessinerTendances();
@@ -5073,7 +5103,7 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
     const mois = (nom) => (/^[aeiouy]/i.test(nom) ? "d'" : 'de ') + nom.toLowerCase(), r10 = (p) => signe(10 * rythmeDe(C, p, va).an, 2) + '\u00a0°C', quoi = X ? `des mois ${mois(X.nom)}` : 'des hivers', cas = X ? `${X.nom.toLowerCase()} ${der.annee}` : `l'hiver ${der.label}`;
     $('#intro-anom').textContent = centre()
       ? `Chaque hiver est comparé au climat de son époque : la normale suit le réchauffement, année après année. Rouge, c'était plus doux que ce climat ; bleu, plus froid.`
-      : `L'écart à la normale ${ref} : rouge, c'était plus doux ; bleu, plus froid. La barre du haut choisit la mesure, puis l'hiver entier ou un mois.`;
+      : `L'écart à la normale ${ref} : rouge, c'était plus doux ; bleu, plus froid.`;
     $('#aide-ref').replaceChildren(
       h('p', { text: `La normale ${ref} décrit le climat de son milieu, ${milieuTxt()}. Le climat centré la déplace jusqu'à chaque année, comme une fenêtre de 30 ans qui glisserait avec elle, au rythme du réchauffement ${quoi} ${aVille(m.ville)}${enV ? enV.slice(0, -1) : ''} : ${r10(per)} par décennie.` }),
       h('p', { text: `Chaque période a son propre rythme, constant de ${labelHiver(R.tendance.x_debut)} à ${labelHiver(R.tendance.x_fin)} : ${r10('djf')} par décennie pour l'hiver entier, ${r10('dec')} en décembre, ${r10('jan')} en janvier et ${r10('fev')} en février.` }),
@@ -5105,12 +5135,12 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
     pastilles('#pas-anom', [centre() ? pastilleRetrait(per, va) : pastilleTendance(ta, '\u00a0°C', 2)]);
     $('#legend-anom').replaceChildren(...legendeEcarts(X ? 'Mois' : 'Hiver'));
     const inc = serie.filter((x) => !x.complet).map((x) => X ? x.annee : x.label), un = X ? 'mois' : 'hiver';
-    $('#aide-anom').textContent = centre() ? `Une barre rouge est un ${un} plus doux que le climat de son époque, une barre bleue un ${un} plus froid. La zone claire est l'incertitude sur ce climat : elle s'élargit quand on s'éloigne de ${milieuTxt()}. Quand une barre n'en sort pas, on ne peut pas affirmer que le ${un} était plus doux ou plus froid que le climat de son époque.`.replace('le hiver', "l'hiver")
-      : `Une barre rouge qui monte est un ${un} plus doux que la normale, une barre bleue qui descend un ${un} plus froid. Plus l'écart est fort, plus la couleur est vive. Les pointillés donnent la tendance moyenne. La courbe LOESS suit l'évolution de fond, avec son incertitude autour, en voile clair. Elle est pâle aux deux bouts : elle n'y a des données que d'un côté, donc le dernier point ne dit pas où va le climat.`;
+    $('#aide-anom').textContent = centre() ? `Une barre rouge est un ${un} plus doux que le climat de son époque, une barre bleue un ${un} plus froid. La zone claire est l'incertitude sur ce climat : elle s'élargit quand on s'éloigne de ${milieuTxt()}, et elle est coupée au cadre quand elle en sort. Quand une barre n'en sort pas, on ne peut pas affirmer que le ${un} était plus doux ou plus froid que le climat de son époque.`.replace('le hiver', "l'hiver")
+      : `Une barre rouge qui monte est un ${un} plus doux que la normale, une barre bleue qui descend un ${un} plus froid. Plus l'écart est fort, plus la couleur est vive. Les pointillés donnent la tendance moyenne. La courbe LOESS suit l'évolution de fond, avec son incertitude autour, en voile clair, coupée au cadre quand elle en sort. Elle est pâle aux deux bouts : elle n'y a des données que d'un côté, donc le dernier point ne dit pas où va le climat.`;
     $('#note-anom').textContent = phraseTendance(ta, 'Tendance', '\u00a0°C', 2) + (inc.length ? ` ${X ? 'Mois' : 'Hivers'} incomplets, en pâle et exclus du calcul : ${inc.join(', ')}.` : '');
     const nMois = (r, k) => { const x = serieTemp(C, k, va).serie.find((q) => q.hiver === r.hiver); return { v: x ? fmtEcart(x.anomalie) : '—', l: MOIS3[k].nom, c: x ? teinte(x.anomalie) : null }; };
     const surSen = (r) => ({ v: ta && ta.pente_decennie != null ? fmtEcart(ta.ordonnee + ta.pente_decennie / 10 * r.hiver) : '—', l: 'Tendance de Sen', c: 'var(--ink-2)' });
-    etat.barres = dessinerEcarts({ cle: 'anom', boite: $('#chart-anom'), hauteur: [500, 350], nom: $('#h-anom').textContent, lignes: D.lignes, vals: D.vals, tendance: centre() ? null : ta, unite: centre() ? '°C d\'écart au climat centré' : null,
+    etat.barres = dessinerEcarts({ cle: 'anom', boite: $('#chart-anom'), hauteur: [500, 350], nom: $('#h-anom').textContent, lignes: D.lignes, tendance: centre() ? null : ta, unite: centre() ? '°C d\'écart au climat centré' : null,
       axe: (r) => (X ? r.annee : r.hiver), court: X && MOIS3[per].court, noms: X ? ['Année précédente', 'Année suivante'] : null,
       lire: (r) => {
         const base = centre() ? vCentre(r, nrm, per, va) : [{ v: fmtEcart(r.anomalie), l: 'Écart à la normale', c: teinte(r.anomalie) }, { v: fmtT(r.t_moy), l: 'Moyenne' }, surSen(r)];
@@ -5160,7 +5190,7 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
   function dessinerGel() {
     const m = C.meta, T = m.tendances || {}, k = etat.gel, gel = k === 'n_gel', ref = gel ? m.normale_gel : m.normale_sans_degel, nom = gel ? 'jours de gel' : 'jours sans dégel';
     const der = C.hivers.filter((x) => x.complet_gel).slice(-10);
-    $('#intro-gel').textContent = `Combien de fois gèle-t-il en hiver ${aVille(m.ville)}, et jusqu'où descend le froid ? La Tn est la température la plus basse du jour, la Tx la plus haute.`;
+    $('#intro-gel').textContent = `Combien de fois gèle-t-il en hiver ${aVille(m.ville)}, et jusqu'où descend le froid ?`;
     $('#titre-gel').textContent = gel ? 'Jours de gel par hiver' : 'Jours sans dégel par hiver';
     essentiel('#ess-gel', `*${fmt(moyenne(der, k), 1)} ${nom}* par hiver sur les ${der.length} derniers, pour une normale de *${fmt(ref, 1)}*.`);
     pastilles('#pas-gel', [pastilleTendance(T[k], '\u00a0j', 1)]);
@@ -5201,8 +5231,8 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
   const legendePic = (m) => aPic(m) ? [itemLegende(cle('k-points', 'var(--vdf-vif)'), `Pic P${m.percentile_pic} (${fmtJ(m.seuil_pic)})`)] : [];
   function tuiles() {
     const m = C.meta, ep = C.episodes, n = C.hivers.length, avec = C.hivers.filter((x) => x.n_episodes > 0).length, tot = ep.reduce((s, e) => s + e.duree, 0);
-    $('#intro-vdf').textContent = `Au moins ${m.duree_min} jours de suite sous ${fmtJ(m.seuil)} (P${m.percentile} des hivers ${m.hiver_ref[0]}-${m.hiver_ref[1]})` +
-      (aPic(m) ? `, dont au moins ${m.pic_min} jour de pic sous ${fmtJ(m.seuil_pic)} (P${m.percentile_pic}).` : '.') + ` Une définition propre à Hiver Scope, calée sur le climat de ${m.ville}.`;
+    $('#intro-vdf').textContent = `Au moins ${m.duree_min} jours de suite sous ${fmtJ(m.seuil)} (P${m.percentile})` +
+      (aPic(m) ? `, dont au moins ${m.pic_min} sous ${fmtJ(m.seuil_pic)} (P${m.percentile_pic})` : '') + `. Des seuils propres au site, calés sur ${m.ville.replace(/^Le /, 'le ')}.`;
     const long = ep.length ? ep.reduce((a, b) => (b.duree > a.duree || (b.duree === a.duree && b.severite > a.severite) ? b : a)) : null, froid = ep.length ? ep.reduce((a, b) => (b.t_min < a.t_min ? b : a)) : null;
     poserTuiles('#tiles', [{ c: 'vdf', l: 'Vagues de froid', v: fmt(ep.length), s: 'depuis ' + C.hivers[0].label }, { c: 'vdf', l: 'Hivers avec une vague', v: `${avec} sur ${n}`, s: `${fmt(100 * avec / n)}\u00a0% des hivers ; ${fmt(tot / n, 1)} jours par hiver en moyenne` },
       { c: 'vdf', l: 'La plus longue', v: long ? long.duree + ' jours' : '—', s: long ? plage(long.debut, long.fin) : '' }, { c: 'vdf', l: 'Jour le plus froid', v: froid ? fmtJ(froid.t_min) : '—', s: froid ? dateCourte(froid.date_t_min) : '' }]);
@@ -5464,7 +5494,7 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
     choixComparaison();
     const m = C.meta, per = etat.periode, vue = etat.dist, tri = valeurs(C, per), nrm = normaleDe(C, per), p = (q) => quantile(tri, q / 100), quand = PERIODES[per], deQuand = per === 'djf' ? "d'hiver" : 'de ' + quand;
     const X = VAR[etat.va], moy = etat.va === 't', sous0 = 100 * rang(tri, 0) / tri.length;
-    $('#intro-dist').textContent = `Quelles températures fait-il ${aVille(m.ville)}, de décembre à février, et est-ce que ça change ? Tous les jours de ${C.hivers[0].label} à ${C.hivers[C.hivers.length - 1].label}. La Tm est la référence ; la Tn et la Tx montrent les minimales et les maximales de chaque jour.`;
+    $('#intro-dist').textContent = `Quelles températures fait-il ${aVille(m.ville)}, en hiver, et est-ce que ça change ?`;
     const QQ = per === 'djf' ? "l'hiver" : quand;
     $('#titre-dist').textContent = { percentiles: 'Courbe des percentiles', densite: 'Fréquence de chaque température', evolution: 'Évolution des percentiles' }[vue] + ` (${X.s}), ` + QQ;
     pastilles('#pas-dist', []);
