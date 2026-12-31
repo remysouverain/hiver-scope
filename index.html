@@ -1496,6 +1496,106 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
 @media (max-width: 720px) { .cm.rq .cm-v { font-size: 1.75rem; } .cm.rq .rq-2 { font-size: 1.5rem; gap: 6px; } .rq-s { font-size: .8438rem; } .cm.rq .cm-n { gap: 7px; } #seg-risque { width: 100%; } #seg-risque button { flex: 1; } }
 #tab-vgt td .k-mois, #tab-vgt td button { vertical-align: middle; }
 @media (max-width: 720px) { #tab-vgt td .k-mois { margin-right: 7px; } #tab-vgt td button { max-width: calc(100% - 20px); } }
+
+/* =====================================================================
+   Version 37 : un accueil « En bref », cinq onglets rangés par question, une couleur par onglet, les mots expliqués sur place
+   ===================================================================== */
+:root { --nav-accueil: #E6EDF7; --nav-froid: #6FD3EA; --nav-france: #7CCB97; --filet-accueil: #FFFFFF; --filet-froid: #22A8FF; --filet-france: #2FA35C; } :root[data-theme="light"] { --nav-accueil: #2B3A52; --nav-froid: #0B6FA3; --nav-france: #117733; --filet-accueil: #2B3A52; --filet-froid: #0B6FA3; --filet-france: #117733; }
+[data-cible="accueil"], [data-cible-de="accueil"] { --o: var(--nav-accueil); --fi: var(--filet-accueil); } [data-cible="froid"], [data-cible-de="froid"] { --o: var(--nav-froid); --fi: var(--filet-froid); } [data-cible="france"], [data-cible-de="france"] { --o: var(--nav-france); --fi: var(--filet-france); }
+/* Tout un onglet porte la même couleur, quel que soit l'affichage ouvert */
+body[data-groupe="normales"] :is(main, .options, dialog) { --nav-frequence: var(--nav-normales); }
+body[data-groupe="froid"] :is(main, .options, dialog) { --nav-vagues: var(--nav-froid); --nav-gel: var(--nav-froid); }
+body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-france); --nav-hivers: var(--nav-france); --nav-tendances: var(--nav-france); --nav-normales: var(--nav-france); }
+#h-gel { --o: var(--nav-gel); }
+.rubriques a span { white-space: nowrap; } .legend .txl { display: inline; gap: 0; white-space: inherit; }
+
+/* ---- Le nom de la station, dans le titre, ouvre le choix de la station ---- */
+.titre-ville { display: inline; text-align: left; margin: -.06em -.14em; padding: .06em .14em; border: 0; border-radius: .28em; background: none; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; transition: background .14s; } .titre-ville:hover { background: color-mix(in srgb, var(--fort) 9%, transparent); } .titre-ville .fl { display: inline-block; vertical-align: .02em; width: .52em; height: .52em; margin-left: .16em; color: var(--ink-2); stroke-width: 2.8; } h1:has(.titre-ville) { line-height: 1.16; }
+
+/* ---- Sous le titre : tous les affichages de l'onglet, à portée de doigt ---- */
+.sous-onglets { display: flex; flex-wrap: wrap; gap: 9px; margin: 18px 0 2px; } .rubrique-head:has(.sous-onglets:not([hidden])) .rubrique-intro { margin-top: 10px; }
+.sous-onglets button { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 16px 8px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--ink-2); font: 600 1rem/1.15 var(--titre); white-space: nowrap; cursor: pointer; transition: color .14s, border-color .14s, background .14s; }
+.sous-onglets svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--og); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } .sous-onglets button:hover { color: var(--fort); border-color: color-mix(in srgb, var(--og) 60%, transparent); }
+.sous-onglets button[aria-pressed="true"] { color: var(--nav-texte); border-color: var(--og); background: var(--og); font-weight: 700; box-shadow: 0 0 calc(22px * var(--lueur)) -6px var(--og); } .sous-onglets button[aria-pressed="true"] svg { stroke: var(--nav-texte); }
+.sous-onglets { --og: var(--nav-normales); } body[data-groupe="hivers"] .sous-onglets { --og: var(--nav-hivers); } body[data-groupe="froid"] .sous-onglets { --og: var(--nav-froid); } body[data-groupe="france"] .sous-onglets { --og: var(--nav-france); }
+
+/* ---- L'accueil : six cartes, une question chacune ---- */
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; } .a-norm { grid-column: span 5; } .a-evo { grid-column: span 7; } .a-der, .a-vdf, .a-fr { grid-column: span 4; } .a-rec { grid-column: 1 / -1; } .bento:not(:has(.a-fr)) :is(.a-der, .a-vdf) { grid-column: span 6; }
+.ac { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 22px 24px 18px; border-radius: 22px; overflow: hidden; color: var(--ink); text-decoration: none; background: radial-gradient(130% 90% at 0 0, color-mix(in srgb, var(--o) 15%, transparent), transparent 62%), var(--surface); box-shadow: var(--ombre); transition: transform .18s, box-shadow .18s; } .entree .ac { animation: ac-monte .5s cubic-bezier(.2, .8, .3, 1) backwards; }
+.ac::before { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 2px; border-radius: 0 0 2px 2px; background: linear-gradient(90deg, var(--o), transparent); box-shadow: 0 0 calc(16px * var(--lueur)) var(--o); }
+.entree .ac:nth-child(2) { animation-delay: .05s; } .entree .ac:nth-child(3) { animation-delay: .1s; } .entree .ac:nth-child(4) { animation-delay: .15s; } .entree .ac:nth-child(5) { animation-delay: .2s; } .entree .ac:nth-child(6) { animation-delay: .25s; } @keyframes ac-monte { from { opacity: 0; transform: translateY(14px); } } @media (prefers-reduced-motion: reduce) { .entree .ac { animation: none; } .ac { transition: none; } }
+@media (hover: hover) { .ac:hover { transform: translateY(-3px); box-shadow: 0 22px 44px -22px var(--o), var(--ombre); } .ac:hover .ac-l { color: var(--fort); } .ac:hover .fl2 { transform: translateX(4px); } }
+.ac-q { display: flex; align-items: center; gap: 12px; font: 650 1.125rem/1.25 var(--titre); color: color-mix(in oklab, var(--o) 78%, var(--nav-clair)); } .ac-q i { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: color-mix(in srgb, var(--o) 18%, transparent); } .ac-q svg { width: 22px; height: 22px; fill: none; stroke: var(--o); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ac-r { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 16px; } .ac-v { font: 750 2.75rem/1 var(--titre); letter-spacing: -.025em; color: var(--fort); white-space: nowrap; } .ac-v.chaud { color: color-mix(in oklab, var(--chaud) 72%, var(--nav-clair)); } .ac-v.froid { color: color-mix(in oklab, var(--froid) 66%, var(--nav-clair)); } .ac-u { font-size: 1.0625rem; line-height: 1.35; color: var(--ink-2); }
+.ac-t { display: block; margin-top: 10px; font-size: 1.0625rem; line-height: 1.45; color: var(--ink); text-wrap: pretty; }
+.ac-l { display: inline-flex; align-items: center; gap: 7px; margin-top: auto; padding-top: 18px; font: 650 1rem/1.2 var(--titre); color: color-mix(in oklab, var(--o) 78%, var(--nav-clair)); transition: color .14s; } .fl2 { flex: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .16s; }
+/* un hiver normal */
+.ac-fs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; margin-top: 22px; } .ac-f { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: center; } .ac-f svg { grid-row: span 2; width: 26px; height: 26px; fill: none; stroke: var(--t); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 calc(5px * var(--lueur)) var(--t)); } .ac-f b { font: 700 1.1875rem/1.15 var(--titre); color: var(--fort); white-space: nowrap; } .ac-f small { font-size: .9375rem; line-height: 1.25; color: var(--ink-2); } .ac-f.rr { --t: var(--rr); } .ac-f.so { --t: var(--so); }
+/* ce qui change */
+.ac-g { display: block; margin-top: 18px; } .ac-g.barres svg { display: block; width: 100%; height: 118px; overflow: visible; } .ab.chaud { fill: var(--chaud); } .ab.froid { fill: var(--froid); } .ab.neutre { fill: var(--neutre); } .ac-g.barres svg { filter: drop-shadow(0 0 calc(7px * var(--lueur)) color-mix(in srgb, var(--fort) 20%, transparent)); }
+.ac-ans { position: relative; display: block; height: 20px; margin-top: 8px; } .ac-ans small { position: absolute; top: 0; transform: translateX(-50%); font-size: .875rem; line-height: 1.2; color: var(--ink-2); font-variant-numeric: tabular-nums; } .ac-ans .g { left: 0 !important; transform: none; } .ac-ans .d { left: auto !important; right: 0; transform: none; }
+/* le dernier hiver */
+.ac-ms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 20px; } .ac-ms > span { min-width: 0; } .ac-ms small { display: block; font-size: .9375rem; color: var(--ink-2); } .ac-ms b { display: block; margin: 5px 0 0; font: 700 1.375rem/1 var(--titre); color: color-mix(in oklab, var(--t) 66%, var(--nav-clair)); }
+.ac-g.jours { margin-top: 14px; } .a-der .ac-c { height: 118px; } .a-der .ac-c svg { filter: drop-shadow(0 0 calc(6px * var(--lueur)) color-mix(in srgb, var(--fort) 18%, transparent)); }
+.a-norm .ac-c { height: 96px; margin-right: 38px; } .nb { fill: color-mix(in srgb, var(--o) 13%, transparent); } .nl { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } .nl.tx { stroke: var(--tx); } .nl.tn { stroke: var(--gel-2); } .nl.t { stroke: var(--fort); stroke-width: 3; } .a-norm .ac-c svg { filter: drop-shadow(0 0 calc(6px * var(--lueur)) color-mix(in srgb, var(--tx) 40%, transparent)); }
+.nz { position: absolute; left: calc(100% + 9px); transform: translateY(-50%); font: 650 .875rem/1 var(--titre); } .nz.tx { color: color-mix(in oklab, var(--tx) 74%, var(--nav-clair)); } .nz.tn { color: color-mix(in oklab, var(--gel-2) 80%, var(--nav-clair)); } .ac-mo.sobre { margin-right: 38px; } .ac-mo.sobre small::before { display: none !important; }
+/* le risque */
+.ac-c { position: relative; display: block; height: 92px; } .ac-c svg { display: block; width: 100%; height: 100%; overflow: visible; } .ac-c .ar { fill-opacity: .2; } .ac-c .al { fill: none; stroke-width: 3.4; stroke-linejoin: round; stroke-linecap: round; } .ac-g.risque svg { filter: drop-shadow(0 0 calc(7px * var(--lueur)) color-mix(in srgb, var(--mois-jan) 70%, transparent)); } .ac-pt { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #FFFFFF; border: 3.5px solid var(--c); box-shadow: 0 0 calc(14px * var(--lueur)) 1px var(--c); }
+.ac-mo { display: grid; grid-template-columns: 31fr 31fr 28fr; margin-top: 9px; } .ac-mo small { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: .9063rem; color: var(--ink-2); } .ac-mo small::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+/* la France */
+.ac-fr { width: 100%; max-width: 250px; height: auto; margin: 8px auto -4px; } .a-fr .ac-v { font-size: 2.375rem; } .ac-fr .terre { fill: color-mix(in srgb, var(--fort) 6%, transparent); stroke: color-mix(in srgb, var(--o) 45%, transparent); stroke-width: 2.5; } .ac-fr .ha { filter: blur(9px); opacity: calc(.55 * var(--lueur)); } .ac-fr .moi { stroke: var(--fort); stroke-width: 6; }
+/* les records */
+.ac-rec { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 34px; margin-top: 12px; } .ac-x b { display: block; margin: 5px 0; font: 750 2.375rem/1 var(--titre); letter-spacing: -.02em; white-space: nowrap; color: color-mix(in oklab, var(--t) 68%, var(--nav-clair)); } .ac-x small { display: block; font-size: 1rem; line-height: 1.3; color: var(--ink-2); white-space: nowrap; } .ac-x.chaud { text-align: right; }
+.ac-th { position: relative; display: block; height: 84px; margin: 0 8px; } .ac-th > * { position: absolute; } .ac-th .fd { left: 0; right: 0; top: 34px; height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--fort) 7%, transparent); } .ac-th .tb { top: 34px; height: 14px; border-radius: 7px; background: linear-gradient(90deg, #7A3DFF, #2F7BFF calc(var(--z) * .55), #7FE3FF var(--z), #FFE27A calc(var(--z) + 14%), #FF7A3C 82%, #FF2E51); box-shadow: 0 0 calc(22px * var(--lueur)) -3px #5AB4FF; } .ac-th .nn { top: 27px; height: 28px; border-radius: 9px; border: 2.5px solid var(--fort); background: color-mix(in srgb, var(--fort) 14%, transparent); }
+.ac-th em { top: 2px; transform: translateX(-50%); font: 650 .9375rem/1.2 var(--titre); color: var(--fort); } .ac-th small { top: 63px; transform: translateX(-50%); font-size: .875rem; line-height: 1.2; color: var(--ink-2); font-variant-numeric: tabular-nums; } .ac-th .z { color: var(--fort); font-weight: 700; }
+.acc-note { margin: 22px 6px 14px; max-width: 92ch; } .acc-mots dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 34px; margin: 6px 0 4px; } .acc-mots dl > div { padding: 12px 0; border-top: 1px solid var(--border); } .acc-mots dt { font: 700 1.0625rem/1.25 var(--titre); color: var(--fort); } .acc-mots dd { margin: 4px 0 0; font-size: 1rem; line-height: 1.45; color: var(--ink-2); }
+
+/* ---- Un mot technique : souligné en pointillé, sa définition au toucher ---- */
+.mot { display: inline; margin: 0; padding: 0; border: 0; border-radius: 3px; background: none; font: inherit; letter-spacing: inherit; color: inherit; cursor: help; text-align: inherit; text-decoration: underline dotted color-mix(in srgb, currentColor 62%, transparent); text-decoration-thickness: 1.6px; text-underline-offset: .22em; } .mot:hover, .mot[aria-expanded="true"] { color: var(--fort); text-decoration-color: currentColor; }
+.def-mot { position: fixed; z-index: 60; width: min(340px, calc(100vw - 20px)); padding: 15px 18px 14px; border: 1px solid var(--border-2); border-radius: 16px; background: var(--surface-2); box-shadow: 0 22px 60px rgba(0, 0, 0, .55); animation: menu-rub .14s ease-out; } .def-mot strong { font: 700 1.125rem/1.2 var(--titre); color: var(--fort); } .def-mot p { margin: 6px 0 9px; font-size: 1rem; line-height: 1.5; color: var(--ink); } .def-mot a { font-size: .9375rem; }
+
+@media (min-width: 721px) { .ac-g.barres svg { height: 186px; } .a-der .ac-c { height: 164px; } .a-vdf .ac-c { height: 128px; } }
+@media (max-width: 1080px) and (min-width: 721px) { .a-norm, .a-evo, .a-der, .a-vdf { grid-column: span 6; } .a-fr { grid-column: 1 / -1; } .a-fr .ac-fr { position: absolute; right: 26px; top: 14px; width: 220px; margin: 0; } .a-fr { min-height: 240px; padding-right: 270px; } .ac-fs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ac-rec { gap: 20px; } .ac-x b { font-size: 1.875rem; } }
+@media (max-width: 720px) {
+  .sous-onglets { flex-wrap: nowrap; gap: 7px; margin: 14px -14px 0; padding: 3px 14px 5px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; } .sous-onglets::-webkit-scrollbar { display: none; } .sous-onglets button { flex: none; min-height: 42px; padding: 7px 14px 7px 11px; font-size: .9688rem; }
+  .bento { grid-template-columns: minmax(0, 1fr); gap: 13px; } .bento > .ac { grid-column: auto !important; } .ac { padding: 18px 18px 15px; border-radius: 19px; } .ac::before { left: 18px; right: 18px; } .ac-q { font-size: 1.0938rem; } .ac-v { font-size: 2.5rem; } .ac-r { margin-top: 13px; } .ac-l { padding-top: 15px; min-height: 40px; }
+  .ac-fs { gap: 16px 8px; margin-top: 18px; } .ac-f { column-gap: 8px; } .ac-f svg { width: 22px; height: 22px; } .ac-f b { font-size: 1.0625rem; } .ac-f small { font-size: .875rem; } .ac-g.barres svg { height: 100px; }
+  .a-fr { display: grid; grid-template-columns: minmax(0, 1fr) 148px; column-gap: 12px; } .a-fr .ac-q { grid-column: 1 / -1; } .a-fr .ac-r { align-content: flex-start; } .a-fr .ac-fr { grid-column: 2; grid-row: 2 / 4; margin: 10px 0 0; } .a-fr .ac-l { grid-column: 1; }
+  .ac-rec { grid-template-columns: 1fr 1fr; gap: 14px 10px; } .ac-th { grid-column: 1 / -1; grid-row: 2; margin: 0 6px; } .ac-x b { font-size: 1.9375rem; } .ac-x small { font-size: .9375rem; } .acc-mots dl { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) { .choix-carte button { font-size: .875rem; gap: 5px; } .choix-carte svg { width: 18px; height: 18px; } }
+@media (max-width: 374px) { .ac-fs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ac-x b { font-size: 1.625rem; } .ac-v { font-size: 2.125rem; } }
+
+#seg-cv .ct { display: none; }
+/* ---- Ce qui se règle descend avec la page ---- */
+#fond-suit { position: fixed; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--border-2); border-radius: 0 0 16px 16px; box-shadow: 0 16px 26px -8px rgba(0, 0, 0, .6); pointer-events: none; } :root[data-theme="light"] #fond-suit { box-shadow: 0 14px 22px -8px rgba(30, 60, 110, .22); }
+#bouton-vue { display: none; }
+@media (max-width: 720px) {
+  /* la station d'abord, puis les onglets, puis l'affichage ; une fois la barre collée, la station et l'affichage partagent une ligne */
+  .toolbar { row-gap: 9px; } .toolbar .pilules { display: contents; } #bouton-ville { order: -1; } #bouton-vue { order: 2; } .compacte .toolbar .pilules { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; order: -1; } .compacte .toolbar .pilules.deux { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .toolbar .pilules #bouton-vue:not([hidden]) { display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; min-width: 0; min-height: 44px; padding: 6px 10px 6px 11px; border: 1.5px solid color-mix(in srgb, var(--o) 62%, transparent); border-radius: 13px; background: color-mix(in srgb, var(--o) 15%, var(--surface)); color: var(--fort); font: 650 .9375rem/1.1 var(--titre); letter-spacing: -.01em; text-align: left; cursor: pointer; } .compacte .toolbar .pilules #bouton-vue:not([hidden]) { min-height: 38px; }
+  #bouton-vue svg { flex: none; width: 19px; height: 19px; fill: none; stroke: var(--o); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } #bouton-vue b { flex: 1; min-width: 0; font-weight: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #bouton-vue .fl { width: 16px; height: 16px; stroke-width: 2.6; }
+  .rubrique-head .sous-onglets { display: none; }
+}
+@media (max-width: 720px) and (min-height: 481px) {
+  .card-head:has(.suit), .card-head:has(.suit) > .controles, .controles.ligne:has(> .suit), .top-tete { display: contents; } .card-head:has(.suit) > div:first-child, .top-tete > h3 { padding: 0 2px; margin-bottom: 12px; }
+  .suit { position: sticky; top: calc(var(--sb, 100px) + 7px); z-index: 6; margin-bottom: 12px; } .suit.seg { flex: none; } .suit.seg button { flex: 1 1 auto; } .controles.ligne:has(> .suit) > * { margin-bottom: 10px; } .controles.ligne:has(> .suit) > .suit { margin-bottom: 10px; }
+  /* la carte des normales : la grandeur en une ligne, puis la période */
+  #seg-cv .lg { display: none; } #seg-cv .ct { display: inline; }
+  .choix-carte { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; } .choix-carte button, .choix-carte button:nth-child(n + 4) { grid-column: auto; flex-direction: column; gap: 4px; min-height: 52px; padding: 5px 1px; font-size: .75rem; } .choix-carte svg { width: 20px; height: 20px; } #seg-cv { border-radius: 14px; margin-bottom: 10px; } #seg-cvp { top: calc(var(--sb, 100px) + 67px); }
+  /* le risque : les quatre périodes en une ligne */
+  #mois-risque { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; top: calc(var(--sb, 100px) + 61px); margin: 0 0 14px; } #mois-risque .cm.rq { padding: 9px 8px 10px; min-height: 0; border-radius: 13px; } #mois-risque .cm-n { gap: 6px; font-size: .875rem; } #mois-risque .cm-n::before { width: 8px; height: 8px; } #mois-risque .cm-v { margin: 6px 0 8px; font-size: 1.3125rem; } #mois-risque .rq-2 { font-size: .9375rem; gap: 2px; letter-spacing: -.03em; } #mois-risque .rq-2 i { font-size: .75em; } #mois-risque .rq-p { margin-bottom: 0; } #mois-risque .rq-s { display: none; }
+}
+@media (min-width: 721px) and (min-height: 760px) { #card-cv > :is(.choix-carte, .cv-regl) { position: sticky; top: calc(var(--sb, 100px) + 9px); z-index: 6; } #card-cv > .choix-carte button { min-height: 54px; } #card-cv > .cv-regl { top: calc(var(--sb, 100px) + 74px); margin-top: 11px; } }
+
+/* ---- La barre de la station ---- */
+.toolbar .pilules #bouton-ville { position: relative; display: flex; align-items: center; gap: 11px; min-height: 58px; padding: 7px 14px 11px 8px; border: 1.5px solid transparent; border-radius: 15px; overflow: hidden; color: var(--ink); text-align: left; background: linear-gradient(100deg, color-mix(in srgb, #B799CD 17%, var(--surface)), var(--surface) 46%, color-mix(in srgb, #85C8BD 13%, var(--surface))) padding-box, var(--titre-grad) border-box; box-shadow: 0 0 calc(24px * var(--lueur)) -12px #9999FF; transition: box-shadow .16s; } .toolbar .pilules #bouton-ville:hover { box-shadow: 0 0 calc(30px * var(--lueur)) -8px #9999FF; }
+.bv-p { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: var(--titre-grad); color: var(--nav-texte); } #bouton-ville .bv-p .repere-ville { display: block; width: 22px; height: 22px; stroke: currentColor; } .bv-n { flex: 1 1 auto; min-width: 0; } #bouton-ville .bv-n b { display: block; font: 700 1.1875rem/1.15 var(--titre); color: var(--fort); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .bv-n small { display: block; margin-top: 2px; font-size: .875rem; line-height: 1.2; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bv-c { flex: none; font: 600 .9375rem/1 var(--titre); color: var(--ink-2); } #bouton-ville > svg:last-of-type { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transform: rotate(90deg); } .bv-r { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; }
+.compacte .toolbar .pilules #bouton-ville { min-height: 40px; padding: 4px 10px 7px 6px; gap: 8px; border-radius: 13px; } .compacte .bv-p { width: 27px; height: 27px; border-radius: 8px; } .compacte #bouton-ville .bv-p .repere-ville { width: 17px; height: 17px; } .compacte #bouton-ville .bv-n b { font-size: 1.0313rem; } .compacte .bv-n small, .compacte .bv-c { display: none; } .compacte .bv-r { height: 3px; }
+#bouton-vue .v-c { display: none; } .compacte #bouton-vue .v-l { display: none; } .compacte #bouton-vue .v-c { display: inline; }
+@media (max-width: 720px) { .tres-long .bv-c { display: none; } .compacte .tres-long .bv-p { display: none; } .compacte .toolbar .pilules #bouton-ville.tres-long { padding-left: 11px; } .compacte #bouton-ville.tres-long .bv-n b { font-size: .9375rem; letter-spacing: -.015em; } }
+@media (min-width: 721px) { .bv-c, .bv-a, .tres-long .bv-p { display: none !important; } .toolbar .pilules #bouton-ville.tres-long { padding-left: 12px; padding-right: 10px; gap: 5px; } #bouton-ville.tres-long .bv-n b { font-size: .875rem !important; letter-spacing: -.025em; } .toolbar .pilules #bouton-ville { min-width: 188px; max-width: 250px; } } @media (min-width: 1263px) { .toolbar .pilules #bouton-ville { width: 214px; } .toolbar .pilules #bouton-ville.long b { max-width: none; } }
 </style>
 </head>
 <body>
@@ -1522,22 +1622,20 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
 <div class="toolbar-wrap" id="toolbar" role="region" aria-label="Choix de la ville et sommaire" hidden>
   <div class="wrap toolbar">
     <nav class="onglets" id="onglets" aria-label="Rubriques" hidden>
-      <a href="#" data-cible="normales"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/></svg></i><span>Normales</span></a>
-      <a href="#" data-cible="hivers"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 14.5l3.6-6 3.4 8.5 3.8-12 3.4 11 2.2-4h2.6"/></svg></i><span>Archives</span></a>
-      <a href="#" data-cible="tendances"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.5l5.5-5.5 4 3.5L20.5 7M15 6.5h5.800v5.800"/></svg></i><span>Évolution</span></a>
-      <a href="#" data-cible="itn" title="Indicateur thermique national"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.600l8.200 4.700v9.400L12 21.400l-8.200-4.700V7.300z"/><path d="M7.300 13.200l2.500-3.400 2.600 4.700 2.100-2.900h2.300"/></svg></i><span>ITN</span></a>
-      <a href="#" data-cible="frequence"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5c4.5 0 5-13 9.5-13s5 13 9.5 13"/><path d="M2.5 19.5h19"/></svg></i><span>Fréquence</span></a>
-      <a href="#" data-cible="gel"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.3V5a2.5 2.5 0 0 0-5 0v9.3a4.5 4.5 0 1 0 5 0z"/><path d="M11.5 10v7"/></svg></i><span>Gel</span></a>
-      <a href="#" data-cible="vagues"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8M9.6 4.2L12 6.4l2.4-2.2M9.6 19.8L12 17.6l2.4 2.2"/></svg></i><span>Vagues</span></a>
+      <a href="#" data-cible="accueil"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.500V20h4.500v-5.500h3V20H18V9.500"/></svg></i><span>Accueil</span></a>
+      <a href="#" data-cible="normales"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 5h11a3 3 0 0 1 3 3v9.500a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3.500 10h17M8 2.800v4M16 2.800v4"/></svg></i><span>Normales</span></a>
+      <a href="#" data-cible="hivers"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 14.500l3.600-6 3.400 8.500 3.800-12 3.400 11 2.200-4h2.600"/></svg></i><span>Archives</span></a>
+      <a href="#" data-cible="tendances"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.500l5.500-5.500 4 3.500L20.500 7M15 6.500h5.800v5.800"/></svg></i><span>Évolution</span></a>
+      <a href="#" data-cible="froid"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500v19M3.800 7.200l16.400 9.600M20.200 7.200L3.800 16.800M9.600 4.200L12 6.400l2.400-2.200M9.600 19.800L12 17.600l2.400 2.200"/></svg></i><span>Froid</span></a>
+      <a href="#" data-cible="france"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.600l7.900 5.300-1.900 4 1.600 6.200-6.200 3.300-3.200-1.700-5.700.900 1.300-6.700L2.700 9.400l5.500-1.100z"/></svg></i><span>France</span></a>
     </nav>
     <nav class="rubriques" aria-label="Rubriques">
-      <a href="#" data-cible="normales"><span>Normales</span><small>et records</small></a>
-      <a href="#" data-cible="hivers"><span>Archives</span><small>jour par jour</small></a>
-      <a href="#" data-cible="tendances"><span>Évolution</span><small>depuis 1980</small></a>
-      <a href="#" data-cible="itn" title="Indicateur thermique national"><span>ITN</span><small>en France</small></a>
-      <a href="#" data-cible="frequence"><span>Fréquence</span><small>percentiles</small></a>
-      <a href="#" data-cible="gel"><span>Gel</span><small>et froid vif</small></a>
-      <a href="#" data-cible="vagues"><span>Vagues</span><small>de froid</small></a>
+      <a href="#" data-cible="accueil"><span>Accueil</span><small>en bref</small></a>
+      <a href="#" data-cible="normales"><span>Normales</span><small>l'habituel</small></a>
+      <a href="#" data-cible="hivers"><span>Archives</span><small>chaque hiver</small></a>
+      <a href="#" data-cible="tendances"><span>Évolution</span><small>ce qui change</small></a>
+      <a href="#" data-cible="froid"><span>Froid</span><small>gel et vagues</small></a>
+      <a href="#" data-cible="france"><span>France</span><small>ITN et cartes</small></a>
       <a href="#" data-cible="methode"><span>Méthode</span><small>les calculs</small></a>
     </nav>
     <div class="pilules" id="pilules" role="group" aria-label="Choix de la ville"></div>
@@ -1653,6 +1751,13 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
 
 <main class="wrap" id="main" tabindex="-1">
 
+  <section class="rubrique" id="accueil" aria-labelledby="h-accueil" hidden>
+    <h2 id="h-accueil" class="lecteur"><span>En bref</span></h2>
+    <div class="bento" id="bento"></div>
+    <p class="note acc-note" id="note-accueil"></p>
+    <details class="card aide acc-mots"><summary>Les mots du site, en une phrase chacun</summary><dl id="mots-tous"></dl></details>
+  </section>
+
   <section class="rubrique" id="normales" aria-labelledby="h-normales" hidden>
     <div class="rubrique-head">
       <h2 id="h-normales"><i class="puce" data-cible-de="normales"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/></svg></i><span>Normales et records</span></h2>
@@ -1718,13 +1823,14 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
 
     <p class="note" id="note-norm"></p>
 
+    <div id="bloc-carte">
     <div class="tete-carte" id="tete-carte">
       <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6.500l5.500-2.500 6 2.500 5.500-2.500v13.500l-5.500 2.500-6-2.500-5.500 2.500zM9 4v13.500M15 6.500V20"/></svg></i>
       <div><h2>La carte de France</h2><p id="intro-carte"></p></div>
     </div>
     <section class="card neutre" id="card-cv" aria-labelledby="h-cv">
       <div class="choix-carte" id="seg-cv" role="group" aria-label="Ce que montre la carte">
-        <button type="button" data-v="temp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.300V5a2.500 2.500 0 0 0-5 0v9.300a4.500 4.500 0 1 0 5 0z"/><path d="M11.500 10v7"/></svg><span>Températures</span></button>
+        <button type="button" data-v="temp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.300V5a2.500 2.500 0 0 0-5 0v9.300a4.500 4.500 0 1 0 5 0z"/><path d="M11.500 10v7"/></svg><span><span class="lg">Températures</span><span class="ct">Temp.</span></span></button>
         <button type="button" data-v="gel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500v19M3.800 7.200l16.400 9.600M20.200 7.200L3.800 16.800M9.600 4.200L12 6.400l2.400-2.200M9.600 19.800L12 17.600l2.400 2.200"/></svg><span>Gel</span></button>
         <button type="button" data-v="records"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M12 3L8.500 6.500M12 3l3.500 3.500M12 21l-3.500-3.500M12 21l3.500-3.500M5 12h14"/></svg><span>Records</span></button>
         <button type="button" data-v="rr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200c3.400 4.300 6 7.400 6 10.900a6 6 0 0 1-12 0c0-3.500 2.600-6.600 6-10.900z"/></svg><span>Pluie</span></button>
@@ -1754,6 +1860,7 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
       </div>
       <p class="note" id="note-cv"></p>
     </section>
+    </div>
   </section>
 
   <section class="rubrique" id="tendances" aria-labelledby="h-tendances" hidden>
@@ -2299,6 +2406,7 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
   </div>
 </dialog>
 
+<div class="def-mot" id="def-mot" role="dialog" aria-live="polite" hidden></div>
 <div class="tip" id="tip" aria-hidden="true" hidden></div>
 <div class="lecteur" id="annonce" aria-live="polite"></div>
 
@@ -2824,7 +2932,7 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
   let carteChoix = null;
   function preparerChoix() {
     const dlg = $('#choix-ville'), champ = $('#cherche-ville'), liste = $('#liste-villes'), n = etat.ordre.length;
-    const b = h('button', { type: 'button', id: 'bouton-ville', 'aria-haspopup': 'dialog' }, [repere(), h('b', { id: 'nom-ville' }), h('span', { class: 'combien', text: n > 1 ? `${n} stations` : '' }), chevron('d')]);
+    const b = h('button', { type: 'button', id: 'bouton-ville', 'aria-haspopup': 'dialog' }, [h('i', { class: 'bv-p' }, [repere()]), h('span', { class: 'bv-n' }, [h('b', { id: 'nom-ville' }), h('small', { id: 'lieu-ville' })]), h('span', { class: 'bv-c', text: n > 1 ? 'Changer' : '' }), chevron('d'), h('span', { class: 'bv-r', id: 'raies-ville', 'aria-hidden': 'true' })]);
     b.addEventListener('click', ouvrirChoix); $('#pilules').replaceChildren(b); b.disabled = n < 2;
     const lignes = etat.ordre.map((s) => {
       const R = INDEX[s], l = h('button', { type: 'button', class: 'ville', 'data-ville': s }, [h('span', { class: 'v-nom' }, [h('strong', { text: R.ville }), h('small', { text: lieuDe(R) + (deuxReliefs() && reliefDe(s) === 'montagne' ? ` · ${fmt(R.alti)}\u00a0m` : '') })]), h('span', { class: 'v-tm', text: fmtT(R.n.djf.tm) }), rayures(R.anom)]);
@@ -3151,7 +3259,6 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
     if (!etat.mr) etat.mr = cleDe(etat.sel.jour || etat.hiver + '-01-01'); document.querySelectorAll('#seg-mr button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === etat.mr)));
     releve(); bilanHiver(); if (!PSJ && !chargerPSJ.non) chargerPSJ().then((ok) => { if (ok && etat.vue === 'hivers' && etat.vh === 'tableau') { releve(); typo(); } });   // la pluie et le soleil de chaque jour arrivent ensuite
   }
-  function choisirVueHiver(v) { if (v === etat.vh) return; if (v === 'carte') etat.dj = etat.sel.jour && hiverDe(etat.sel.jour) === etat.hiver ? etat.sel.jour : null; else if (etat.vh === 'carte') retourStation(); etat.vh = v; if (v === 'tableau' && etat.sel.jour && hiverDe(etat.sel.jour) === etat.hiver) etat.mr = cleDe(etat.sel.jour); etat.animeJusqua = performance.now() + 60; vueHivers(); typo(); coller(true); ecrireAdresse(true); }
   const retourStation = () => { arreterJours(); if (etat.dj) etat.sel.jour = etat.dj; };
   function choisirMois(k) { if (k === etat.mr) return; etat.mr = k; vueHivers(); typo(); ecrireAdresse(false); }
   function preparerHivers() {
@@ -3775,49 +3882,70 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
       { c: E.plus[0], l: nom[1], v: hiverLong(h1.hiver), s: `${uni(h1.val, v)}, soit ${pc0(h1.pct)}` }, { c: E.moins[0], l: nom[2], v: hiverLong(h2.hiver), s: `${uni(h2.val, v)}, soit ${pc0(h2.pct)}` }]);
   }
   // ---------- Les menus : chaque onglet à plusieurs affichages les ouvre en déroulant ----------
-  const IC = { courbe: 'M3 3.500V20.500H21M6.500 14.500l3.500-5 3 6 3.500-9 3 5', tableau: 'M3.500 6.500a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2zM3.500 9.700h17M3.500 14.800h17M9.500 9.700V20', carte: 'M3.500 6.500l5.500-2.500 6 2.500 5.500-2.500v13.500l-5.500 2.500-6-2.500-5.500 2.500zM9 4v13.500M15 6.500V20', barres: 'M3.500 20.500h17M6.500 17v-6M11 17V5M15.500 17v-8M20 17V7', calendrier: 'M6.500 5h11a3 3 0 0 1 3 3v9.500a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3.500 10h17M8 2.800v4M16 2.800v4', thermo: 'M14 14.300V5a2.500 2.500 0 0 0-5 0v9.300a4.500 4.500 0 1 0 5 0zM11.500 10v7', goutte: 'M12 3.200c3.400 4.300 6 7.400 6 10.900a6 6 0 0 1-12 0c0-3.500 2.600-6.600 6-10.900z', soleil: 'M7.800 12a4.200 4.200 0 1 0 8.400 0a4.200 4.200 0 1 0-8.400 0M12 2.500v2.400M12 19.100v2.400M2.500 12h2.400M19.100 12h2.400M5.300 5.300l1.700 1.700M17 17l1.700 1.700M5.300 18.700L7 17M17 7l1.700-1.700', bulles: 'M3.500 9a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12.500 15.500a3 3 0 1 0 6 0a3 3 0 1 0-6 0M16 6.500a1.800 1.800 0 1 0 3.600 0a1.800 1.800 0 1 0-3.600 0M6 18.500a1.500 1.500 0 1 0 3 0a1.500 1.500 0 1 0-3 0', duree: 'M3.500 12a8.500 8.500 0 1 0 17 0a8.500 8.500 0 1 0-17 0M12 7v5l3.500 2.500', tiges: 'M3.500 20.500h17M7 20.500V12M12 20.500V6.500M17 20.500V15M5.400 10.400a1.600 1.600 0 1 0 3.200 0a1.600 1.600 0 1 0-3.200 0M10.400 5a1.600 1.600 0 1 0 3.200 0a1.600 1.600 0 1 0-3.200 0M15.400 13.400a1.600 1.600 0 1 0 3.200 0a1.600 1.600 0 1 0-3.200 0' };
-  // Pour chaque affichage : sa clé, son nom, ce qu'on y trouve, son titre dans la page, son nom court sous l'onglet, son icône
+  const IC = { cloche: 'M2.500 19.500c4.500 0 5-13 9.500-13s5 13 9.500 13M2.500 19.500h19', extremes: 'M12 3v18M7.500 7.500L12 3l4.500 4.500M7.500 16.500L12 21l4.500-4.500', courbe: 'M3 3.500V20.500H21M6.500 14.500l3.500-5 3 6 3.500-9 3 5', tableau: 'M3.500 6.500a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2zM3.500 9.700h17M3.500 14.800h17M9.500 9.700V20', carte: 'M3.500 6.500l5.500-2.500 6 2.500 5.500-2.500v13.500l-5.500 2.500-6-2.500-5.500 2.500zM9 4v13.500M15 6.500V20', barres: 'M3.500 20.500h17M6.500 17v-6M11 17V5M15.500 17v-8M20 17V7', calendrier: 'M6.500 5h11a3 3 0 0 1 3 3v9.500a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3.500 10h17M8 2.800v4M16 2.800v4', thermo: 'M14 14.300V5a2.500 2.500 0 0 0-5 0v9.300a4.500 4.500 0 1 0 5 0zM11.500 10v7', goutte: 'M12 3.200c3.400 4.300 6 7.400 6 10.900a6 6 0 0 1-12 0c0-3.500 2.600-6.600 6-10.900z', soleil: 'M7.800 12a4.200 4.200 0 1 0 8.400 0a4.200 4.200 0 1 0-8.400 0M12 2.500v2.400M12 19.100v2.400M2.500 12h2.400M19.100 12h2.400M5.300 5.300l1.700 1.700M17 17l1.700 1.700M5.300 18.700L7 17M17 7l1.700-1.700', bulles: 'M3.500 9a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12.500 15.500a3 3 0 1 0 6 0a3 3 0 1 0-6 0M16 6.500a1.800 1.800 0 1 0 3.600 0a1.800 1.800 0 1 0-3.600 0M6 18.500a1.500 1.500 0 1 0 3 0a1.500 1.500 0 1 0-3 0', duree: 'M3.500 12a8.500 8.500 0 1 0 17 0a8.500 8.500 0 1 0-17 0M12 7v5l3.500 2.500', tiges: 'M3.500 20.500h17M7 20.500V12M12 20.500V6.500M17 20.500V15M5.400 10.400a1.600 1.600 0 1 0 3.200 0a1.600 1.600 0 1 0-3.200 0M10.400 5a1.600 1.600 0 1 0 3.200 0a1.600 1.600 0 1 0-3.200 0M15.400 13.400a1.600 1.600 0 1 0 3.200 0a1.600 1.600 0 1 0-3.200 0' };
+  // Cinq onglets, rangés par question. Chaque affichage : son nom, ce qu'on y trouve, son titre dans la page, son nom court sous l'onglet, son icône, puis la page et l'état qui l'ouvrent
+  const A = (vue, cle, val, nom, quoi, titre, court, ic) => ({ vue, cle, val, nom, quoi, titre, court, ic });
   const MENUS = {
-    hivers: { cle: 'vh', nom: 'Archives', vues: [['graphes', 'Graphiques', 'Tn, Tx et écarts de chaque jour', 'Un hiver en graphiques', 'graphiques', IC.courbe], ['tableau', 'Tableau', "Un mois jour par jour, et le bilan de l'hiver", 'Un hiver en tableau', 'tableau', IC.tableau], ['carte', 'Carte de France', 'Toutes les stations, un jour ou un mois', 'La France, jour par jour', 'carte', IC.carte]] },
-    tendances: { cle: 'vt', nom: 'Évolution', vues: [['stats', 'Statistiques', 'Les écarts et la tendance de la station', "L'évolution en chiffres", 'statistiques', IC.barres], ['cartes', 'Cartes', 'Toutes les stations, année par année', "L'évolution en cartes", 'cartes', IC.carte]] },
-    itn: { cle: 'vi', nom: 'ITN', vues: [['jour', 'ITN quotidien', 'Un hiver, jour après jour, face à sa normale', "L'ITN, jour par jour", 'quotidien', IC.courbe], ['mois', 'ITN mensuel et saisonnier', "Décembre, janvier, février et l'hiver, depuis 1981", "L'ITN, par mois et par hiver", 'mois, hiver', IC.barres]] },
-    frequence: { cle: 'vf', nom: 'Fréquence', vues: [['t', 'Température', 'Tn, Tm et Tx : fréquence et percentiles', 'Fréquence des températures', 'température', IC.thermo], ['rr', 'Précipitations', 'Jours secs, jours de pluie, totaux', 'Fréquence des précipitations', 'pluie', IC.goutte], ['so', 'Ensoleillement', 'Jours gris, jours de soleil, totaux', "Fréquence de l'ensoleillement", 'soleil', IC.soleil]] },
-    vagues: { cle: 'vg', nom: 'Vagues de froid', vues: [['tout', 'Toutes les vagues', 'Le graphique à bulles, les hivers, la liste', 'Vagues de froid', 'toutes', IC.bulles], ['duree', 'Durée', 'Combien de jours, année après année', 'La durée des vagues de froid', 'durée', IC.duree], ['sev', 'Sévérité', 'Les plus fortes, année après année', 'La sévérité des vagues de froid', 'sévérité', IC.tiges], ['cal', 'Calendrier', 'Le risque en %, date par date, et toutes les vagues', 'Le calendrier des vagues de froid', 'calendrier', IC.calendrier]] }
+    accueil: { nom: 'Accueil', vues: [A('accueil', '', '', 'Accueil', 'La station en bref', 'En bref', 'en bref', IC.calendrier)] },
+    normales: { nom: 'Normales', vues: [A('normales', '', '', 'Normales et records', "L'habituel, les extrêmes, et leur carte de France", 'Normales et records', 'et records', IC.calendrier), A('frequence', 'vf', 't', 'Fréquence des températures', 'Quelles valeurs reviennent souvent, ou presque jamais', 'Fréquence des températures', 'températures', IC.cloche), A('frequence', 'vf', 'rr', 'Fréquence de la pluie', 'Jours secs, jours de pluie, totaux', 'Fréquence de la pluie', 'pluie', IC.goutte), A('frequence', 'vf', 'so', 'Fréquence du soleil', 'Jours gris, beaux jours, totaux', 'Fréquence du soleil', 'soleil', IC.soleil)] },
+    hivers: { nom: 'Archives', vues: [A('hivers', 'vh', 'graphes', 'Graphiques', "Un hiver, jour après jour, en courbes", 'Un hiver en graphiques', 'graphiques', IC.courbe), A('hivers', 'vh', 'tableau', 'Tableau', "Un mois jour par jour, et le bilan de l'hiver", 'Un hiver en tableau', 'tableau', IC.tableau)] },
+    tendances: { nom: 'Évolution', vues: [A('tendances', 'vt', 'stats', 'Évolution', 'Température, pluie et soleil, année après année', "L'évolution, année après année", 'ce qui change', IC.barres)] },
+    froid: { nom: 'Froid', vues: [A('vagues', 'vg', 'tout', 'Vagues de froid', 'Toutes depuis 1980, en bulles et en liste', 'Vagues de froid', 'vagues de froid', IC.bulles), A('vagues', 'vg', 'cal', 'Risque et calendrier', 'Le risque en %, date par date', 'Le risque de vague de froid', 'risque', IC.calendrier), A('vagues', 'vg', 'duree', 'Durée des vagues', 'Combien de jours, année après année', 'La durée des vagues de froid', 'durée', IC.duree), A('vagues', 'vg', 'sev', 'Sévérité des vagues', 'Les plus fortes, année après année', 'La sévérité des vagues de froid', 'sévérité', IC.tiges), A('gel', '', '', 'Gel et pointes de froid', "Jours de gel, et nuit la plus froide de chaque hiver", 'Gel et pointes de froid', 'gel', IC.thermo)] },
+    france: { nom: 'France', vues: [A('itn', 'vi', 'jour', 'ITN quotidien', 'La température du pays, jour après jour', "L'ITN, jour par jour", 'ITN quotidien', IC.courbe), A('itn', 'vi', 'mois', 'ITN mensuel et saisonnier', "Chaque mois et chaque hiver depuis 1981", "L'ITN, par mois et par hiver", 'ITN mensuel', IC.barres), A('hivers', 'vh', 'carte', 'Carte jour par jour', 'Toutes les stations, à une date au choix', 'La France, jour par jour', 'jour par jour', IC.carte), A('tendances', 'vt', 'cartes', 'Carte des écarts', "Plus doux ou plus froid que d'habitude, année après année", 'La carte des écarts', 'les écarts', IC.carte)] }
   };
-  const vuesDe = (r) => MENUS[r].vues.filter(([v]) => (etat.ordre.length > 1 || !/^carte/.test(v)) && (r !== 'frequence' || v === 't' || aEau(etat.slug, v) || deEau(v).length)), vueCourante = (r) => vuesDe(r).find(([v]) => v === etat[MENUS[r].cle]) || vuesDe(r)[0];
+  const BREF = { 'Normales et records': 'Normales', 'Fréquence des températures': 'Fréq. temp.', 'Fréquence de la pluie': 'Fréq. pluie', 'Fréquence du soleil': 'Fréq. soleil', 'Risque et calendrier': 'Risque', 'Durée des vagues': 'Durée', 'Sévérité des vagues': 'Sévérité', 'Gel et pointes de froid': 'Gel et pointes', 'ITN mensuel et saisonnier': 'ITN mensuel', 'Carte jour par jour': 'Carte du jour' };   // sur le bouton du téléphone
+  const vuesDe = (g) => MENUS[g].vues.filter((a) => (etat.ordre.length > 1 || !(/carte/.test(a.vue) || /^carte/.test(a.val))) && (a.vue !== 'itn' || avecItn()) && (a.vue !== 'frequence' || a.val === 't' || deEau(a.val).length));
+  // L'affichage ouvert et son onglet, d'après l'état de la page
+  function ouSuisJe() { for (const g in MENUS) for (const a of MENUS[g].vues) if (a.vue === etat.vue && (!a.cle || etat[a.cle] === a.val)) return [g, a]; return ['', null]; }
   const icone = (d, cl) => { const s = el('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', class: cl || '' }); el('path', { d }, s); return s; };
   function preparerMenus() {
-    const P = h('div', { class: 'menu-rub', id: 'menu-rub', role: 'menu', hidden: '' }); document.body.appendChild(P);
-    for (const r in MENUS) {
-      // L'onglet, dans les deux barres
-      document.querySelectorAll(`[data-cible="${r}"]`).forEach((a) => { a.setAttribute('aria-haspopup', 'menu'); a.setAttribute('aria-expanded', 'false'); const p = a.querySelector('small'); if (p) p.dataset.repos = p.textContent; a.appendChild(icone('M6 9.500l6 6 6-6', 'fl')); });
-      // Le titre de la page ouvre le même menu
-      const t = $('#h-' + r), b = h('button', { type: 'button', class: 'titre-menu', 'aria-haspopup': 'menu', 'aria-expanded': 'false' }, [...t.childNodes]); b.appendChild(icone('M6 9.500l6 6 6-6', 'fl')); t.replaceChildren(b); b.addEventListener('click', () => ouvrirMenu(b, r));
-    }
+    const P = h('div', { class: 'menu-rub', id: 'menu-rub', role: 'menu', hidden: '' }); document.body.appendChild(P); $('#main').appendChild(h('div', { id: 'fond-suit', 'aria-hidden': 'true', hidden: '' }));
+    for (const g in MENUS) document.querySelectorAll(`[data-cible="${g}"]`).forEach((a) => { const p = a.querySelector('small'); if (p) p.dataset.repos = p.textContent; if (vuesDe(g).length > 1) { a.setAttribute('aria-haspopup', 'menu'); a.setAttribute('aria-expanded', 'false'); a.appendChild(icone('M6 9.500l6 6 6-6', 'fl')); } a.hidden = !vuesDe(g).length; });
+    document.querySelectorAll('.rubrique-head').forEach((r) => r.appendChild(h('nav', { class: 'sous-onglets', 'aria-label': 'Affichages de cet onglet', hidden: '' })));
+    // Sur téléphone, l'affichage ouvert se lit et se change à côté de la station, dans la barre qui suit la page
+    const bv = h('button', { type: 'button', id: 'bouton-vue', 'aria-haspopup': 'menu', 'aria-expanded': 'false' }); bv.addEventListener('click', () => ouvrirMenu(bv, ouSuisJe()[0])); $('#pilules').appendChild(bv);
+    // Les choix importants d'une carte descendent avec elle, juste sous la barre
+    for (const id of SUIVENT) $(id).classList.add('suit'); const barre = $('#toolbar'), mesurer = () => { document.documentElement.style.setProperty('--sb', barre.offsetHeight + 'px'); suivreChoix(); }; new ResizeObserver(mesurer).observe(barre); mesurer(); let att = 0;
+    addEventListener('scroll', () => { if (!att) att = requestAnimationFrame(() => { att = 0; suivreChoix(); }); }, { passive: true });
     addEventListener('pointerdown', (ev) => { if (!P.hidden && !P.contains(ev.target) && !(fermerMenu.par && fermerMenu.par.contains(ev.target))) fermerMenu(); }, true);
     addEventListener('keydown', (ev) => { if (P.hidden) return; const l = [...P.querySelectorAll('button')], i = l.indexOf(document.activeElement);
       if (ev.key === 'Escape') { const b = fermerMenu.par; fermerMenu(); if (b) b.focus({ preventScroll: true }); } else if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); l[(i + (ev.key === 'ArrowDown' ? 1 : -1) + l.length) % l.length].focus(); } else if (ev.key === 'Tab') fermerMenu(); });
     let y0 = 0; addEventListener('scroll', () => { if (P.hidden) y0 = scrollY; else if (Math.abs(scrollY - y0) > 40) fermerMenu(); }, { passive: true }); addEventListener('resize', fermerMenu);
   }
+  const SUIVENT = ['#seg-norm', '#seg-fiche', '#seg-cv', '#seg-cvp', '#seg-periode', '#seg-pct', '#seg-ve', '#seg-relief-cj', '#seg-relief-ecarts', '#seg-top', '#seg-metric', '#seg-risque', '#mois-risque', '#seg-gel', '#seg-u-rr', '#seg-u-so'];
+  // Un fond uni glisse derrière les choix collés, pour que la page défile dessous sans se mélanger à eux
+  function suivreChoix() {
+    let bas = 0, carte = null; const sb = $('#toolbar').getBoundingClientRect().bottom, F = $('#fond-suit');
+    document.querySelectorAll('.rubrique:not([hidden]) :is(.suit, .cv-regl)').forEach((e) => { const c = getComputedStyle(e), q = e.getBoundingClientRect(), on = c.position === 'sticky' && scrollY > 0 && q.height > 0 && q.top <= parseFloat(c.top) + 1 && q.bottom > sb; e.classList.toggle('colle', on); if (on) { bas = Math.max(bas, q.bottom); carte = e.closest('.card'); } });
+    F.hidden = !carte; if (carte) { const z = carte.getBoundingClientRect(); F.style.left = z.left + 1 + 'px'; F.style.width = z.width - 2 + 'px'; F.style.top = sb - 1 + 'px'; F.style.height = Math.min(bas + 9, z.bottom - 1) - sb + 1 + 'px'; }
+  }
   function fermerMenu() { const P = $('#menu-rub'); if (!P || P.hidden) return; P.hidden = true; if (fermerMenu.par) fermerMenu.par.setAttribute('aria-expanded', 'false'); fermerMenu.par = null; }
-  function ouvrirMenu(b, r) {
-    if (fermerMenu.par === b) return fermerMenu(); fermerMenu(); const P = $('#menu-rub'), M = MENUS[r], ici = etat.vue === r ? vueCourante(r)[0] : null;
-    P.dataset.cibleDe = r; P.setAttribute('aria-label', M.nom);
-    P.replaceChildren(h('strong', { class: 'mr-titre', text: M.nom }), ...vuesDe(r).map(([v, nom, quoi, , , ic]) => { const x = h('button', { type: 'button', role: 'menuitemradio', 'aria-checked': String(v === ici) }, [h('i', null, [icone(ic)]), h('span', null, [h('b', { text: nom }), h('small', { text: quoi })])]); x.addEventListener('click', () => allerVue(r, v)); return x; }));
-    P.hidden = false; const q = b.getBoundingClientRect(), l = P.offsetWidth; P.style.left = Math.max(10, Math.min(innerWidth - l - 10, q.left)) + 'px'; P.style.top = Math.min(q.bottom + 8, innerHeight - P.offsetHeight - 10) + 'px';
+  function ouvrirMenu(b, g) {
+    if (fermerMenu.par === b) return fermerMenu(); fermerMenu(); const l0 = vuesDe(g); if (l0.length === 1) return allerA2(l0[0]);
+    const P = $('#menu-rub'), M = MENUS[g], ici = ouSuisJe()[1]; P.dataset.cibleDe = g; P.setAttribute('aria-label', M.nom);
+    P.replaceChildren(h('strong', { class: 'mr-titre', text: M.nom }), ...l0.map((a) => { const x = h('button', { type: 'button', role: 'menuitemradio', 'aria-checked': String(a === ici) }, [h('i', null, [icone(a.ic)]), h('span', null, [h('b', { text: a.nom }), h('small', { text: a.quoi })])]); x.addEventListener('click', () => allerA2(a)); return x; }));
+    P.hidden = false; const q = b.getBoundingClientRect(), l = P.offsetWidth; P.style.left = Math.max(10, Math.min(innerWidth - l - 10, q.left)) + 'px'; P.style.top = Math.max(10, Math.min(q.bottom + 8, innerHeight - P.offsetHeight - 10)) + 'px';
     fermerMenu.par = b; b.setAttribute('aria-expanded', 'true'); const f = P.querySelector('[aria-checked="true"]') || P.querySelector('button'); f.focus({ preventScroll: true });
   }
-  function allerVue(r, v) {
-    fermerMenu(); const haut = () => { const y = debutPage(); if (scrollY > y) scrollTo({ top: y, behavior: 'instant' }); };
-    if (etat.vue === r) { if (etat[MENUS[r].cle] !== v) { if (r === 'hivers') choisirVueHiver(v); else { etat[MENUS[r].cle] = v; etat.animeJusqua = performance.now() + 60; dessinerVue(); coller(true); ecrireAdresse(true); } } return haut(); }
-    if (r === 'hivers' && v === 'carte' && etat.vh !== 'carte') etat.dj = etat.sel.jour && hiverDe(etat.sel.jour) === etat.hiver ? etat.sel.jour : null;
-    if (r === 'hivers' && v !== 'carte' && etat.vh === 'carte') retourStation();
-    etat[MENUS[r].cle] = v; changerVue(r, true);
+  // Ouvre un affichage, d'où qu'on vienne ; avant() peut préparer l'état (un mois, une année)
+  function allerA2(a, avant) {
+    fermerMenu(); const carteJ = (x) => x === 'carte', deCarte = etat.vue === 'hivers' && carteJ(etat.vh), versCarte = a.vue === 'hivers' && carteJ(a.val), meme = ouSuisJe()[1] === a && !avant;
+    if (!meme) {
+      const choisi = etat.sel.jour && hiverDe(etat.sel.jour) === etat.hiver; if (versCarte && !deCarte) etat.dj = choisi ? etat.sel.jour : null; if (deCarte && !versCarte) retourStation();
+      if (a.vue === 'hivers' && a.val === 'tableau' && choisi) etat.mr = cleDe(etat.sel.jour);
+      if (a.cle) etat[a.cle] = a.val; if (avant) avant();
+      if (etat.vue === a.vue) { etat.animeJusqua = performance.now() + 60; dessinerVue(); coller(true); ecrireAdresse(true); } else changerVue(a.vue, true);
+    }
+    const y = debutPage(); if (scrollY > y) scrollTo({ top: y, behavior: 'instant' });
   }
-  // L'onglet ouvert dit quel affichage est choisi, même en bas de page ; le titre aussi
+  const affichage = (vue, val) => { for (const g in MENUS) for (const a of MENUS[g].vues) if (a.vue === vue && (val == null || a.val === val)) return a; return null; };
+  // L'onglet ouvert dit quel affichage est choisi, même en bas de page ; sous le titre, tous les affichages du même onglet
   function majMenus() {
-    for (const r in MENUS) { const [, nom, , titre, court] = vueCourante(r), ici = etat.vue === r; document.querySelectorAll(`[data-cible="${r}"]`).forEach((a) => { const p = a.querySelector('small'); if (p) p.textContent = ici ? court : p.dataset.repos; a.setAttribute('aria-label', MENUS[r].nom + (ici ? `, affichage : ${nom}` : '')); }); $(`#h-${r} .titre-menu > span`).textContent = titre; }
-    document.querySelectorAll('.seg-mes').forEach((s) => { s.hidden = !PS; s.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === etat.mes))); });
+    const [g, ici] = ouSuisJe(); document.body.dataset.groupe = g || etat.vue;
+    document.querySelectorAll('.onglets [data-cible], .rubriques [data-cible]').forEach((a) => { const c = a.dataset.cible, on = c === (g || etat.vue), p = a.querySelector('small'); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); if (p && p.dataset.repos) p.textContent = on && vuesDe(c).length > 1 ? ici.court : p.dataset.repos; if (MENUS[c]) a.setAttribute('aria-label', MENUS[c].nom + (on && vuesDe(c).length > 1 ? `, affichage : ${ici.nom}` : '')); });
+    const bv = $('#bouton-vue'), multi = !!g && vuesDe(g).length > 1; bv.hidden = !multi; $('#pilules').classList.toggle('deux', multi); if (multi) { bv.dataset.cibleDe = g; bv.replaceChildren(icone(ici.ic), h('b', null, [h('span', { class: 'v-l', text: ici.nom }), h('span', { class: 'v-c', text: BREF[ici.nom] || ici.nom })]), icone('M6 9.500l6 6 6-6', 'fl')); bv.setAttribute('aria-label', `Affichage : ${ici.nom}. Changer`); }
+    if (ici) { $(`#h-${ici.vue} > span`).textContent = ici.titre; const pu = $(`#h-${ici.vue} .puce`); if (pu) pu.replaceChildren(icone(ici.ic)); const n = $(`#${ici.vue} .sous-onglets`), l = vuesDe(g); if (n) { n.hidden = l.length < 2; n.dataset.n = l.length; n.replaceChildren(...(l.length < 2 ? [] : l.map((a) => { const b = h('button', { type: 'button', 'aria-pressed': String(a === ici) }, [icone(a.ic), h('span', { text: a.nom })]); b.addEventListener('click', () => allerA2(a)); return b; }))); const act = n.querySelector('[aria-pressed="true"]'); if (act && n.scrollWidth > n.clientWidth) n.scrollLeft = act.offsetLeft - (n.clientWidth - act.offsetWidth) / 2; } }
+    document.querySelectorAll('.seg-mes').forEach((s) => { s.hidden = !PS; s.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === etat.mes))); }); entete();
   }
 
   // ---- Le ruban des années : une rayure par hiver, à toucher ou à faire glisser. Le même dans Archives et dans ITN
@@ -3872,7 +4000,6 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
   const ecartItn = (hv, p, va) => NAT.serie[va][p][hv - NAT.ANS[0]] - NAT.norm[va][p] - (centreItn() ? NAT.rythme[va][p] * (hv - NAT.milieu) : 0);
 
   function preparerItn() {
-    document.querySelectorAll('[data-cible="itn"]').forEach((a) => { a.hidden = !avecItn(); });
     $('#itn-prev').appendChild(chevron('g')); $('#itn-next').appendChild(chevron('d'));
     const aller = (n, glisse) => { if (!NAT || !NAT.ANS.includes(n)) return; if (n === etat.hi) { if (!glisse) ecrireAdresse(false); return; } etat.hi = n; delete etat.sel.itn; if (etat.ij) { const c = joursHiver(n), k = c.find((x) => x.slice(5) === etat.ij) || c[c.length - 1]; etat.sel.itn = k; } etat.animeJusqua = glisse ? 0 : performance.now() + 60; const p = vueItn(); if (!glisse) ecrireAdresse(false); return p; };
     preparerItn.aller = aller;
@@ -4394,21 +4521,24 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
       const fen = (a) => Array.from({ length: nj }, (_, i) => { let s = 0; for (let z = Math.max(0, i - 7); z <= Math.min(nj - 1, i + 7); z++) s += a[z]; return s; }); return { h: h0, n, k, q, fn: fen(n), fk: fen(k) }; });
     const lisser = (l) => Array.from({ length: nj }, (_, i) => { let a = 0, b = 0; for (const w of l) { a += w.fk[i]; b += w.fn[i]; } return b ? 100 * a / b : 0; });
     const parMois = (l) => Object.fromEntries(['dec', 'jan', 'fev', 'djf'].map((c) => { const x = l.filter((w) => w.q[c][0] >= (c === 'djf' ? 81 : 26)), jn = x.reduce((s, w) => s + w.q[c][0], 0), jk = x.reduce((s, w) => s + w.q[c][1], 0); return [c, { n: x.length, k: x.filter((w) => w.q[c][1] > 0).length, j: jn ? 100 * jk / jn : 0 }]; }));
-    // Incertitude à 95 % : on retire 1 000 fois autant d'hivers au hasard, avec remise. Un hiver entier à la fois, car ses jours se ressemblent
-    let g = 20261231; const alea = () => { g = (g + 0x6D2B79F5) | 0; let t = Math.imul(g ^ (g >>> 15), 1 | g); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }, B = 1000, T = cal.map(() => new Float32Array(B));
-    for (let b = 0; b < B; b++) { const a = new Float32Array(nj), m = new Float32Array(nj); for (let z = 0; z < W.length; z++) { const w = W[Math.floor(alea() * W.length)]; for (let i = 0; i < nj; i++) { a[i] += w.fk[i]; m[i] += w.fn[i]; } } for (let i = 0; i < nj; i++) T[i][b] = m[i] ? 100 * a[i] / m[i] : 0; }
-    const s = lisser(W), L = cal.map((md, i) => { const n = W.reduce((a, w) => a + w.n[i], 0), k = W.reduce((a, w) => a + w.k[i], 0), t = T[i].sort(), der = W.filter((w) => w.k[i]).map((w) => w.h); return { md, m: cleDe('2000-' + md), jj: Number(md.slice(3)), n, k, p: n ? 100 * k / n : 0, s: s[i], bas: t[Math.round(0.025 * (B - 1))], haut: t[Math.round(0.975 * (B - 1))], der: der.length ? der[der.length - 1] : null }; });
+    const s = lisser(W), L = cal.map((md, i) => { const n = W.reduce((a, w) => a + w.n[i], 0), k = W.reduce((a, w) => a + w.k[i], 0), der = W.filter((w) => w.k[i]).map((w) => w.h); return { md, m: cleDe('2000-' + md), jj: Number(md.slice(3)), n, k, p: n ? 100 * k / n : 0, s: s[i], der: der.length ? der[der.length - 1] : null }; });
     const [a, b] = moities().map((l) => { const q = new Set(l.map((x) => x.hiver)), w = W.filter((x) => q.has(x.h)); return { s: lisser(w), mois: parMois(w), nom: `${labelHiver(l[0].hiver)} à ${labelHiver(l[l.length - 1].hiver)}`, n: w.length }; });
-    return (V.risque = { L, mois: parMois(W), avant: a, apres: b });
+    return (V.risque = { L, W, mois: parMois(W), avant: a, apres: b });
+  }
+  // Incertitude à 95 % : on retire 1 000 fois autant d'hivers au hasard, avec remise. Un hiver entier à la fois, car ses jours se ressemblent
+  function incertitudeRisque(R) {
+    if (R.fait) return R; const W = R.W, nj = R.L.length; let g = 20261231; const alea = () => { g = (g + 0x6D2B79F5) | 0; let t = Math.imul(g ^ (g >>> 15), 1 | g); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }, B = 1000, T = R.L.map(() => new Float32Array(B));
+    for (let b = 0; b < B; b++) { const a = new Float32Array(nj), m = new Float32Array(nj); for (let z = 0; z < W.length; z++) { const w = W[Math.floor(alea() * W.length)]; for (let i = 0; i < nj; i++) { a[i] += w.fk[i]; m[i] += w.fn[i]; } } for (let i = 0; i < nj; i++) T[i][b] = m[i] ? 100 * a[i] / m[i] : 0; }
+    R.L.forEach((q, i) => { const t = T[i].sort(); q.bas = t[Math.round(0.025 * (B - 1))]; q.haut = t[Math.round(0.975 * (B - 1))]; }); R.fait = true; return R;
   }
   function risqueVagues() {
-    const R = risqueDe(C), deux = etat.risq === 'deux', per = etat.cadre.risque, tel = innerWidth <= 720, D = R.L.filter((q) => per === 'djf' || q.m === per), i0 = R.L.indexOf(D[0]), n = D.length, m = C.meta, A = R.avant, P2 = R.apres, sa = A.s.slice(i0, i0 + n), sb = P2.s.slice(i0, i0 + n), pic = D.reduce((a, q) => (q.s > a.s ? q : a)), pm = (o, c) => 100 * o.mois[c].k / (o.mois[c].n || 1), ou = per === 'djf' ? "l'hiver" : PERIODES[per];
+    const R = incertitudeRisque(risqueDe(C)), deux = etat.risq === 'deux', per = etat.cadre.risque, tel = innerWidth <= 720, D = R.L.filter((q) => per === 'djf' || q.m === per), i0 = R.L.indexOf(D[0]), n = D.length, m = C.meta, A = R.avant, P2 = R.apres, sa = A.s.slice(i0, i0 + n), sb = P2.s.slice(i0, i0 + n), pic = D.reduce((a, q) => (q.s > a.s ? q : a)), pm = (o, c) => 100 * o.mois[c].k / (o.mois[c].n || 1), ou = per === 'djf' ? "l'hiver" : PERIODES[per];
     $('#h-risque').textContent = `Le risque de vague de froid, date par date`;
     const pf = fisher(A.mois.djf.k, A.mois.djf.n - A.mois.djf.k, P2.mois.djf.k, P2.mois.djf.n - P2.mois.djf.k);
     essentiel('#ess-risque', deux ? `Un jour ${per === 'djf' ? "d'hiver" : (/^[aeiouy]/.test(ou) ? "d'" : 'de ') + ou} pris au hasard tombait dans une vague de froid *${fmt(A.mois[per].j, 1)}\u00a0%* du temps, de ${A.nom}, contre *${fmt(P2.mois[per].j, 1)}\u00a0%* de ${P2.nom}. ${A.mois[per].k} hivers touchés sur ${A.mois[per].n}, puis ${P2.mois[per].k} sur ${P2.mois[per].n}.`
       : `Le risque culmine autour du *${nomDate(pic.md)}* : *${PCQ(pic.s)}*, soit *${unSur(pic.s)}* en vague de froid ce jour-là. ${per === 'djf' ? `Sur l'hiver entier, *${PCQ(pm(R, 'djf'))}* des hivers en ont connu au moins une.` : `*${R.mois[per].k} hivers sur ${R.mois[per].n}* ont connu au moins un jour de vague de froid en ${ou}.`}`);
     // Les quatre cartes : la chance d'en avoir une, puis le risque d'un jour donné. Elles cadrent aussi le graphique
-    $('#mois-risque').replaceChildren(...['dec', 'jan', 'fev', 'djf'].map((c) => { const b = h('button', { type: 'button', class: 'cm rq ' + c + (c === 'djf' ? ' hiver' : ''), 'aria-pressed': String(c === per) }, [h('span', { class: 'cm-n', text: c === 'djf' ? 'Hiver' : MOIS3[c].nom }), deux ? h('b', { class: 'cm-v rq-2' }, [h('span', { class: 'av', text: fmt(pm(A, c)) }), h('i', { text: '→' }), h('span', { class: 'ap', text: PCQ(pm(P2, c)).replace(/,\d/, '') })]) : h('b', { class: 'cm-v', text: fmt(pm(R, c)) + '\u00a0%' }), h('span', { class: 'rq-p', 'aria-hidden': 'true' }, [h('i')]), h('span', { class: 'rq-s', text: 'des hivers touchés' }), h('span', { class: 'rq-s', text: deux ? `${tel ? 'Par jour' : 'Un jour donné'} : ${fmt(A.mois[c].j, 1)} → ${fmt(P2.mois[c].j, 1)}\u00a0%` : `${tel ? 'Par jour' : 'Un jour donné'} : ${PCQ(R.mois[c].j)}` })]);
+    $('#mois-risque').replaceChildren(...['dec', 'jan', 'fev', 'djf'].map((c) => { const b = h('button', { type: 'button', class: 'cm rq ' + c + (c === 'djf' ? ' hiver' : ''), 'aria-pressed': String(c === per) }, [h('span', { class: 'cm-n', text: c === 'djf' ? 'Hiver' : tel ? MOIS3[c].court[0].toUpperCase() + MOIS3[c].court.slice(1) : MOIS3[c].nom }), deux ? h('b', { class: 'cm-v rq-2' }, [h('span', { class: 'av', text: fmt(pm(A, c)) }), h('i', { text: '→' }), h('span', { class: 'ap', text: PCQ(pm(P2, c)).replace(/,\d/, '') })]) : h('b', { class: 'cm-v', text: fmt(pm(R, c)) + '\u00a0%' }), h('span', { class: 'rq-p', 'aria-hidden': 'true' }, [h('i')]), h('span', { class: 'rq-s', text: 'des hivers touchés' }), h('span', { class: 'rq-s', text: deux ? `${tel ? 'Par jour' : 'Un jour donné'} : ${fmt(A.mois[c].j, 1)} → ${fmt(P2.mois[c].j, 1)}\u00a0%` : `${tel ? 'Par jour' : 'Un jour donné'} : ${PCQ(R.mois[c].j)}` })]);
       b.querySelector('.rq-p i').style.width = (deux ? pm(P2, c) : pm(R, c)).toFixed(1) + '%'; b.addEventListener('click', () => { if (c === etat.cadre.risque) return; etat.cadre.risque = c; delete etat.sel.risque; etat.animeJusqua = performance.now() + 60; risqueVagues(); typo(); $(`#mois-risque .${c}`).focus({ preventScroll: true }); }); return b; }));
     $('#legend-risque').replaceChildren(...(deux ? [itemLegende(cle('k-comp', 'var(--comp-a)'), 'Avant : ' + A.nom), itemLegende(cle('k-comp', 'var(--comp-b)'), 'Après : ' + P2.nom)] : [itemLegende(h('i', { class: 'k-rq' }), 'Risque lissé sur 15 jours'), itemLegende(h('i', { class: 'k-rqj' }), 'Part des hivers touchés, jour par jour'), itemLegende(cle('k-ci'), 'Incertitude à 95 %')]));
 
@@ -4445,6 +4575,121 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
     $('#aide-risque').textContent = deux ? `Deux moitiés de même longueur, ${A.n} hivers chacune. Chaque courbe donne la part des hivers qui étaient en vague de froid à cette date, lissée sur 15 jours. L'espace entre les deux montre ce que le risque a perdu, ou gagné. Touche un mois au-dessus pour l'agrandir.` : `À chaque date, on compte les hivers qui étaient en vague de froid ce jour-là. Les barres donnent cette part, jour par jour ; la courbe la lisse sur 15 jours, comme les normales du site, car une date isolée dépend beaucoup du hasard. Le voile clair est l'incertitude à 95 %. Touche un mois au-dessus pour l'agrandir.`;
     $('#note-risque').textContent = `C'est une fréquence observée depuis l'hiver ${labelHiver(C.hivers[0].hiver)}, pas une prévision. ` + (deux ? `L'écart entre les deux moitiés, sur le nombre d'hivers touchés (${A.mois.djf.k} puis ${P2.mois.djf.k}), est ${pf < 0.05 ? 'significatif' : 'non significatif'} au seuil de 5 % (test exact de Fisher, ${fmtP(pf)}). ` : `Incertitude calculée en retirant 1 000 fois des hivers au hasard, avec remise. `) + `Tout début décembre et fin février, le risque est un peu sous-estimé : une vague commencée fin novembre ou finie en mars n'est comptée que pour ses jours d'hiver. Le 29 février, trop rare, n'est pas affiché.`;
   }
+  // ---------- L'accueil : la station en six questions, chacune mène à son détail ----------
+  function vueAccueil() {
+    const m = C.meta, s = etat.slug, N = normalesDe(C), H = N.hiver, K = recordsDe(C), clic = (f) => (ev) => { if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return; ev.preventDefault(); f(); };
+    const l = C.hivers.filter((x) => x.complet && x.anomalie != null), der = l[l.length - 1], dix = l.slice(-10), doux = dix.filter((x) => x.anomalie > 0).length, T = (m.tendances || {}).anomalie || {};
+    // Une carte : la question, la réponse en grand, une phrase, un petit dessin, et le lien vers le détail
+    const carte = (o) => { const a = h('a', { class: 'ac ' + o.cl, href: '#' + s + o.href, 'data-cible-de': o.g }, [h('span', { class: 'ac-q' }, [h('i', null, [icone(o.ic)]), h('span', { text: insec(o.q) })]), o.v ? h('span', { class: 'ac-r' }, [h('b', { class: 'ac-v' + (o.ton ? ' ' + o.ton : ''), text: o.v }), h('span', { class: 'ac-u', text: o.u })]) : null, o.t ? h('span', { class: 'ac-t', text: o.t }) : null, o.dessin, o.dessin2, h('span', { class: 'ac-l' }, [h('span', { text: o.lien }), icone(CHEVRON.d, 'fl2')])]); a.addEventListener('click', clic(o.aller)); return a; };
+    const L = [], DH = datesHiver(C), nD = DH.length, nomsMois = (cl) => h('span', { class: 'ac-mo' + (cl || ''), 'aria-hidden': 'true' }, CLES_MOIS.map((k) => { const e = h('small', { text: MOIS3[k].nom }); e.style.setProperty('--c', `var(--mois-${k})`); return e; }));
+    const cadre = (W, HH) => el('svg', { viewBox: `0 0 ${W} ${HH}`, preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+
+    // 1. Un hiver normal
+    const fait = (ic, cl, v, t) => h('span', { class: 'ac-f ' + cl }, [icone(ic), h('b', { text: v }), h('small', { text: t })]), eN = (v) => normaleEau(s, v, 'djf');
+    const nb = Math.min(...DH.map((q) => q.c.tn)), nh = Math.max(...DH.map((q) => q.c.tx)), yn = (v) => 6 + 88 * (nh - v) / (nh - nb), xn = (i) => 300 * i / (nD - 1), tr = (ch) => DH.map((q, i) => `${xn(i).toFixed(1)},${yn(q.c[ch]).toFixed(1)}`), cn = cadre(300, 100), pasLibre = { 'vector-effect': 'non-scaling-stroke' };
+    el('path', { d: 'M' + tr('tx').join('L') + 'L' + tr('tn').reverse().join('L') + 'Z', class: 'nb' }, cn); for (const ch of ['tn', 'tx', 't']) el('path', Object.assign({ d: 'M' + tr(ch).join('L'), class: 'nl ' + ch }, pasLibre), cn);
+    const L0 = [h('i', { class: 'nz tx', text: 'jour' }), h('i', { class: 'nz tn', text: 'nuit' })]; L0[0].style.top = yn(DH[nD - 1].c.tx) + '%'; L0[1].style.top = yn(DH[nD - 1].c.tn) + '%';
+    L.push(carte({ cl: 'a-norm', g: 'normales', ic: IC.calendrier, href: '/normales', q: 'À quoi ressemble un hiver normal ?', v: fmtT(H.tm), u: 'de moyenne, jour et nuit',
+      dessin: h('span', { class: 'ac-fs' }, [fait('M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z', 'gel', fmtT(H.tn), 'la nuit'), fait(IC.thermo, 'tx', fmtT(H.tx), 'le jour'), fait('M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9', 'froid', `${fmt(H.gel)} ${pluriel(Math.round(H.gel), 'jour', 'jours')}`, 'de gel'), eN('rr') ? fait(IC.goutte, 'rr', uni(eN('rr').v, 'rr'), 'de pluie') : null, eN('so') ? fait(IC.soleil, 'so', uni(eN('so').v, 'so'), 'de soleil') : null, fait('M3.500 5h17M6 5l2 8.500L10 5M10 5l2.500 14.500L15 5M15 5l1.700 6L18.500 5', 'glace', `${fmt(H.sans_degel, H.sans_degel < 0.05 ? 0 : 1)} j`, 'sans dégel')]), dessin2: h('span', { class: 'ac-g normal' }, [h('span', { class: 'ac-c' }, [cn, ...L0]), nomsMois(' sobre')]),
+      lien: 'Normales et records', aller: () => allerA2(affichage('normales')) }));
+
+    // 2. Ce qui change
+    const amax = Math.max(...l.map((x) => Math.abs(x.anomalie))), W = 10, HB = 100, barres = el('svg', { viewBox: `0 0 ${C.hivers.length * W} ${HB}`, preserveAspectRatio: 'none', 'aria-hidden': 'true' }), y0 = HB * Math.max(...l.map((x) => x.anomalie), 0) / (Math.max(...l.map((x) => x.anomalie), 0) - Math.min(...l.map((x) => x.anomalie), 0)), ech = HB / (Math.max(...l.map((x) => x.anomalie), 0) - Math.min(...l.map((x) => x.anomalie), 0));
+    C.hivers.forEach((x, i) => { if (x.anomalie == null) return; const q = Math.max(1, Math.abs(x.anomalie) * ech), r = el('rect', { x: i * W + 1.3, y: x.anomalie > 0 ? y0 - q : y0, width: W - 2.6, height: q, class: 'ab ' + ton(x.anomalie) }, barres); r.style.fillOpacity = (0.5 + 0.5 * Math.abs(x.anomalie) / amax).toFixed(2); if (!x.complet) r.style.fillOpacity = 0.25; });
+    const an1 = C.hivers[0].hiver, an2 = C.hivers[C.hivers.length - 1].hiver, reps = [an1, ...[1990, 2000, 2010, 2020].filter((a) => a - an1 > 4 && an2 - a > (innerWidth <= 1080 ? 6 : 3)), an2];
+    L.push(carte({ cl: 'a-evo', g: 'tendances', ic: IC.barres, href: '/tendances', q: 'Est-ce que les hivers changent ?', v: signe(T.pente_decennie, 2) + '\u00a0°C', ton: ton(T.pente_decennie), u: 'tous les 10 ans',
+      t: `${doux === dix.length ? 'Les 10 derniers hivers ont tous été plus doux' : doux === 0 ? 'Aucun des 10 derniers hivers n\'a été plus doux' : `${doux} des ${dix.length} derniers hivers ${doux > 1 ? 'ont été plus doux' : 'a été plus doux'}`} que la normale.${estSig(T) ? '' : ' La tendance reste trop faible pour écarter le hasard.'}`,
+      dessin: h('span', { class: 'ac-g barres' }, [barres, h('span', { class: 'ac-ans', 'aria-hidden': 'true' }, reps.map((a) => { const e = h('small', { text: String(a) }), p = (a - an1 + 0.5) / C.hivers.length; e.style.left = 100 * p + '%'; if (a === an1) e.className = 'g'; if (a === an2) e.className = 'd'; return e; }))]),
+      lien: "L'évolution, année après année", aller: () => allerA2(affichage('tendances', 'stats'), () => { etat.tper = 'djf'; etat.mes = 't'; }) }));
+
+    // 3. Le dernier hiver
+    const mois = CLES_MOIS.map((k) => { const x = serieTemp(C, k, 't').serie.find((q) => q.hiver === der.hiver); return { k, v: x && x.complet ? x.anomalie : null }; });
+    const rgD = new Map(DH.map((q, i) => [q.md, i])), J = (C.parHiver.get(der.hiver) || []).filter((j) => j.t != null && rgD.has(j.d.slice(5))).map((j) => ({ i: rgD.get(j.d.slice(5)), e: j.t - DH[rgD.get(j.d.slice(5))].t })), jh = Math.max(0.1, ...J.map((q) => q.e)), jb = Math.min(-0.1, ...J.map((q) => q.e)), je = 100 / (jh - jb), dj = cadre(nD * 10, 100);
+    for (const q of J) el('rect', { x: q.i * 10 + 1.4, y: q.e > 0 ? (jh - q.e) * je : jh * je, width: 7.2, height: Math.max(0.8, Math.abs(q.e) * je), class: 'ab ' + ton(q.e) }, dj);
+    L.push(carte({ cl: 'a-der', g: 'hivers', ic: IC.courbe, href: '/hivers/' + der.hiver, q: `Et l'hiver ${hiverLong(der.hiver)} ?`, v: fmtEcart(der.anomalie), ton: ton(der.anomalie), u: 'par rapport à la normale',
+      t: `${rangSerie(l.map((x) => x.anomalie), der.anomalie).replace(/^./, (c) => c.toUpperCase())} des ${l.length} hivers mesurés.`,
+      dessin: h('span', { class: 'ac-ms' }, mois.map((x) => { const b = h('span', { class: x.v == null || quasiNul(x.v) ? 'neutre' : ton(x.v) }, [h('small', { text: MOIS3[x.k].nom }), h('b', { text: x.v == null ? '—' : signe(x.v, 1) + '°' })]); return b; })), dessin2: h('span', { class: 'ac-g jours' }, [h('span', { class: 'ac-c' }, [dj])]),
+      lien: 'Revoir cet hiver, jour par jour', aller: () => { etat.hiver = der.hiver; delete etat.sel.jour; allerA2(affichage('hivers', 'graphes'), () => { etat.hiver = der.hiver; }); } }));
+
+    // 4. Le risque de vague de froid
+    const R = risqueDe(C), pic = R.L.reduce((a, q) => (q.s > a.s ? q : a)), n = R.L.length, ip = R.L.indexOf(pic), top = pic.s * 1.12 || 1, X = (i) => 300 * i / (n - 1), Y = (v) => 100 - 100 * v / top, svg = el('svg', { viewBox: '0 0 300 100', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+    for (const k of CLES_MOIS) { const I = R.L.map((q, i) => i).filter((i) => R.L[i].m === k), J = I[I.length - 1] < n - 1 ? [...I, I[I.length - 1] + 1] : I, d = J.map((i) => `${X(i).toFixed(1)},${Y(R.L[i].s).toFixed(1)}`).join('L'); el('path', { d: `M${X(J[0])},100L${d}L${X(J[J.length - 1])},100Z`, class: 'ar', style: `fill:var(--mois-${k})` }, svg); el('path', { d: 'M' + d, class: 'al', style: `stroke:var(--mois-${k})`, 'vector-effect': 'non-scaling-stroke' }, svg); }
+    const pt = h('i', { class: 'ac-pt' }); pt.style.left = 100 * ip / (n - 1) + '%'; pt.style.top = Y(pic.s) + '%'; pt.style.setProperty('--c', `var(--mois-${pic.m})`);
+    L.push(carte({ cl: 'a-vdf', g: 'froid', ic: IC.bulles, href: '/vagues/calendrier', q: 'Quel risque de vague de froid ?', v: unSur(pic.s), u: `vers le ${pic.jj === 1 ? '1er' : pic.jj} ${MOIS3[pic.m].nom.toLowerCase()}, au plus fort`, t: `${R.mois.djf.k} hivers sur ${R.mois.djf.n} en ont connu au moins une.`,
+      dessin: h('span', { class: 'ac-g risque' }, [h('span', { class: 'ac-c' }, [svg, pt]), nomsMois()]),
+      lien: 'Le risque, date par date', aller: () => allerA2(affichage('vagues', 'cal')) }));
+
+    // 5. La France entière : l'écart de chaque station pendant le même hiver
+    const F = etat.ordre.map((c) => ({ c, v: ecartDe(c, der.hiver, 'djf', 'fixe') })).filter((x) => x.v != null), plus = F.filter((x) => x.v > 0 && !quasiNul(x.v)).length, moins2 = F.filter((x) => x.v < 0 && !quasiNul(x.v)).length;
+    if (etat.ordre.length > 1 && F.length > 1) {
+      const fr = el('svg', { viewBox: `-14 -14 ${FRANCE.w + 28} ${FRANCE.h + 28}`, class: 'france ac-fr', 'aria-hidden': 'true' }); el('path', { d: FRANCE.d, class: 'terre' }, fr); const ha = el('g', { class: 'ha' }, fr);
+      F.sort((a, b) => (a.c === s) - (b.c === s)).forEach((x) => { const [px, py] = projeter(INDEX[x.c].lon, INDEX[x.c].lat), f = `fill:${couleurRayure(Math.max(-1, Math.min(1, x.v / 3)))}`; el('circle', { cx: px, cy: py, r: 27, style: f }, ha); el('circle', { cx: px, cy: py, r: x.c === s ? 21 : 15, style: f, class: x.c === s ? 'moi' : '' }, fr); });
+      const maj = plus >= moins2;
+      L.push(carte({ cl: 'a-fr', g: 'france', ic: IC.carte, href: '/tendances/cartes', q: 'Et ailleurs en France ?', v: `${maj ? plus : moins2} sur ${F.length}`, ton: maj ? 'chaud' : 'froid', u: `stations plus ${maj ? 'douces' : 'froides'} que la normale, l'hiver ${hiverLong(der.hiver)}`, dessin: fr, lien: 'Toutes les cartes', aller: () => allerA2(affichage('tendances', 'cartes'), () => { etat.sel.anom = der.hiver; etat.tper = 'djf'; etat.mes = 't'; etat.ref = 'fixe'; }) }));
+    }
+
+    // 6. Les records : le thermomètre, d'un extrême à l'autre
+    const a = K.djf.tnBas, b = K.djf.txHaut, mi = Math.floor(a.v / 5) * 5, ma = Math.ceil(b.v / 5) * 5, P = (v) => 100 * (v - mi) / (ma - mi), th = h('span', { class: 'ac-th', 'aria-hidden': 'true' }), pose = (e, x, w) => { e.style.left = P(x) + '%'; if (w != null) e.style.width = P(w) - P(x) + '%'; return e; };
+    const tube = pose(h('i', { class: 'tb' }), a.v, b.v); tube.style.setProperty('--z', (100 * (0 - a.v) / (b.v - a.v)).toFixed(1) + '%');
+    th.append(h('i', { class: 'fd' }), tube, pose(h('i', { class: 'nn' }), H.tn, H.tx), pose(h('em', { text: 'habituel' }), (H.tn + H.tx) / 2), ...Array.from({ length: (ma - mi) / 5 + 1 }, (_, i) => mi + 5 * i).filter((v) => (ma - mi <= 40 || v % 10 === 0)).map((v) => pose(h('small', { class: v === 0 ? 'z' : '', text: fmt(v) + '°' }), v)));
+    const ext = (q, cl, t) => h('span', { class: 'ac-x ' + cl }, [h('small', { text: t }), h('b', { text: fmtT(q.v) }), h('small', { text: 'le ' + q.q })]);
+    L.push(carte({ cl: 'a-rec', g: 'normales', ic: IC.extremes, href: '/normales/records', q: "Jusqu'où le thermomètre est-il allé ?", dessin: h('span', { class: 'ac-rec' }, [ext(a, 'froid', 'Le plus froid'), th, ext(b, 'chaud', 'Le plus doux')]), lien: 'Tous les records', aller: () => { allerA2(affichage('normales')); allerPartie('rec', true); } }));
+
+    $('#bento').classList.toggle('entree', anime()); $('#bento').replaceChildren(...L);
+    $('#note-accueil').textContent = `Un hiver, ici, c'est décembre, janvier et février. La normale est la moyenne des hivers de ${m.hiver_ref[0]} à ${m.hiver_ref[1]}. Une vague de froid, c'est au moins ${m.duree_min} jours de suite sous ${fmtT(m.seuil)} de moyenne${aPic(m) ? `, dont un sous ${fmtT(m.seuil_pic)}` : ''} ${aVille(m.ville)}.`;
+  }
+  // ---------- Les mots techniques, expliqués sur place ----------
+  const MOTS = [
+    ['normale', 'Normale', /\bla normale\b|\bnormale 1991/i, 'La moyenne des 30 hivers de 1991 à 2020. Elle sert de point de comparaison.'],
+    ['tn', 'Tn', /\bTn\b/, 'La température minimale du jour, le plus souvent en fin de nuit.'],
+    ['tm', 'Tm', /\bTm\b/, "La température moyenne du jour : à mi-chemin entre la minimale et la maximale."],
+    ['tx', 'Tx', /\bTx\b/, "La température maximale du jour, le plus souvent dans l'après-midi."],
+    ['gel', 'Jour de gel', /jours? de gel/i, 'Un jour où il passe sous 0 °C, même brièvement.'],
+    ['degel', 'Jour sans dégel', /(?:jours? )?sans dégel/i, 'Un jour où il reste sous 0 °C, même au plus chaud de la journée.'],
+    ['vdf', 'Vague de froid', /vagues? de froid/i, 'Au moins 3 jours de suite parmi les 10 % les plus froids de la station, dont 1 parmi les 5 % les plus froids.'],
+    ['severite', 'Sévérité', /sévérité/i, 'Tous les degrés passés sous le seuil, additionnés jour après jour. Plus la vague est longue et froide, plus le chiffre monte.'],
+    ['itn', 'ITN', /\bITN\b|indicateur thermique national/i, "L'indicateur thermique national : la température moyenne de tout le pays, calculée avec une trentaine de stations."],
+    ['centre', 'Climat centré', /climat centré/i, "La normale de 1991-2020, déplacée pour suivre le climat de chaque époque. Un hiver de 1985 est comparé au climat de 1985, pas à celui d'aujourd'hui."],
+    ['sen', 'Pente de Sen', /(?:pente|tendance) de Sen/i, "Le rythme du changement, année après année. Un hiver exceptionnel, seul, ne suffit pas à le fausser."],
+    ['loess', 'LOESS', /LOESS/, "Une courbe souple qui suit l'évolution de fond, sans les hauts et les bas de chaque hiver."],
+    ['signif', 'Significatif', /(?:non )?significati(?:fs?|ves?)/i, "Une tendance est significative quand le hasard seul en donnerait une aussi nette moins de 5 fois sur 100."],
+    ['mk', 'Mann-Kendall', /Mann-Kendall/, 'Le test qui dit si une tendance est assez nette pour ne pas être due au hasard.'],
+    ['ic', 'Incertitude à 95 %', /incertitude à 95\s%/i, "La marge d'erreur. Plus la zone est large, moins on est sûr de la valeur exacte."],
+    ['percentile', 'Percentile', /percentiles?/i, 'Un seuil qui partage les valeurs. Sous le 10e percentile, on trouve les 10 % les plus basses.'],
+    ['p5', 'P5', /\bP5\b/, 'Le seuil sous lequel tombent les 5 % de valeurs les plus basses.'],
+    ['p10', 'P10', /\bP10\b/, 'Le seuil sous lequel tombent les 10 % de valeurs les plus basses : une fois sur 10.'],
+    ['p50', 'P50', /\bP50\b|\bmédiane\b/i, 'La médiane : la moitié des valeurs sont au-dessus, la moitié en dessous.'],
+    ['p90', 'P90', /\bP90\b/, 'Le seuil que dépassent les 10 % de valeurs les plus hautes : une fois sur 10.'],
+    ['secs', 'Jour de pluie', /jours? de pluie/i, "Un jour où il tombe au moins 1 mm d'eau. En dessous, il compte comme sec."],
+    ['gris', 'Jour sans soleil', /jours? sans soleil/i, 'Un jour avec moins de 6 minutes de soleil.']
+  ];
+  const MOT = Object.fromEntries(MOTS.map((x) => [x[0], x])), insec = (t) => t.replace(/ (?=[;:?!%»]|°C)/g, '\u00a0');
+  // Dans chaque carte, la première fois qu'un mot technique apparaît, il devient touchable
+  function expliquer() {
+    const S = $('.rubrique:not([hidden])'); if (!S || /^(accueil|methode)$/.test(S.id)) return;
+    S.querySelectorAll('.rubrique-intro, .essentiel, .legend, .pastille, .note, .aide p, .t-label, .t-sub').forEach((e) => {
+      if (e.closest('button, a, summary, [hidden]')) return; const zone = e.closest('.card') || S, dans = (k) => [...zone.querySelectorAll(`.mot[data-mot="${k}"]`)].some((b) => (b.closest('.card') || S) === zone);
+      for (const [k, nom, re] of MOTS) {
+        if (k === 'itn' && S.id === 'itn' && zone !== S) continue; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n, r = null;
+        while ((n = w.nextNode())) { if (n.parentElement.closest('.mot, button, a')) continue; r = re.exec(n.data); if (r) break; }
+        if (!r || dans(k)) continue;
+        const deb = r.index + (/^la normale/i.test(r[0]) ? 3 : 0), long = /^normale 1991/i.test(r[0]) ? 7 : r[0].length - (deb - r.index), b = h('button', { type: 'button', class: 'mot', 'data-mot': k, 'aria-label': `${n.data.substr(deb, long)} : voir la définition` }), suite = n.splitText(deb); suite.splitText(long); b.textContent = suite.data; const item = n.parentElement; suite.replaceWith(b);
+        if (item.closest('.legend') && getComputedStyle(item).display.includes('flex')) { const x = h('span', { class: 'txl' }); item.insertBefore(x, n); let q = n; while (q) { const s2 = q.nextSibling; x.appendChild(q); q = s2; } }
+      }
+    });
+  }
+  function preparerMots() {
+    $('#mots-tous').replaceChildren(...MOTS.map(([, nom, , t]) => h('div', null, [h('dt', { text: nom }), h('dd', { text: insec(t) })])));
+    const D = $('#def-mot'); let par = null, y0 = 0; const fermer = () => { if (D.hidden) return; D.hidden = true; if (par) par.setAttribute('aria-expanded', 'false'); par = null; };
+    document.addEventListener('click', (ev) => {
+      const b = ev.target.closest('.mot'); if (!b) { if (!D.contains(ev.target)) fermer(); return; } if (par === b) return fermer(); fermer();
+      const [, nom, , t] = MOT[b.dataset.mot], lien = h('a', { href: '#' + etat.slug + '/methode', text: 'Voir la méthode' }); lien.addEventListener('click', (e) => { e.preventDefault(); fermer(); changerVue('methode', true); });
+      D.replaceChildren(h('strong', { text: nom }), h('p', { text: insec(t) }), lien); D.setAttribute('aria-label', nom); D.hidden = false; par = b; b.setAttribute('aria-expanded', 'true'); y0 = scrollY;
+      const q = b.getBoundingClientRect(), l = D.offsetWidth, hh = D.offsetHeight; D.style.left = Math.max(10, Math.min(innerWidth - l - 10, q.left + q.width / 2 - l / 2)) + 'px'; D.style.top = (q.bottom + 10 + hh > innerHeight - 8 ? Math.max(8, q.top - hh - 10) : q.bottom + 10) + 'px';
+    });
+    addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !D.hidden) { const b = par; fermer(); if (b) b.focus({ preventScroll: true }); } });
+    addEventListener('scroll', () => { if (!D.hidden && Math.abs(scrollY - y0) > 30) fermer(); }, { passive: true }); addEventListener('resize', fermer); addEventListener('popstate', fermer);
+  }
   // ---------- Données -----------------------------------------------------
   const METRIQUES = {
     jours_vdf: { titre: 'Jours de vague de froid par hiver', lib: (v) => fmt(v) + ' j', dec: 0, unite: 'jours', u: ' j' },
@@ -4453,9 +4698,9 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
   };
   const MOIS3 = { dec: { nom: 'Décembre', court: 'déc.', mm: '12' }, jan: { nom: 'Janvier', court: 'janv.', mm: '01' }, fev: { nom: 'Février', court: 'févr.', mm: '02' } };
   const PERIODES = { djf: "l'hiver", dec: 'décembre', jan: 'janvier', fev: 'février' };
-  const VUES = ['normales', 'hivers', 'tendances', 'frequence', 'gel', 'vagues', 'itn', 'methode'];
+  const VUES = ['accueil', 'normales', 'hivers', 'tendances', 'frequence', 'gel', 'vagues', 'itn', 'methode'];
   // sel : la sélection de chaque graphique, indépendante des autres
-  const etat = { slug: null, vue: 'normales', sel: {}, metrique: 'jours_vdf', bul: (() => { try { return localStorage.getItem('portail-vagues') === '3d' ? '3d' : '2d'; } catch (e) { return '2d'; } })(), gel: 'n_gel', norm: 'temp', ref: 'fixe', tper: 'djf', fiche: 'norm', cadre: { norm: 'djf', rec: 'djf', risque: 'djf' }, risq: 'tout', compF: '', cv: 'temp', cvp: 'djf', cvv: { temp: 'tm', gel: 'gel', records: 'froid', eau: 'rr' }, relief: 'plaine', va: 't', vj: 't', vi: 'jour', ip: 'djf', imL: true, vf: 't', fe: 'jour', vg: 'tout', vh: 'graphes', hTm: false, vt: 'stats', mes: 't', ta: 't', up: 'pct', mr: null, cj: 'jour', rc: 'tout', iva: 't', iref: 'fixe', iCourbe: true, iTm: false, hi: null, hiver: null, tri: { cle: 'severite', sens: -1 },
+  const etat = { slug: null, vue: 'accueil', sel: {}, metrique: 'jours_vdf', bul: (() => { try { return localStorage.getItem('portail-vagues') === '3d' ? '3d' : '2d'; } catch (e) { return '2d'; } })(), gel: 'n_gel', norm: 'temp', ref: 'fixe', tper: 'djf', fiche: 'norm', cadre: { norm: 'djf', rec: 'djf', risque: 'djf' }, risq: 'tout', compF: '', cv: 'temp', cvp: 'djf', cvv: { temp: 'tm', gel: 'gel', records: 'froid', eau: 'rr' }, relief: 'plaine', va: 't', vj: 't', vi: 'jour', ip: 'djf', imL: true, vf: 't', fe: 'jour', vg: 'tout', vh: 'graphes', hTm: false, vt: 'stats', mes: 't', ta: 't', up: 'pct', mr: null, cj: 'jour', rc: 'tout', iva: 't', iref: 'fixe', iCourbe: true, iTm: false, hi: null, hiver: null, tri: { cle: 'severite', sens: -1 },
     ordre: [], periode: 'djf', dist: 'densite', comp: '', compV: null, compH: null, pct: 'periode', epTous: false };
   const villes = {};
   let C = null;
@@ -4538,7 +4783,7 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
     // La mesure (température, pluie, soleil) : un seul choix, gardé d'un onglet à l'autre
     document.querySelectorAll('.seg-mes button').forEach((b) => b.addEventListener('click', () => { if (b.dataset.v === etat.mes) return; etat.mes = b.dataset.v; delete etat.sel.cv; etat.animeJusqua = performance.now() + 60; dessinerVue(); }));
     for (const v of ['rr', 'so']) document.querySelectorAll(`#seg-u-${v} button`).forEach((b) => b.addEventListener('click', () => { if (b.dataset.v === etat.up) return; etat.up = b.dataset.v; etat.animeJusqua = performance.now() + 60; dessinerEau(v); typo(); }));
-    preparerMenus(); preparerHivers(); preparerItn(); preparerItnMois(); preparerFrequence(); await eauP;
+    preparerHivers(); preparerItn(); preparerItnMois(); preparerFrequence(); await eauP; preparerMenus(); preparerMots();
     lireAdresse();
     addEventListener('scroll', coller, { passive: true }); addEventListener('scroll', suivrePartie, { passive: true });
     addEventListener('popstate', () => { lireAdresse(); });
@@ -4554,7 +4799,7 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
   function lireAdresse() {
     const [s, a, b] = decodeURIComponent(location.hash.slice(1)).split('/');
     const hv = Number(/^\d{4}$/.test(a || '') ? a : b), cj = /\/carte\/(\d{4}-(?:12|01|02))(-\d\d)?(?:\/(tn|tx))?$/.exec(location.hash);
-    etat.vue = a === 'itn' && avecItn() ? 'itn' : hv ? 'hivers' : a === 'percentiles' || a === 'distribution' ? 'frequence' : a === 'anomalies' ? 'tendances' : VUES.includes(a) && a !== 'itn' ? a : 'normales';
+    etat.vue = a === 'itn' && avecItn() ? 'itn' : hv ? 'hivers' : a === 'percentiles' || a === 'distribution' ? 'frequence' : a === 'anomalies' ? 'tendances' : VUES.includes(a) && a !== 'itn' ? a : 'accueil';
     if (etat.vue === 'itn') { if (hv) etat.hi = hv; } else if (hv) etat.hiver = hv;
     if (etat.vue === 'hivers') { const tb = /\/tableau(?:\/(12|01|02))?$/.exec(location.hash); etat.vh = cj ? 'carte' : tb ? 'tableau' : 'graphes'; if (tb && tb[1]) etat.mr = cleDe('0000-' + tb[1]); }
     if (etat.vue === 'tendances') etat.vt = b === 'cartes' ? 'cartes' : 'stats';
@@ -4563,10 +4808,11 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
     if (etat.vue === 'vagues') etat.vg = { duree: 'duree', severite: 'sev', calendrier: 'cal' }[b] || 'tout';
     if (etat.vue === 'itn') { const im = /\/itn\/mensuel(?:\/(\d{4}))?(?:\/(12|01|02))?$/.exec(location.hash); etat.vi = im ? 'mois' : 'jour'; if (im) { if (im[1]) etat.hi = Number(im[1]); etat.ip = im[2] ? cleDe('0000-' + im[2]) : 'djf'; } }
     if (cj) { etat.cj = cj[2] ? 'jour' : 'mois'; etat.vj = cj[3] || 't'; etat.jourLien = cj[1] + (cj[2] || '-01'); etat.hiver = hiverDe(etat.jourLien); }
-    changerVille(INDEX[s] ? s : etat.slug || (INDEX.dijon ? 'dijon' : etat.ordre[0]), true);
+    let garde = null; try { garde = localStorage.getItem('portail-station'); } catch (e) { /* stockage bloqué */ }
+    changerVille(INDEX[s] ? s : etat.slug || (INDEX[garde] ? garde : null) || (INDEX.dijon ? 'dijon' : etat.ordre[0]), true);
   }
   function ecrireAdresse(empiler) {
-    const u = '#' + etat.slug + '/' + etat.vue + (etat.vue === 'itn' ? (etat.vi === 'mois' ? '/mensuel' : '') + (etat.hi ? '/' + etat.hi : '') + (etat.vi === 'mois' && etat.hi && etat.ip !== 'djf' ? '/' + MOIS3[etat.ip].mm : '') : '') + (etat.vue === 'hivers' ? '/' + etat.hiver + (etat.vh === 'carte' && etat.dj ? '/carte/' + etat.dj.slice(0, etat.cj === 'jour' ? 10 : 7) + (etat.vj === 't' ? '' : '/' + etat.vj) : etat.vh === 'tableau' ? '/tableau/' + MOIS3[etat.mr || 'jan'].mm : '') : '') + (etat.vue === 'tendances' && etat.vt === 'cartes' ? '/cartes' : '') + (etat.vue === 'normales' ? { rec: '/records', carte: '/carte', fiche: '/tableau' }[etat.partie] || '' : '') + (etat.vue === 'frequence' ? { rr: '/pluie', so: '/soleil' }[etat.vf] || '' : '') + (etat.vue === 'vagues' ? { duree: '/duree', sev: '/severite', cal: '/calendrier' }[etat.vg] || '' : '');
+    const u = '#' + etat.slug + (etat.vue === 'accueil' ? '' : '/' + etat.vue) + (etat.vue === 'itn' ? (etat.vi === 'mois' ? '/mensuel' : '') + (etat.hi ? '/' + etat.hi : '') + (etat.vi === 'mois' && etat.hi && etat.ip !== 'djf' ? '/' + MOIS3[etat.ip].mm : '') : '') + (etat.vue === 'hivers' ? '/' + etat.hiver + (etat.vh === 'carte' && etat.dj ? '/carte/' + etat.dj.slice(0, etat.cj === 'jour' ? 10 : 7) + (etat.vj === 't' ? '' : '/' + etat.vj) : etat.vh === 'tableau' ? '/tableau/' + MOIS3[etat.mr || 'jan'].mm : '') : '') + (etat.vue === 'tendances' && etat.vt === 'cartes' ? '/cartes' : '') + (etat.vue === 'normales' ? { rec: '/records', carte: '/carte', fiche: '/tableau' }[etat.partie] || '' : '') + (etat.vue === 'frequence' ? { rr: '/pluie', so: '/soleil' }[etat.vf] || '' : '') + (etat.vue === 'vagues' ? { duree: '/duree', sev: '/severite', cal: '/calendrier' }[etat.vg] || '' : '');
     if (u === location.hash) return;
     try { history[empiler ? 'pushState' : 'replaceState'](null, '', u); } catch (e) { /* page ouverte en file:// selon le navigateur */ }
   }
@@ -4586,14 +4832,15 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
       if (!ok) { main.classList.remove('attente'); return echec(slug); }
     }
     main.classList.remove('attente'); const e = document.getElementById('echec'); if (e) e.remove();
-    etat.slug = slug; C = villes[slug]; $('#nom-ville').textContent = INDEX[slug].ville; $('#bouton-ville').classList.toggle('long', INDEX[slug].ville.length > 11);
+    if (!depuisAdresse) { try { localStorage.setItem('portail-station', slug); } catch (e) { /* stockage bloqué */ } }   // la station choisie est retrouvée à la prochaine visite
+    etat.slug = slug; C = villes[slug]; barreVille(slug); $('#bouton-ville').classList.toggle('long', INDEX[slug].ville.length > 11);
     if (etat.relief !== 'tout') etat.relief = reliefDe(slug);   // la catégorie affichée suit la station ouverte
     const hv = C.hivers.map((x) => x.hiver);
     if (!hv.includes(etat.hiver) && !(etat.vue === 'hivers' && etat.vh === 'carte')) { const av = C.hivers.filter((x) => x.n_episodes > 0); etat.hiver = av.length ? av[av.length - 1].hiver : hv[hv.length - 1]; }
     delete etat.sel.bulles; delete etat.sel.jour; if (etat.jourLien) { etat.sel.jour = etat.dj = etat.jourLien; delete etat.jourLien; } delete etat.sel.cj; delete etat.sel.dist; delete etat.sel.cv;
     if (etat.compF === slug) etat.compF = '';
     document.querySelectorAll('[data-ville]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ville === slug)));
-    entete(); alerteVersion(); methode(); pied();
+    alerteVersion(); methode(); pied();
     changerVue(etat.vue, false, depuisAdresse); if (etat.vue === 'normales' && depuisAdresse && etat.partie) allerPartie(etat.partie);
   }
 
@@ -4601,6 +4848,12 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
     const t = `Les données ${deVille(INDEX[slug].ville)} n'ont pas pu être chargées. Vérifie ta connexion, puis réessaie.`;
     if (!C) $('#lede').textContent = t;
     let a = document.getElementById('echec'); if (!a) { a = h('div', { class: 'alerte', id: 'echec', role: 'alert' }); $('#main').prepend(a); } a.textContent = t;
+  }
+
+  // La barre de la station : son nom, son lieu, et ses hivers en rayures, du plus ancien au plus récent
+  function barreVille(s) {
+    const R = INDEX[s], n = R.anom.length, m = Math.max(...R.anom.map((x) => Math.abs(x || 0)), 1e-9), pc = (i) => (100 * i / n).toFixed(2) + '%'; $('#nom-ville').textContent = R.ville; const dep = R.nom_dep && R.nom_dep !== R.ville ? R.nom_dep : ''; $('#lieu-ville').replaceChildren(document.createTextNode(dep || `${fmt(R.alti)}\u00a0m`), ...(dep ? [h('span', { class: 'bv-a', text: `, ${fmt(R.alti)}\u00a0m` })] : [])); $('#bouton-ville').classList.toggle('tres-long', R.ville.length > 13);
+    $('#raies-ville').style.background = `linear-gradient(90deg, ${R.anom.map((v, i) => `${v == null ? 'transparent' : couleurRayure(v / m)} ${pc(i)} ${pc(i + 1)}`).join(', ')})`; $('#bouton-ville').setAttribute('aria-label', `Station : ${R.ville}. Changer de station`);
   }
 
   // Barre collante : dès qu'elle touche le haut de l'écran, elle se resserre pour laisser la place à la page.
@@ -4616,9 +4869,9 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
 
   // Une seule rubrique à la fois : dessinée quand on l'ouvre
   function changerVue(v, parClic) {
-    if (parClic) etat.partie = null; etat.vue = v; entete(); if (v !== 'hivers') arreterJours();
+    if (parClic) etat.partie = null; etat.vue = v; if (v !== 'hivers') arreterJours();
     document.querySelectorAll('.rubrique').forEach((r) => { r.hidden = r.id !== v; });
-    document.querySelectorAll('[data-cible]').forEach((a) => { if (a.dataset.cible === v) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); a.setAttribute('href', '#' + etat.slug + '/' + a.dataset.cible); });
+    document.querySelectorAll('[data-cible]').forEach((a) => a.setAttribute('href', '#' + etat.slug + ({ accueil: '', froid: '/vagues', france: '/itn' }[a.dataset.cible] ?? '/' + a.dataset.cible)));
     const op = $('#options'), miennes = op.querySelectorAll('[data-pour]'); op.dataset.vue = v;
     miennes.forEach((o) => { o.hidden = o.dataset.pour !== v; }); op.hidden = ![...miennes].some((o) => !o.hidden);
     etat.animeJusqua = performance.now() + 60;
@@ -4629,6 +4882,7 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
     }
   }
   const DESSINS = {
+    accueil: () => vueAccueil(),
     normales: () => pageNormales(),
     tendances: () => vueTendances(),
     hivers: () => vueHivers(),
@@ -4672,12 +4926,14 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
 
   function entete() {
     const m = C.meta;
-    if (etat.vue === 'itn') {   // la seule rubrique qui ne parle pas de la station choisie
-      document.title = 'Hiver Scope · ITN'; $('#titre').replaceChildren(document.createTextNode('Le climat hivernal '), h('span', { class: 'grad', text: 'en France' }));
-      return void ($('#lede').textContent = `Indicateur thermique national, de 1980-81 à ${C.hivers[C.hivers.length - 1].label} : chaque jour d'hiver, comparé à sa normale.`);
+    if (document.body.dataset.groupe === 'france') {   // le seul onglet qui ne parle pas de la station choisie
+      document.title = 'Hiver Scope · France'; $('#titre').replaceChildren(document.createTextNode('Le climat hivernal '), h('span', { class: 'grad', text: 'en France' }));
+      return void ($('#lede').textContent = `${etat.ordre.length} stations, 46 hivers, de 1980-81 à ${C.hivers[C.hivers.length - 1].label}.`);
     }
     document.title = 'Hiver Scope · ' + m.ville;
-    $('#titre').replaceChildren(document.createTextNode('Le climat hivernal ' + avecPrep(m.ville)[0]), h('span', { class: 'grad', text: avecPrep(m.ville)[1] }));
+    // Le nom de la station, dans le titre, ouvre le choix de la station
+    const bref = etat.vue === 'accueil', bv = h('button', { type: 'button', class: 'titre-ville', 'aria-haspopup': 'dialog', 'aria-label': `${m.ville} : changer de station` }, [h('span', { class: 'grad', text: avecPrep(m.ville)[1] }), etat.ordre.length > 1 ? icone('M6 9.500l6 6 6-6', 'fl') : null]); bv.addEventListener('click', ouvrirChoix);
+    $('#titre').replaceChildren(document.createTextNode((bref ? "L'hiver " : 'Le climat hivernal ') + avecPrep(m.ville)[0]), bv, ...(bref ? [document.createTextNode(' en bref')] : []));
     $('#lede').replaceChildren(document.createTextNode(`Station ${m.station}${m.nom_dep && m.nom_dep !== m.ville ? ' (' + m.nom_dep + ')' : ''}, ${fmt(m.alti)} m. ${C.hivers.length} hivers, de ${C.hivers[0].label} à ${C.hivers[C.hivers.length - 1].label}`), h('span', { class: 'lg', text: `, comparés à la normale ${m.hiver_ref[0]}-${m.hiver_ref[1]}` }), document.createTextNode('.'));
   }
   const poserTuiles = (id, l) => $(id).replaceChildren(...l.map((x) => h('div', { class: 'tile ' + x.c }, [h('div', { class: 't-label', text: x.l }), h('div', { class: 't-value', text: x.v }), x.s ? h('div', { class: 't-sub', text: x.s }) : null])));
@@ -5373,6 +5629,7 @@ button.kpi[aria-pressed="true"] { background: color-mix(in srgb, var(--o) 24%, t
         if (t !== n.data) n.data = t;
       }
     });
+    expliquer();
   }
 
   // ---------- Thème sombre (par défaut) ou clair --------------------------
