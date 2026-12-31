@@ -1310,8 +1310,6 @@ dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width
 .humide { --t: var(--humide); --tv: var(--humide-2); } .sec { --t: var(--sec); --tv: var(--sec-2); } .soleil { --t: var(--soleil); --tv: var(--soleil-2); } .gris { --t: var(--gris); --tv: var(--gris-2); }
 .theme .soleil { --t: initial; }
 
-/* ---- Trois affichages ---- */
-.menu-vues.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); } .menu-vues button[hidden] { display: none; }
 
 /* ---- Hivers, Graphiques ---- */
 .tete-hiver { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px 24px; margin-bottom: 16px; } .tete-hiver h3 { margin: 0; }
@@ -1335,11 +1333,6 @@ dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width
 .tiles:is(.trois, .cinq) .t-value { font-size: 1.5rem; } .tiles.six:is(.sept, .huit) .tile { padding-left: 13px; padding-right: 10px; } .tiles.six:is(.sept, .huit) .tile::before { left: 13px; right: 13px; }
 
 /* ---- Hivers, Tableau ---- */
-.duo-releve { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); grid-template-rows: auto 1fr; gap: 30px 34px; align-items: start; margin-top: 18px; } .col-stats { grid-area: 1 / 2; } .col-bilan { grid-area: 2 / 2; } .col-jours { grid-area: 1 / 1 / 3 / 2; }
-.titre-col { margin: 0 0 12px; font: 650 1.0625rem/1.2 var(--titre); color: var(--fort); }
-.stats-m { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; } .stats-m > div { min-width: 0; padding: 13px 13px 12px; border-radius: 14px; background: color-mix(in srgb, var(--t) 8%, var(--surface-2)); }
-.stats-m span { display: block; font-size: .8438rem; line-height: 1.25; color: var(--ink-2); } .stats-m b { display: block; margin: 8px 0 8px; font: 750 1.75rem/1 var(--titre); letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: color-mix(in oklab, var(--t) 62%, var(--nav-clair)); white-space: nowrap; } .stats-m .neutre b { color: var(--fort); } .stats-m .nul b { color: var(--muted); } .stats-m b small { font: 600 .9375rem/1 var(--titre); color: var(--ink-2); }
-.stats-m p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 9px; margin: 0; font-size: .8125rem; line-height: 1.3; color: var(--ink-2); } .stats-m i { font: 700 .9688rem/1.2 var(--titre); font-style: normal; color: var(--ink); white-space: nowrap; } .stats-m i.m { color: var(--e); } .stats-m em { font-style: normal; white-space: nowrap; }
 i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; } .releve table { max-width: none; } #card-releve .rel-bas { display: flex; } .astuce { color: var(--muted); }
 .bilan-h { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; } .bilan-h :is(th, td) { white-space: normal; padding: 8px 6px; border-bottom: 1px solid var(--grid); text-align: center; vertical-align: middle; } .bilan-h th:first-child { width: 25%; text-align: left; padding-left: 12px; }
 .bilan-h thead th { padding: 0 6px 8px; border-bottom: 2px solid var(--o); font: 650 1.0313rem/1.2 var(--titre); color: var(--fort); } .bilan-h thead button { width: 100%; min-height: 42px; padding: 6px 8px; border: 1.5px solid transparent; border-radius: 11px; background: var(--wash); font: 650 1rem/1.15 var(--titre); display: block; text-align: center; color: var(--ink); cursor: pointer; } .bilan-h thead button:hover { border-color: var(--o); } .bilan-h thead button[aria-pressed="true"] { background: var(--o); color: var(--nav-texte); }
@@ -1350,27 +1343,70 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
 .card.ps { --o: var(--t); } #card-rr { --o: var(--rr); } #card-so { --o: var(--so); } .card.ps[hidden] { display: none; } .card.ps.sans { padding-bottom: 22px; } .card.ps.sans :is(.aide, .lecture, .legend, .chart) { display: none; }
 :is(#chart-rr, #chart-so) .grid { stroke: var(--fort); stroke-opacity: .075; } :is(#chart-rr, #chart-so) .axis { display: none; } :is(#chart-rr, #chart-so) .col-sel { fill-opacity: .07; } :is(#legend-rr, #legend-so) .k-points { border-top: 2px dashed var(--k); } :is(#legend-rr, #legend-so) .k-ci { box-sizing: border-box; border: 1px dashed color-mix(in srgb, var(--fort) 42%, transparent); background: color-mix(in srgb, var(--fort) 9%, transparent); }
 .ec-b.humide { --a: var(--ec-humide-a); } .ec-b.sec { --a: var(--ec-sec-a); } .ec-b.soleil { --a: var(--ec-soleil-a); } .ec-b.gris { --a: var(--ec-gris-a); } .ec-val:is(.humide, .soleil, .sec) text { fill: #07121C; } .ec-val.humide { --t: #2FE0AC; } .ec-val.sec { --t: #FFB05A; } .ec-val.soleil { --t: #FFE04A; } .ec-val.gris { --t: #5A65AE; }
-.var-carte { width: fit-content; max-width: 100%; margin: 0 0 18px; } .var-carte[hidden] { display: none; } .k-carre:is(.rr, .so) { background: var(--t); } .r-tube.rr { background: linear-gradient(90deg, var(--humide-1), var(--rr)); box-shadow: 0 0 calc(10px * var(--lueur)) -2px var(--rr); } .r-tube.so { background: linear-gradient(90deg, var(--soleil-1), var(--so)); box-shadow: 0 0 calc(10px * var(--lueur)) -2px var(--so); }
-.k-pt { width: 11px; height: 11px; border-radius: 50%; background: color-mix(in srgb, var(--t) 62%, transparent); } .k-pt.der { background: var(--fort); } .k-norme-v { width: 3px; height: 16px; border-radius: 2px; background: var(--fort); }
-.ps-cent { stroke: var(--fort); stroke-opacity: .28; stroke-dasharray: 2 5; } .ps-sep { stroke: var(--grid); } .ps-nom { font: 700 17px/1 var(--titre); fill: var(--fort); } .ps-norme { font: 700 19px/1 var(--titre); fill: color-mix(in oklab, var(--t) 74%, var(--nav-clair)); font-variant-numeric: tabular-nums; } .etroit .ps-nom { font-size: 16px; } .etroit .ps-norme { font-size: 17px; }
-.ps-piste { fill: var(--t); fill-opacity: .16; } .ps-pt { fill: var(--t); fill-opacity: .55; } .ps-pt.der { fill: var(--fort); fill-opacity: 1; } .ps-n { stroke: var(--fort); stroke-width: 3; stroke-linecap: round; } .ps-anneau { fill: none; stroke: var(--fort); stroke-width: 2.2; }
-.ps-rec { font-size: 13px; fill: var(--ink-2); font-variant-numeric: tabular-nums; } .ps-rec .v { font: 700 14.5px/1 var(--titre); fill: var(--fort); } .etroit .ps-rec { font-size: 12px; } .etroit .ps-rec .v { font-size: 13.5px; } #chart-ps .tick.fort { fill: var(--fort); font-weight: 650; }
-.fiche2.eau { --b: var(--rr); } .fiche2 .vb.rr { --c: var(--rr); --e: var(--rr-clair); } .fiche2 .vb.so { --c: var(--so); --e: var(--so-clair); }
+.k-carre:is(.rr, .so) { background: var(--t); } .r-tube.rr { background: linear-gradient(90deg, var(--humide-1), var(--rr)); box-shadow: 0 0 calc(10px * var(--lueur)) -2px var(--rr); } .r-tube.so { background: linear-gradient(90deg, var(--soleil-1), var(--so)); box-shadow: 0 0 calc(10px * var(--lueur)) -2px var(--so); }
+.fiche2 .vb.rr { --c: var(--rr); --e: var(--rr-clair); } .fiche2 .vb.so { --c: var(--so); --e: var(--so-clair); }
 
-@media (min-width: 1100px) { .raccourcis:not(.retrait) { display: flex; } }
 @media (max-width: 1180px) { .tiles.six:is(.sept, .huit) { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tiles.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 1100px) { .duo-releve { display: block; } .duo-releve > div + div { margin-top: 28px; } }
 @media (max-width: 720px) {
-  .menu-vues.trois { gap: 7px; } .menu-vues.trois button { flex-direction: column; justify-content: center; gap: 6px; padding: 10px 4px; text-align: center; } .menu-vues.trois small { display: none; } .menu-vues.trois b { font-size: 1rem; }
   .tete-hiver { flex-direction: column; align-items: stretch; gap: 14px; margin-bottom: 12px; } .gros-ec > b { font-size: 2.625rem; } .gros-ec > span { font-size: .9375rem; } #legend-jour { order: 0; margin: 0 2px 8px; }
   .tiles:is(.trois, .cinq) { grid-template-columns: 1fr 1fr; } .tiles.six:is(.sept, .huit) { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tiles.six:is(.sept, .huit) .tile { padding: 10px 8px; } .tiles.six:is(.sept, .huit) .tile::before { left: 8px; right: 8px; } .tiles.six:is(.sept, .huit) .t-value { font-size: 1.0625rem; } .tiles.six:is(.sept, .huit) .t-label { font-size: .6875rem; }
-  .stats-m { gap: 7px; } .stats-m > div { padding: 10px 9px 10px; border-radius: 12px; } .stats-m span { font-size: .75rem; min-height: 1.9em; } .stats-m b { margin: 5px 0 6px; font-size: 1.375rem; } .stats-m b small { font-size: .8125rem; } .stats-m p { font-size: .75rem; flex-direction: column; gap: 1px; } .stats-m i { font-size: .875rem; }
   .bilan-h :is(th, td) { padding: 8px 2px; } .bilan-h th:first-child { width: 29%; padding-left: 9px; padding-right: 0; } .bilan-h thead th { padding: 0 2px 7px; font-size: .9375rem; } .bilan-h thead button { min-height: 44px; padding: 4px 2px; font-size: .9375rem; } .bilan-h tbody strong { font-size: .9063rem; } .bilan-h tbody small { font-size: .75rem; } .bilan-h td b { font-size: 1rem; } .bilan-h td i { font-size: .8125rem; }
   #seg-mr { flex: none; padding: 3px; gap: 1px; } #seg-mr button { min-height: 40px; min-width: 50px; padding: 6px 5px; font-size: .9063rem; font-weight: 650; } .opt[data-pour="hivers"] .hiver-btn { min-width: 0; } .lecture.jour .lec-titre strong { font-size: 1.0625rem; white-space: nowrap; } #lec-ecj .lec-tete, #lec-jour .lec-tete { gap: 6px; }
-  .var-carte { width: 100%; } .var-carte button { padding: 8px 6px; } #seg-td button, #seg-fiche button, #seg-cv button { padding-left: 9px; padding-right: 9px; }
+  #seg-fiche button, #seg-cv button { padding-left: 9px; padding-right: 9px; }
 }
-@media (max-width: 345px) { .stats-m b { font-size: 1.1875rem; } .stats-m > div { padding: 9px 6px; } .rel-bas { flex-wrap: wrap; } .releve .v { font-size: .8125rem; } .releve tfoot .moy .v { font-size: .875rem; } .releve tfoot th strong { font-size: .8438rem; } .lecture.jour .lec-titre strong { white-space: normal; } #seg-fiche button, #seg-cv button, #seg-td button { padding-left: 6px; padding-right: 6px; font-size: .8125rem; } .menu-vues.trois b { font-size: .875rem; } #seg-mr button { min-width: 41px; padding: 6px 3px; font-size: .8438rem; } }
+@media (max-width: 345px) { .rel-bas { flex-wrap: wrap; } .releve .v { font-size: .8125rem; } .releve tfoot .moy .v { font-size: .875rem; } .releve tfoot th strong { font-size: .8438rem; } .lecture.jour .lec-titre strong { white-space: normal; } #seg-fiche button, #seg-cv button { padding-left: 6px; padding-right: 6px; font-size: .8125rem; } #seg-mr button { min-width: 41px; padding: 6px 3px; font-size: .8438rem; } }
 @media (min-width: 721px) { #choix-date.par-hiver.sans-jour { width: 640px; } .par-hiver.sans-jour .cdate-c { grid-template-columns: minmax(0, 1fr) 160px; grid-template-rows: none; } .par-hiver.sans-jour section[data-p="a"] { grid-row: auto; } .par-hiver.sans-jour section[data-p="j"] { display: none; } .par-hiver.sans-jour #cd-m { grid-template-columns: 1fr; } }
+
+/* =====================================================================
+   Version 34 : menus déroulants, ruban des années, une seule mesure pour tout le site
+   ===================================================================== */
+body { overflow-anchor: none; }   /* la barre compense elle-même sa hauteur : sans ça, le navigateur corrige une deuxième fois et la page tremble */
+/* ---- L'onglet et le titre ouvrent le même menu ---- */
+.fl { flex: none; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .16s; } [aria-expanded="true"] > .fl { transform: rotate(180deg); }
+.rubriques a .fl { position: absolute; right: 8px; top: 11px; width: 14px; height: 14px; color: var(--o); opacity: .8; } .rubriques a[aria-haspopup] span { padding-right: 15px; }
+.rubriques a[aria-current="true"] small { font-weight: 600; } .compacte .rubriques a[aria-current="true"][aria-haspopup] small { display: block; font-size: .75rem; line-height: 1.05; } .compacte .rubriques a[aria-current="true"][aria-haspopup] { padding-top: 4px; padding-bottom: 4px; gap: 1px; } .compacte .rubriques a .fl { top: 50%; margin-top: -7px; }
+.titre-menu { display: inline-flex; align-items: center; gap: 14px; margin: -6px -14px -6px -6px; padding: 6px 14px 6px 6px; border: 0; border-radius: 18px; background: none; font: inherit; letter-spacing: inherit; color: inherit; text-align: left; cursor: pointer; transition: background .14s; } .titre-menu:hover, .titre-menu[aria-expanded="true"] { background: color-mix(in srgb, var(--o, var(--fort)) 12%, transparent); }
+.titre-menu > span { color: color-mix(in oklab, var(--o, var(--fort)) 78%, var(--nav-clair)); } .titre-menu .fl { width: 26px; height: 26px; color: var(--o, var(--fort)); }
+#h-normales { --o: var(--nav-normales); } #h-hivers { --o: var(--nav-hivers); } #h-tendances { --o: var(--nav-tendances); }
+.menu-rub { position: fixed; z-index: 40; width: min(350px, calc(100vw - 20px)); padding: 8px; border: 1px solid color-mix(in srgb, var(--o) 55%, transparent); border-radius: 18px; background: var(--surface); box-shadow: 0 24px 60px rgba(0, 0, 0, .55), 0 0 calc(34px * var(--lueur)) -12px var(--o); animation: menu-rub .14s ease-out; } .menu-rub[hidden] { display: none; }
+.menu-rub[data-cible-de="normales"] { --o: var(--nav-normales); } .menu-rub[data-cible-de="hivers"] { --o: var(--nav-hivers); } .menu-rub[data-cible-de="tendances"] { --o: var(--nav-tendances); }
+@keyframes menu-rub { from { opacity: 0; transform: translateY(-6px); } } @media (prefers-reduced-motion: reduce) { .menu-rub { animation: none; } .fl { transition: none; } }
+.mr-titre { display: block; padding: 6px 10px 8px; font: 650 .8125rem/1 var(--titre); letter-spacing: .1em; text-transform: uppercase; color: color-mix(in oklab, var(--o) 78%, var(--nav-clair)); }
+.menu-rub button { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 60px; padding: 8px 12px 8px 8px; border: 1.5px solid transparent; border-radius: 13px; background: none; color: var(--ink); text-align: left; cursor: pointer; } .menu-rub button + button { margin-top: 3px; }
+.menu-rub i { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: color-mix(in srgb, var(--o) 18%, transparent); } .menu-rub svg { width: 24px; height: 24px; fill: none; stroke: var(--o); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.menu-rub b { display: block; font: 700 1.125rem/1.2 var(--titre); color: var(--fort); } .menu-rub small { display: block; margin-top: 2px; font-size: .875rem; line-height: 1.3; color: var(--ink-2); }
+.menu-rub button:hover { background: color-mix(in srgb, var(--o) 11%, transparent); } .menu-rub button[aria-checked="true"] { border-color: color-mix(in srgb, var(--o) 70%, transparent); background: color-mix(in srgb, var(--o) 16%, transparent); } .menu-rub button[aria-checked="true"] i { background: var(--o); } .menu-rub button[aria-checked="true"] svg { stroke: var(--nav-texte); }
+
+/* ---- La mesure : température, pluie, soleil ---- */
+.options[data-vue="normales"] { --o: var(--nav-normales); } .seg-mes[hidden], #seg-cvp[hidden], #seg-norm[hidden], #seg-cv[hidden], #seg-cvv[hidden], #seg-fiche[hidden] { display: none; }
+.seg-mes button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; } .seg-mes svg { flex: none; width: 19px; height: 19px; fill: none; stroke: var(--mc); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .seg-mes [data-v="t"] { --mc: #FF6B6B; } .seg-mes [data-v="rr"] { --mc: var(--rr); } .seg-mes [data-v="so"] { --mc: var(--so); }
+.opt .seg-mes button[aria-pressed="true"] { background: var(--mc); color: #07121C; box-shadow: 0 0 calc(18px * var(--lueur)) -4px var(--mc); } .opt .seg-mes button[aria-pressed="true"] svg { stroke: #07121C; } :root[data-theme="light"] .seg-mes [data-v="t"] { --mc: #D93A4C; } :root[data-theme="light"] .opt .seg-mes button[aria-pressed="true"] { color: #FFFFFF; } :root[data-theme="light"] .opt .seg-mes button[aria-pressed="true"] svg { stroke: #FFFFFF; }
+.reference { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 18px; } .reference[hidden] { display: none; } .reference .aide { margin: 0; } .reference .aide[open] { flex: 1 0 100%; } .reference #seg-ref button[aria-pressed="true"] { background: var(--nav-tendances); color: var(--nav-texte); } .reference #seg-ref { --o: var(--nav-tendances); }
+
+/* ---- Le ruban des années ---- */
+.ruban-ans { position: relative; flex: 1 1 300px; min-width: 0; height: 46px; cursor: ew-resize; touch-action: pan-y; -webkit-user-select: none; user-select: none; border-radius: 9px; } .ruban-ans[hidden] { display: none; } .ruban-ans:focus-visible { outline: 2.5px solid var(--o); outline-offset: 4px; }
+.ra-fond { position: absolute; left: 0; right: 0; top: 0; height: 27px; border-radius: 7px; background-color: var(--surface-2); } .ra-marque { position: absolute; top: -4px; height: 35px; min-width: 9px; box-sizing: border-box; border: 2.5px solid var(--fort); border-radius: 5px; box-shadow: 0 0 0 1.5px var(--surface), 0 0 14px -2px rgba(0, 0, 0, .8); pointer-events: none; transition: left .12s ease-out; }
+.ra-ans { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; pointer-events: none; } .ra-ans span, .ra-ans b { position: absolute; bottom: 0; transform: translateX(-50%); font: 550 .75rem/1 var(--titre); font-variant-numeric: tabular-nums; color: var(--ink-2); transition: opacity .1s; } .ra-ans b { font-weight: 750; color: var(--fort); }
+.ra-bulle { position: absolute; z-index: 5; top: calc(100% + 8px); transform: translateX(-50%); padding: 7px 12px; border-radius: 10px; background: var(--fort); color: var(--surface); font: 550 .9063rem/1.2 var(--titre); font-style: normal; white-space: nowrap; pointer-events: none; box-shadow: 0 8px 20px rgba(0, 0, 0, .4); } .ra-bulle b { font-weight: 800; } .ra-bulle[hidden] { display: none; }
+.opt:has(.ruban-ans) { flex-wrap: wrap; } .hiver-btn { min-width: 170px; }
+
+/* ---- Archives, Tableau : le jour par jour, puis le bilan ---- */
+.duo-releve { margin-top: 14px; } .duo-releve > div { max-width: 920px; margin: 0 auto; } .col-bilan { padding-top: 34px; } .col-bilan h3 { margin: 0 0 12px; } #vue-tableau .note { max-width: none; }
+
+/* ---- Normales : pluie et soleil, juste la normale ---- */
+.cm.seul { cursor: default; } .cm.seul .cm-v { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)); } .cm.seul .cm-d { color: var(--ink-2); } .cm.seul:hover { transform: none; } .cm.seul.hiver { border-color: color-mix(in srgb, var(--t) 60%, transparent); } #mois-norm[hidden] { display: none; } #card-norm:has(#chart-norm[hidden]) .mois4 { margin-bottom: 4px; }
+
+@media (max-width: 1100px) and (min-width: 721px) { .opt .ruban-ans { flex: 1 0 100%; } }
+@media (max-width: 720px) {
+  .onglets a .fl { position: absolute; left: 50%; bottom: 1px; width: 9px; height: 9px; margin-left: -4.5px; opacity: .85; } .compacte .onglets a .fl { bottom: 0; } .onglets a[aria-haspopup] { padding-bottom: 5px; }
+  .titre-menu { gap: 11px; } .titre-menu .fl { width: 22px; height: 22px; }
+  .opt .ruban-ans { flex: 1 0 100%; order: 5; height: 38px; margin: 3px 0 1px; } .ra-fond { height: 22px; } .ra-marque { height: 30px; min-width: 10px; } .ra-ans .cinq { display: none; } .ra-ans span, .ra-ans b { font-size: .6875rem; } .hiver-btn { min-width: 0; }
+  .toolbar-wrap.compacte:has(.options:is([data-vue="hivers"], [data-vue="itn"]):not([hidden])) .pilules { display: none; }
+  .opt .seg-mes { flex: 0 1 auto; } .opt[data-pour="tendances"] .seg-mes { flex: none; } .opt[data-pour="tendances"] .seg-mes button, .opt:has(#seg-cvp:not([hidden])) .seg-mes button { min-width: 44px; } .opt[data-pour="tendances"] .seg-mes span, .opt:has(#seg-cvp:not([hidden])) .seg-mes span { display: none; } .opt[data-pour="normales"] .seg-mes:has(+ #seg-cvp[hidden]) { flex: 1 1 auto; } .opt[data-pour="normales"] .seg-mes:has(+ #seg-cvp[hidden]) button { flex: 1; min-height: 40px; font-size: .9375rem; }
+  .reference { gap: 8px; margin-top: 14px; } .reference #seg-ref { width: 100%; } .reference #seg-ref button { flex: 1; }
+}
+@media (max-width: 860px) and (min-width: 721px) { .seg-mes button:not([aria-pressed="true"]) span { display: none; } .seg-mes button { min-width: 46px; } }
+@media (max-width: 345px) { .opt[data-pour="tendances"] .seg-mes button, .opt:has(#seg-cvp:not([hidden])) .seg-mes button { min-width: 36px; padding-left: 4px; padding-right: 4px; } .fiche2 .vb.long { letter-spacing: -.045em; } }
 </style>
 </head>
 <body>
@@ -1398,8 +1434,8 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
   <div class="wrap toolbar">
     <nav class="onglets" id="onglets" aria-label="Rubriques" hidden>
       <a href="#" data-cible="normales"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/></svg></i><span>Normales</span></a>
-      <a href="#" data-cible="hivers"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 14.5l3.6-6 3.4 8.5 3.8-12 3.4 11 2.2-4h2.6"/></svg></i><span>Hivers</span></a>
-      <a href="#" data-cible="tendances"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.5l5.5-5.5 4 3.5L20.5 7M15 6.5h5.800v5.800"/></svg></i><span>Tendances</span></a>
+      <a href="#" data-cible="hivers"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 14.5l3.6-6 3.4 8.5 3.8-12 3.4 11 2.2-4h2.6"/></svg></i><span>Archives</span></a>
+      <a href="#" data-cible="tendances"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.5l5.5-5.5 4 3.5L20.5 7M15 6.5h5.800v5.800"/></svg></i><span>Évolution</span></a>
       <a href="#" data-cible="itn" title="Indicateur thermique national"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.600l8.200 4.700v9.400L12 21.400l-8.200-4.700V7.300z"/><path d="M7.300 13.200l2.500-3.400 2.600 4.700 2.100-2.900h2.300"/></svg></i><span>ITN</span></a>
       <a href="#" data-cible="frequence"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5c4.5 0 5-13 9.5-13s5 13 9.5 13"/><path d="M2.5 19.5h19"/></svg></i><span>Fréquence</span></a>
       <a href="#" data-cible="gel"><i class="puce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.3V5a2.5 2.5 0 0 0-5 0v9.3a4.5 4.5 0 1 0 5 0z"/><path d="M11.5 10v7"/></svg></i><span>Gel</span></a>
@@ -1407,8 +1443,8 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
     </nav>
     <nav class="rubriques" aria-label="Rubriques">
       <a href="#" data-cible="normales"><span>Normales</span><small>et records</small></a>
-      <a href="#" data-cible="hivers"><span>Hivers</span><small>jour par jour</small></a>
-      <a href="#" data-cible="tendances"><span>Tendances</span><small>depuis 1980</small></a>
+      <a href="#" data-cible="hivers"><span>Archives</span><small>jour par jour</small></a>
+      <a href="#" data-cible="tendances"><span>Évolution</span><small>depuis 1980</small></a>
       <a href="#" data-cible="itn" title="Indicateur thermique national"><span>ITN</span><small>en France</small></a>
       <a href="#" data-cible="frequence"><span>Fréquence</span><small>percentiles</small></a>
       <a href="#" data-cible="gel"><span>Gel</span><small>et froid vif</small></a>
@@ -1418,6 +1454,19 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
     <div class="pilules" id="pilules" role="group" aria-label="Choix de la ville"></div>
   </div>
   <div class="options" id="options" hidden><div class="wrap">
+    <div class="opt" data-pour="normales">
+      <div class="seg seg-mes" role="group" aria-label="Mesure affichée" hidden>
+        <button type="button" data-v="t" aria-label="Température"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.300V5a2.500 2.500 0 0 0-5 0v9.300a4.500 4.500 0 1 0 5 0z"/><path d="M11.500 10v7"/></svg><span>Température</span></button>
+        <button type="button" data-v="rr" aria-label="Pluie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200c3.400 4.300 6 7.400 6 10.900a6 6 0 0 1-12 0c0-3.500 2.600-6.600 6-10.900z"/></svg><span>Pluie</span></button>
+        <button type="button" data-v="so" aria-label="Soleil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.400M12 19.100v2.400M2.500 12h2.400M19.100 12h2.400M5.300 5.300l1.700 1.700M17 17l1.700 1.700M5.300 18.700L7 17M17 7l1.700-1.700"/></svg><span>Soleil</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="Période comparée" id="seg-cvp" hidden>
+        <button type="button" data-v="djf">Hiver<b> entier</b></button>
+        <button type="button" data-v="dec"><span class="lg">Décembre</span><span class="ct">Déc.</span></button>
+        <button type="button" data-v="jan"><span class="lg">Janvier</span><span class="ct">Janv.</span></button>
+        <button type="button" data-v="fev"><span class="lg">Février</span><span class="ct">Févr.</span></button>
+      </div>
+    </div>
     <div class="opt" data-pour="hivers">
       <div class="nav-hiver">
         <button type="button" class="rond-btn" id="prev" aria-label="Hiver précédent"></button>
@@ -1439,7 +1488,7 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
         <button type="button" data-v="t" aria-label="Tm, moyenne">Tm</button>
         <button type="button" data-v="tx" aria-label="Tx, maximale">Tx</button>
       </div>
-      <div class="raccourcis" id="raccourcis" role="group" aria-label="Aller à un hiver remarquable"></div>
+      <div class="ruban-ans" id="rb-hivers"></div>
     </div>
     <div class="opt" data-pour="itn">
       <div class="nav-hiver">
@@ -1453,17 +1502,19 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
         <button type="button" data-v="tx" aria-label="Tx, maximale">Tx</button>
         <button type="button" data-v="duo" aria-label="Tn et Tx ensemble"><span class="lg">Tn et Tx</span><span class="ct">Tn+Tx</span></button>
       </div>
+      <div class="ruban-ans" id="rb-itn"></div>
     </div>
     <div class="opt" data-pour="tendances">
+      <div class="seg seg-mes" role="group" aria-label="Mesure affichée" hidden>
+        <button type="button" data-v="t" aria-label="Température"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.300V5a2.500 2.500 0 0 0-5 0v9.300a4.500 4.500 0 1 0 5 0z"/><path d="M11.500 10v7"/></svg><span>Température</span></button>
+        <button type="button" data-v="rr" aria-label="Pluie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200c3.400 4.300 6 7.400 6 10.900a6 6 0 0 1-12 0c0-3.500 2.600-6.600 6-10.900z"/></svg><span>Pluie</span></button>
+        <button type="button" data-v="so" aria-label="Soleil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.400M12 19.100v2.400M2.500 12h2.400M19.100 12h2.400M5.300 5.300l1.700 1.700M17 17l1.700 1.700M5.300 18.700L7 17M17 7l1.700-1.700"/></svg><span>Soleil</span></button>
+      </div>
       <div class="seg" role="group" aria-label="Période affichée" id="seg-tper">
         <button type="button" data-v="djf">Hiver<b> entier</b></button>
         <button type="button" data-v="dec"><span class="lg">Décembre</span><span class="ct">Déc.</span></button>
         <button type="button" data-v="jan"><span class="lg">Janvier</span><span class="ct">Janv.</span></button>
         <button type="button" data-v="fev"><span class="lg">Février</span><span class="ct">Févr.</span></button>
-      </div>
-      <div class="seg" role="group" aria-label="Référence des écarts" id="seg-ref">
-        <button type="button" data-v="fixe"><b>Normale </b>1991-2020</button>
-        <button type="button" data-v="centre"><span class="lg">Climat centré</span><span class="ct">Centré</span></button>
       </div>
     </div>
     <div class="opt" data-pour="frequence">
@@ -1518,22 +1569,6 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
       <div class="lecture" id="lec-rec"></div>
     </section>
 
-    <section class="card neutre ps rr" id="card-ps" aria-labelledby="h-ps" hidden>
-      <div class="card-head"><div>
-        <h3 id="h-ps"></h3>
-        <p class="essentiel" id="ess-ps"></p>
-      </div>
-        <div class="controles"><div class="seg" role="group" aria-label="Mesure affichée" id="seg-ps">
-          <button type="button" data-v="rr">Précipitations</button>
-          <button type="button" data-v="so">Ensoleillement</button>
-        </div></div>
-      </div>
-      <div class="legend" id="legend-ps"></div>
-      <div class="chart" id="chart-ps"></div>
-      <div class="lecture" id="lec-ps"></div>
-      <p class="note" id="note-ps"></p>
-    </section>
-
     <section class="card neutre" id="card-fiche" aria-labelledby="h-fiche">
       <div class="card-head">
         <div>
@@ -1546,7 +1581,6 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
           <button type="button" data-v="norm">Normales</button>
           <button type="button" data-v="froids"><span class="lg">Records de froid</span><span class="ct">Froid</span></button>
           <button type="button" data-v="doux"><span class="lg">Records de douceur</span><span class="ct">Douceur</span></button>
-          <button type="button" data-v="eau" hidden><span class="lg">Pluie et soleil</span><span class="ct">Pluie</span></button>
         </div>
         <label class="field" id="champ-fiche">Comparer à <select id="comp-fiche"></select></label>
       </div>
@@ -1568,15 +1602,8 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
           <button type="button" data-v="temp">Températures</button>
           <button type="button" data-v="gel">Gel</button>
           <button type="button" data-v="records">Records</button>
-          <button type="button" data-v="eau" hidden><span class="lg">Pluie et soleil</span><span class="ct">Pluie</span></button>
         </div>
         <div class="seg" role="group" aria-label="Valeur classée" id="seg-cvv"></div>
-        <div class="seg" role="group" aria-label="Période comparée" id="seg-cvp">
-          <button type="button" data-v="djf">Hiver</button>
-          <button type="button" data-v="dec">Déc.</button>
-          <button type="button" data-v="jan">Janv.</button>
-          <button type="button" data-v="fev">Févr.</button>
-        </div>
       </div>
       <div class="legend" id="legend-cv"></div>
       <div class="cv">
@@ -1599,11 +1626,11 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
       <h2 id="h-tendances"><i class="puce" data-cible-de="tendances"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.5l5.5-5.5 4 3.5L20.5 7M15 6.5h5.800v5.800"/></svg></i><span>Tendances des hivers</span></h2>
       <p class="rubrique-intro" id="intro-anom"></p>
     </div>
-    <div class="menu-vues" id="menu-tend" role="group" aria-label="Choisir l'affichage">
-      <button type="button" data-v="stats"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500h17"/><path d="M6.500 17V11M11 17V5M15.500 17v-8M20 17V7"/></svg></i><span><b>Statistiques</b><small id="mv-stats"></small></span></button>
-      <button type="button" data-v="cartes"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6.500l5.500-2.500 6 2.500 5.500-2.500v13.500l-5.500 2.500-6-2.500-5.500 2.500z"/><path d="M9 4v13.500M15 6.500V20"/></svg></i><span><b>Cartes</b><small id="mv-cartes"></small></span></button>
-    </div>
     <div class="reference" id="bloc-ref">
+      <div class="seg" role="group" aria-label="Référence des écarts" id="seg-ref">
+        <button type="button" data-v="fixe"><b>Normale </b>1991-2020</button>
+        <button type="button" data-v="centre"><span class="lg">Climat centré</span><span class="ct">Centré</span></button>
+      </div>
       <details class="aide"><summary>C'est quoi, le climat centré ?</summary><div id="aide-ref"></div></details>
     </div>
     <div id="vue-stats">
@@ -1675,13 +1702,6 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
         <h3 id="h-tend">La tendance, mois par mois</h3>
         <p class="essentiel" id="ess-tend"></p>
       </div>
-        <div class="seg" role="group" aria-label="Mesure étudiée" id="seg-td">
-          <button type="button" data-v="tn">Tn</button>
-          <button type="button" data-v="t">Tm</button>
-          <button type="button" data-v="tx">Tx</button>
-          <button type="button" data-v="rr">Pluie</button>
-          <button type="button" data-v="so">Soleil</button>
-        </div>
       </div>
       <div class="legend" id="legend-tend"></div>
       <div class="lecture" id="lec-tend"></div>
@@ -1695,11 +1715,6 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
 
     <div id="vue-cartes" hidden>
     <section class="card neutre" id="card-ecarts" aria-labelledby="h-ecarts">
-      <div class="seg grand var-carte" role="group" aria-label="Mesure affichée sur la carte" id="seg-vc" hidden>
-        <button type="button" data-v="t">Température</button>
-        <button type="button" data-v="rr"><span class="lg">Précipitations</span><span class="ct">Pluie</span></button>
-        <button type="button" data-v="so"><span class="lg">Ensoleillement</span><span class="ct">Soleil</span></button>
-      </div>
       <div class="card-head"><div><h3 id="h-ecarts"></h3></div>
         <div class="seg relief" role="group" aria-label="Catégorie de stations" id="seg-relief-ecarts" hidden></div>
       </div>
@@ -1728,11 +1743,6 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
     <div class="rubrique-head">
       <h2 id="h-hivers"><i class="puce" data-cible-de="hivers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 14.5l3.6-6 3.4 8.5 3.8-12 3.4 11 2.2-4h2.6"/></svg></i><span>Un hiver, jour par jour</span></h2>
       <p class="rubrique-intro" id="intro-hivers"></p>
-    </div>
-    <div class="menu-vues trois" id="menu-hivers" role="group" aria-label="Choisir l'affichage">
-      <button type="button" data-v="graphes"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3.500V20.500H21"/><path d="M6.500 14.500l3.500-5 3 6 3.500-9 3 5"/></svg></i><span><b>Graphiques</b><small>Tn, Tx et écarts de chaque jour</small></span></button>
-      <button type="button" data-v="tableau"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="4.500" width="17" height="15.500" rx="2.500"/><path d="M3.500 9.700h17M3.500 14.800h17M9.500 9.700V20"/></svg></i><span><b>Tableau</b><small>Le relevé et le bilan du mois</small></span></button>
-      <button type="button" data-v="carte"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 6.500l5.500-2.500 6 2.500 5.500-2.500v13.500l-5.500 2.500-6-2.500-5.500 2.500z"/><path d="M9 4v13.500M15 6.500V20"/></svg></i><span><b>Carte<span class="lg"> de France</span></b><small id="mv-carte"></small></span></button>
     </div>
     <div id="vue-graphes">
     <section class="card neutre" id="card-jour" aria-labelledby="titre-jour">
@@ -1782,13 +1792,12 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
         <p class="essentiel" id="ess-releve"></p>
       </div></div>
       <div class="duo-releve">
-        <div class="col-stats"><h4 class="titre-col">Le mois en chiffres</h4><div class="stats-m" id="stats-releve"></div></div>
-        <div class="col-jours"><h4 class="titre-col">Jour par jour</h4>
+        <div class="col-jours">
           <div class="releve" id="releve"></div>
           <div class="legend" id="legend-releve"></div>
           <div class="rel-bas"><button type="button" class="voir" id="rel-prev2"></button><button type="button" class="voir" id="rel-next2"></button></div>
         </div>
-        <div class="col-bilan"><h4 class="titre-col" id="h-bilan"></h4>
+        <div class="col-bilan"><h3 id="h-bilan"></h3>
           <table class="bilan-h" id="bilan-hiver" aria-labelledby="h-bilan"></table>
           <p class="note" id="note-bilan"></p>
         </div>
@@ -2655,11 +2664,12 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
     eau: { rr: ['Pluie', 'le cumul de pluie'], nj: ['Jours de pluie', 'le nombre de jours de pluie (1 mm ou plus)'], so: ['Soleil', 'la durée d\'ensoleillement'] }
   };
   function comparerVilles() {
-    const n = etat.ordre.length; $('#card-cv').hidden = n < 2; if (n < 2) return;
+    const n = etat.ordre.length; if (n < 2) return;
     boutonsRelief('#seg-relief', () => { delete etat.sel.cv; comparerVilles(); typo(); });
-    const p = etat.cvp, q = etat.cv === 'eau' && !PS ? 'temp' : etat.cv, w = etat.cvv[q], eauV = q === 'eau', quand = p === 'djf' ? 'hiver entier' : MOIS3[p].nom.toLowerCase(), per = `${C.meta.hiver_ref[0]}-${C.meta.hiver_ref[1]}`, L0 = duRelief(etat.relief).filter((s) => !eauV || normaleEau(s, w, p)), GR = groupes().filter((g) => L0.some((s) => reliefDe(s) === g)), deux = GR.length > 1, seul = !deuxReliefs();
+    const p = etat.cvp, mes = PS ? etat.mes : 't', q = mes === 't' ? etat.cv : 'eau', w = mes === 'so' ? 'so' : etat.cvv[q], eauV = q === 'eau', quand = p === 'djf' ? 'hiver entier' : MOIS3[p].nom.toLowerCase(), per = `${C.meta.hiver_ref[0]}-${C.meta.hiver_ref[1]}`, L0 = duRelief(etat.relief).filter((s) => !eauV || normaleEau(s, w, p)), GR = groupes().filter((g) => L0.some((s) => reliefDe(s) === g)), deux = GR.length > 1, seul = !deuxReliefs();
     // Deuxième choix, propre à l'indicateur : Tn / Tm / Tx, gel / sans dégel, froid / douceur
-    $('#seg-cvv').replaceChildren(...Object.entries(VUES_CV[q]).map(([k, [nom]]) => { const [x, y] = nom.split('<b>'), b = h('button', { type: 'button', 'data-v': k, 'aria-pressed': String(k === w) }, [document.createTextNode(x)]); if (y) b.appendChild(h('b', { text: y.replace('</b>', '') }));
+    $('#seg-cv').hidden = eauV; $('#seg-cvv').hidden = mes === 'so';
+    $('#seg-cvv').replaceChildren(...Object.entries(VUES_CV[q]).filter(([k]) => !eauV || k !== 'so').map(([k, [nom]]) => { const [x, y] = nom.split('<b>'), b = h('button', { type: 'button', 'data-v': k, 'aria-pressed': String(k === w) }, [document.createTextNode(x)]); if (y) b.appendChild(h('b', { text: y.replace('</b>', '') }));
       b.addEventListener('click', () => { if (etat.cvv[q] === k) return; etat.cvv[q] = k; delete etat.sel.cv; comparerVilles(); typo(); $(`#seg-cvv [data-v="${k}"]`).focus({ preventScroll: true }); }); return b; }));
     if (!L0.length) { essentiel('#ess-cv', 'Aucune station de cette catégorie ne mesure cette grandeur.'); for (const c of ['#legend-cv', '#rangs-cv', '#chart-cv', '#lec-cv']) $(c).replaceChildren(); $('#plus-cv').hidden = true; $('#note-cv').textContent = ''; return; }
     const L = L0.map((s) => { const R = INDEX[s]; return Object.assign({}, R.n[p], eauV ? { eau: normaleEau(s, w, p).v, ne: normaleEau(s, w, p).n } : {}, { cle: s, nom: R.ville, alti: R.alti, gr: reliefDe(s), k: R.r[p], depuis: labelHiver(R.debut), tard: R.debut > 1981 }); });
@@ -2826,8 +2836,7 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
 
   const arreterCarte = () => { clearInterval(carteEcarts.minuterie); carteEcarts.minuterie = null; };
   function carteEcarts() {
-    const per = etat.tper, X = per === 'djf' ? null : MOIS3[per], q = PS && EAU[etat.vc] ? etat.vc : 't', E1 = EAU[q], n = etat.ordre.length;
-    document.querySelectorAll('#seg-vc button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === q)));
+    const per = etat.tper, X = per === 'djf' ? null : MOIS3[per], q = PS && EAU[etat.mes] ? etat.mes : 't', E1 = EAU[q], n = etat.ordre.length;
     $('#card-ecarts').hidden = n < 2 || (X && !INDEX[etat.ordre[0]].am); if ($('#card-ecarts').hidden) return;
     boutonsRelief('#seg-relief-ecarts', () => { arreter(); carteEcarts(); typo(); });
     // Pluie et soleil : seules les stations qui les mesurent, avec une normale 1991-2020
@@ -2851,7 +2860,7 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
     $('#ec-ruban').replaceChildren(...M.map((v) => { const i = teindre(h('i'), v), k = Math.abs(v || 0) / mm; i.style.setProperty('--k', (10 + 90 * k).toFixed(0) + '%'); i.style.setProperty('--a', k.toFixed(2)); return i; }));
     $('#ec-bornes').replaceChildren(...[ANS[0], ANS[Math.floor(ANS.length / 2)], fin].map((a) => h('span', { text: court(a) })));
     const curseur = $('#ec-range'), choix = $('#sel-ecarts'), bg = $('#ec-prev'), bd = $('#ec-next'), bl = $('#ec-lire');
-    curseur.min = ANS[0]; curseur.max = fin; curseur.style.setProperty('--l', Math.max(9, curseur.clientWidth / ANS.length) + 'px'); choix.replaceChildren(...ANS.slice().reverse().map((a) => h('option', { value: String(a), text: nom(a) })));
+    curseur.min = ANS[0]; curseur.max = fin; curseur.style.setProperty('--l', Math.max(9, curseur.clientWidth / ANS.length) + 'px'); choix.replaceChildren(...ANS.slice().reverse().map((a) => h('option', { value: String(a), text: innerWidth <= 720 && !X ? 'Hiver ' + a : nom(a) })));
     bg.replaceChildren(chevron('g')); bd.replaceChildren(chevron('d'));
     const aller = (a, parBarres) => { hv = Math.max(ANS[0], Math.min(fin, a)); etat.sel.anom = hv; if (!parBarres && etat.barres) etat.barres.aller(hv); montrer(true); };
     carteEcarts.aller = (a) => { arreter(); aller(a, true); };
@@ -2916,17 +2925,18 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
 
   // Trois affichages : Graphiques et Tableau pour la station choisie, Carte pour toute la France
   function vueHivers() {
-    const v = etat.vh, c = v === 'carte'; if (!c) arreterJours();
+    const v = etat.vh, c = v === 'carte'; if (!c) arreterJours(); majMenus();
     for (const x of ['graphes', 'tableau', 'carte']) $('#vue-' + x).hidden = x !== v;
-    $('#nav-date').hidden = $('#seg-vj').hidden = !c; $('#seg-mr').hidden = v !== 'tableau'; $('#toolbar').classList.toggle('sur-carte', c); document.querySelector('.opt[data-pour="hivers"] .nav-hiver').hidden = c; $('#raccourcis').classList.toggle('retrait', v !== 'graphes');
-    document.querySelectorAll('#menu-hivers button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    $('#nav-date').hidden = $('#seg-vj').hidden = !c; $('#seg-mr').hidden = v !== 'tableau'; $('#toolbar').classList.toggle('sur-carte', c); document.querySelector('.opt[data-pour="hivers"] .nav-hiver').hidden = $('#rb-hivers').hidden = c;
     for (const id of ['#seg-vj', '#seg-ve']) document.querySelectorAll(id + ' button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === etat.vj)));
-    $('#mv-carte').textContent = `Les ${etat.ordre.length} stations, jour par jour`; $('#menu-hivers [data-v="carte"]').hidden = etat.ordre.length < 2;
     if (c) { $('#intro-hivers').textContent = 'Toute la France, un jour ou un mois donné. La barre du haut choisit la date et la température, et te suit quand tu descends. Tu peux aussi toucher les rayures, ou lancer la lecture.'; return vueCarte(); }
     // La station n'a pas toujours d'aussi vieux hivers que la carte
     const l = C.hivers.map((x) => x.hiver); if (!l.includes(etat.hiver)) etat.hiver = Math.max(l[0], Math.min(l[l.length - 1], etat.hiver));
     boutonHiver('#hv-date', etat.hiver); majFleches();
-    $('#intro-hivers').textContent = v === 'graphes' ? `Un hiver ${aVille(C.meta.ville)}, jour après jour. La barre du haut change d'hiver ; touche un jour pour lire ses valeurs sur les deux graphiques.` : `Un mois ${aVille(C.meta.ville)}, jour après jour, avec son bilan. La barre du haut change d'hiver et de mois.`;
+    $('#intro-hivers').textContent = v === 'graphes' ? `Un hiver ${aVille(C.meta.ville)}, jour après jour. Glisse sur les rayures du haut pour passer d'un hiver à l'autre ; touche un jour pour lire ses valeurs.` : `Un mois ${aVille(C.meta.ville)}, jour après jour, puis le bilan de l'hiver. Glisse sur les rayures du haut pour comparer le même mois d'une année à l'autre.`;
+    // Le ruban des années : l'écart de l'hiver, ou celui du mois affiché dans le tableau
+    const k = v === 'tableau' ? etat.mr || (etat.mr = cleDe(etat.sel.jour || etat.hiver + '-01-01')) : null, ec = (x) => (k ? ecartMoisV(x, k, 't') : (C.hivers.find((r) => r.hiver === x) || {}).anomalie);
+    ruban('#rb-hivers', { cle: etat.slug + (k || ''), ans: l, v: ec, borne: k ? 4.5 : 3.2, courant: etat.hiver, texte: (x) => (k ? MOIS3[k].nom.toLowerCase() + ' ' : '') + fmtEcart(ec(x)), aller: (x, g) => ouvrirHiver(x, g) });
     if (v === 'graphes') return vueGraphes();
     if (!etat.mr) etat.mr = cleDe(etat.sel.jour || etat.hiver + '-01-01'); document.querySelectorAll('#seg-mr button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === etat.mr)));
     releve(); bilanHiver();
@@ -2935,7 +2945,6 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
   const retourStation = () => { arreterJours(); if (etat.dj) etat.sel.jour = etat.dj; };
   function choisirMois(k) { if (k === etat.mr) return; etat.mr = k; vueHivers(); typo(); ecrireAdresse(false); }
   function preparerHivers() {
-    document.querySelectorAll('#menu-hivers button').forEach((b) => b.addEventListener('click', () => choisirVueHiver(b.dataset.v)));
     document.querySelectorAll('#seg-mr button').forEach((b) => b.addEventListener('click', () => choisirMois(b.dataset.v)));
     document.querySelectorAll('#seg-ve button').forEach((b) => b.addEventListener('click', () => { if (b.dataset.v === etat.vj) return; etat.vj = b.dataset.v; etat.animeJusqua = performance.now() + 60; vueHivers(); typo(); }));
     $('#bt-tm').addEventListener('click', () => { etat.hTm = !etat.hTm; vueHivers(); typo(); });
@@ -3195,16 +3204,15 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
     const l = C.hivers.filter((x) => x.complet && x.anomalie != null), ext = (t, f) => t.reduce((a, b) => (f(b) > f(a) ? b : a));
     return [['Le dernier', C.hivers[C.hivers.length - 1].hiver], ['Le plus froid', ext(l, (x) => -x.anomalie).hiver], ['Le plus doux', ext(l, (x) => x.anomalie).hiver], ...(C.episodes.length ? [['Plus longue vague de froid', ext(C.episodes, (e) => e.duree).hiver]] : [])];
   }
-  function ouvrirHiver(hv) {
+  function ouvrirHiver(hv, glisse) {   // glisse : le doigt parcourt le ruban, on redessine sans animation et on ne touche pas à l'adresse
     if (etat.vh === 'carte') { if (vueCarte.hiver && hiversCarte().includes(hv)) vueCarte.hiver(hv); return; }
     if (!C.hivers.some((x) => x.hiver === hv)) return;
-    etat.hiver = hv; delete etat.sel.jour; etat.animeJusqua = performance.now() + 60;
-    vueHivers(); typo(); ecrireAdresse(false);
+    if (hv !== etat.hiver) { etat.hiver = hv; delete etat.sel.jour; etat.animeJusqua = glisse ? 0 : performance.now() + 60; vueHivers(); typo(); }
+    if (!glisse) ecrireAdresse(false);
   }
 
   function vueGraphes() {
     const m = C.meta, hv = etat.hiver, S = C.hivers, info = S.find((x) => x.hiver === hv), complets = S.filter((x) => x.complet && x.anomalie != null), dates = joursHiver(hv), eps = C.episodes.filter((e) => e.hiver === hv), jEp = eps.reduce((s, e) => s + e.duree, 0), ref = `${m.hiver_ref[0]}-${m.hiver_ref[1]}`;
-    $('#raccourcis').replaceChildren(...remarquables().map(([nom, k]) => { const b = h('button', { type: 'button', 'aria-pressed': String(k === hv), 'aria-label': `${nom} : hiver ${hiverLong(k)}` }, [h('b', { text: nom.replace(' de froid', '') }), h('span', { text: String(k) })]); b.addEventListener('click', () => ouvrirHiver(k)); return b; }));
     $('#titre-jour').textContent = `Hiver ${hiverLong(hv)}`;
     const g = $('#gros-jour'); g.className = ton(info.anomalie); g.textContent = fmtEcart(info.anomalie);
     $('#sub-jour').replaceChildren(`en moyenne (Tm), par rapport à la normale ${ref}`, h('b', { text: info.complet ? `${rangEcart(S, info).replace(/^l/, 'L')} des ${complets.length} hivers` : 'Hiver incomplet' }));
@@ -3303,15 +3311,9 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
     const pos = hivers.indexOf(hv) * 3 + CLES_MOIS.indexOf(k), voisin = (d) => { const q = pos + d; return q < 0 || q > hivers.length * 3 - 1 ? null : nomM(CLES_MOIS[q % 3], hivers[Math.floor(q / 3)]); };
     for (const [id, d] of [['#rel-prev2', -1], ['#rel-next2', 1]]) { const b = $(id), v = voisin(d); b.hidden = !v; b.onclick = () => { allerMois(d); allerReleve(); }; b.replaceChildren(...(d < 0 ? [chevron('g'), document.createTextNode(v || '')] : [document.createTextNode(v || ''), chevron('d')])); }
     $('#h-releve').textContent = nomM(k, hv); const la = L.filter((x) => x.tn != null), lb = L.filter((x) => x.tx != null), boite = $('#releve'), Q = statsJours(L);
-    if (!la.length || !lb.length) { essentiel('#ess-releve', 'Pas de données pour ce mois.'); boite.replaceChildren(); $('#stats-releve').replaceChildren(); $('#legend-releve').replaceChildren(); return; }
+    if (!la.length || !lb.length) { essentiel('#ess-releve', 'Pas de données pour ce mois.'); boite.replaceChildren(); $('#legend-releve').replaceChildren(); return; }
     const mn = moyenne(la, 'tn'), mx = moyenne(lb, 'tx'), bas = la.reduce((a, b) => (b.tn < a.tn ? b : a)), haut = lb.reduce((a, b) => (b.tx > a.tx ? b : a)), partiel = Q.n < 0.9 * L.length, em = partiel ? null : Q.tm - N.tm;
     essentiel('#ess-releve', `${C.meta.ville}, ` + (partiel ? `mois incomplet : *${Q.n} jours sur ${L.length}*.` : `*${fmtEcart(em)}* par rapport à la normale, ${rangEcart(C.mois[k].serie, C.mois[k].serie.find((r) => r.hiver === hv), false)} des ${C.mois[k].serie.filter((r) => r.complet).length} mois de ${X.nom.toLowerCase()} depuis ${C.mois[k].serie[0].annee}.`));
-    // Le mois en chiffres : trois valeurs par ligne, de la température à la pluie et au soleil
-    const st = (cl, l, v, u, pied) => h('div', { class: cl }, [h('span', { text: l }), h('b', null, [v, u ? h('small', { text: u }) : null]), pied ? h('p', null, pied) : null]), inc = ['mois incomplet'];
-    const temp = (cl, l, v, n) => { const i = h('i', { class: 'm', text: signe(v - n, 1) + '°' }); teinterEcart(i, v - n, true); return st(cl, l, fmt(v, 1) + '°', '', partiel ? inc : [i, h('em', { text: `normale ${fmt(n, 1)}°` })]); }, jours = (cl, l, v, n) => st(cl, l, fmt(v), '\u00a0j', partiel ? inc : [h('i', { text: signe(v - n, 1) + '\u00a0j' }), h('em', { text: `normale ${fmt(n, 1)}` })]);
-    $('#stats-releve').replaceChildren(temp('gel', 'Tn moyenne', mn, N.tn), temp('neutre', 'Tm moyenne', Q.tm, N.tm), temp('tx', 'Tx moyenne', mx, N.tx),
-      st('gel', 'Tn la plus basse', fmt(bas.tn, 1) + '°', '', ['le ' + jourMois(bas.d)]), st('tx', 'Tx la plus haute', fmt(haut.tx, 1) + '°', '', ['le ' + jourMois(haut.d)]), st('vdf', 'Vague de froid', fmt(Q.vf), '\u00a0j', [Q.vf ? 'dans ce mois' : 'aucune']),
-      jours('gel', 'Jours de gel', Q.gel, N.gel), jours('glace', 'Sans dégel', Q.sans_degel, N.sans_degel), jours('tx', 'Plus de 10\u00a0°C', Q.dix, N.dix), ...statsEau(hv, k, st));
     // Un seul tableau, du premier au dernier jour du mois
     const val = (v, ext) => { const b = teinter(h('b', { class: 'v' + (ext ? ' ext' : ''), text: v == null ? '—' : fmt(v, 1) + '°' }), v); return h('td', null, [b]); };
     const ecart = (v) => { const e = h('span', { class: 'e', text: v == null ? '' : signe(v, 1) + '°' }); teinterEcart(e, v); return h('td', { class: 'ec' }, [e]); };
@@ -3495,16 +3497,10 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
     l.forEach((r) => { r.anomalie = r[unite]; }); return Object.assign({ normale: n }, completerSerie(l));
   }
 
-  // ---- Onglet Hivers : deux tuiles, trois cases du bilan du mois et trois lignes du tableau de l'hiver
+  // ---- Archives : deux tuiles, et trois lignes du bilan de l'hiver
   function tuilesEau(hv) {
     return ['rr', 'so'].filter((v) => aEau(etat.slug, v)).map((v) => { const x = eau(etat.slug, v, hv, 'djf'), n = normaleEau(etat.slug, v, 'djf'), p = pctEau(etat.slug, v, hv, 'djf');
       return { c: v, l: v === 'rr' ? "Pluie de l'hiver" : "Soleil de l'hiver", v: uni(x, v), s: x == null ? 'un mois manque' : n ? `${pc0(p)}, normale ${uni(n.v, v)}` : 'pas de normale' }; });
-  }
-  function statsEau(hv, k, st) {
-    if (!PS) return []; const s = etat.slug;
-    const un = (v, l) => { if (!aEau(s, v)) return st('nul', l, '—', '', ['non mesuré ici']); const x = eau(s, v, hv, k), n = normaleEau(s, v, k), p = pctEau(s, v, hv, k); if (x == null) return st('nul', l, '—', '', [v === 'so' && !hiversEau(s, v, k).some((r) => r.hiver <= hv) ? 'pas encore mesuré' : 'mois incomplet']); return st(v, l, fmt(x), '\u00a0' + EAU[v].u, n ? [h('i', { class: 'eau ' + tonEau(v, p), text: pc0(p) }), h('em', { text: `normale ${fmt(n.v)}` })] : ['pas de normale']); };
-    const nj = aEau(s, 'nj') ? eau(s, 'nj', hv, k) : null, nn = normaleEau(s, 'nj', k);
-    return [un('rr', 'Pluie'), aEau(s, 'rr') ? st('rr', 'Jours de pluie', nj == null ? '—' : fmt(nj), nj == null ? '' : '\u00a0j', nj == null || !nn ? ['1 mm ou plus'] : [h('i', { text: signe(nj - nn.v, 1) + '\u00a0j' }), h('em', { text: `normale ${fmt(nn.v, 1)}` })]) : st('nul', 'Jours de pluie', '—', '', ['non mesuré ici']), un('so', 'Soleil')];
   }
   function lignesEau(hv) {
     if (!PS) return []; const s = etat.slug, tel = innerWidth <= 720, f = (v) => (c) => { const x = eau(s, v, hv, c.k), n = normaleEau(s, v, c.k); if (x == null) return { v: '—' }; return v === 'nj' ? { v: fmt(x) + (tel ? '' : '\u00a0j'), e: n ? x - n.v : null, u: '\u00a0j' } : { v: fmt(x), e: n ? 100 * (x / n.v - 1) : null, dec: 0, u: '\u00a0%', cl: 'eau ' + tonEau(v, n ? x - n.v : null) }; };
@@ -3521,7 +3517,7 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
     const pct = etat.up === 'pct', D = serieEau(s, v, per, pct ? 'pct' : 'abs'), n = D.normale, l = D.serie.filter((r) => r.anomalie != null), vide = !n || l.length < 20;
     $('#h-' + v).textContent = X ? `${E.nom} en ${X.nom.toLowerCase()}, année par année` : `${E.nom}, hiver par hiver`; $('#seg-u-' + v).hidden = vide; card.classList.toggle('sans', vide);
     document.querySelectorAll(`#seg-u-${v} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === etat.up)));
-    if (vide) { essentiel('#ess-' + v, !aEau(s, v) ? (v === 'so' ? `La station ${deVille(m.ville)} ne mesure pas l'ensoleillement. Les ${deEau('so').filter((x) => normaleEau(x, 'so', per)).length} stations qui ont une normale sont dans l'affichage Cartes.` : `La pluie n'est pas disponible à la station ${deVille(m.ville)}.`) : `La série est trop courte ${ville} pour calculer une normale et une tendance.`); for (const q of ['pas-', 'legend-', 'lec-', 'chart-']) $('#' + q + v).replaceChildren(); return; }
+    if (vide) { essentiel('#ess-' + v, !aEau(s, v) ? (v === 'so' ? `La station ${deVille(m.ville)} ne mesure pas l'ensoleillement. Les ${deEau('so').filter((x) => normaleEau(x, 'so', per)).length} stations qui ont une normale sont dans l'affichage Cartes de cet onglet.` : `La pluie n'est pas disponible à la station ${deVille(m.ville)}.`) : `La série est trop courte ${ville} pour calculer une normale et une tendance.`); for (const q of ['pas-', 'legend-', 'lec-', 'chart-']) $('#' + q + v).replaceChildren(); return; }
     const der = l.slice(-10), u = pct ? '\u00a0%' : '\u00a0' + E.u, fE = (x) => (x == null ? '—' : signe(x, 0) + u), t = D.tendance, un = X ? 'mois' : 'hiver', debut = l[0], tard = debut.hiver > INDEX[s].debut + 1;
     essentiel('#ess-' + v, `${X ? `${X.nom} compte` : 'Un hiver compte'} *${uni(n.v, v)}* ${v === 'rr' ? 'de pluie' : 'de soleil'} en moyenne (1991-2020${partielle(n)}). Sur les 10 derniers, *${der.filter((r) => r.anomalie > 0).length}* ont été ${E.plus[2]}.` + (tard ? ` Mesuré depuis ${X ? debut.annee : `l'hiver ${debut.label}`}.` : ''));
     pastilles('#pas-' + v, [pastilleTendance(t, u, 1)]);
@@ -3535,42 +3531,78 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
         ...(v === 'rr' && eau(s, 'nj', r.hiver, per) != null ? [{ v: uni(eau(s, 'nj', r.hiver, per), 'nj'), l: 'Jours de pluie' }] : []), { v: t ? fE(t.ordonnee + t.pente_decennie / 10 * r.hiver) : '—', l: 'Tendance de Sen', c: 'var(--ink-2)' }] }) });
   }
 
-  // ---- Onglet Normales : chaque année est un point, de la plus sèche à la plus arrosée (ou de la plus grise à la plus ensoleillée)
-  function normalesEau() {
-    const s = etat.slug, card = $('#card-ps'), ou = ['rr', 'so'].filter((v) => aEau(s, v)); card.hidden = !ou.length; if (!ou.length) return; const v = ou.includes(etat.ps) ? etat.ps : ou[0], E = EAU[v], m = C.meta;
-    card.className = 'card neutre ps ' + v; document.querySelectorAll('#seg-ps button').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.v === v)); b.hidden = !ou.includes(b.dataset.v); }); $('#seg-ps').hidden = ou.length < 2;
-    const L = [['djf', 'Hiver'], ...CLES_MOIS.map((k) => [k, MOIS3[k].nom])].map(([k, nom]) => ({ k, nom, n: normaleEau(s, v, k), l: hiversEau(s, v, k).filter((x) => x.v != null), h: recordEau(s, v, k, 1), b: recordEau(s, v, k, -1) })).filter((r) => r.n && r.h), der = PS.fin;
-    $('#h-ps').textContent = `${E.nom} : normales et records`; if (!L.length) { essentiel('#ess-ps', `La série est trop courte ${aVille(m.ville)} pour calculer une normale.`); $('#chart-ps').replaceChildren(); $('#lec-ps').replaceChildren(); $('#legend-ps').replaceChildren(); $('#note-ps').textContent = ''; return; }
-    const H = L.find((r) => r.k === 'djf') || L[0], M = L.filter((r) => r.k !== 'djf'), max = M.reduce((a, b) => (b.n.v > a.n.v ? b : a), M[0]);
-    essentiel('#ess-ps', `Un hiver compte *${uni(H.n.v, v)}* ${v === 'rr' ? 'de pluie' : 'de soleil'} en moyenne (1991-2020${partielle(H.n)})${max ? `, avec ${max.nom.toLowerCase()} comme mois ${v === 'rr' ? 'le plus arrosé' : 'le plus ensoleillé'} (${uni(max.n.v, v)})` : ''}. Record : *${uni(H.h.v, v)}* en ${H.h.q}, contre *${uni(H.b.v, v)}* en ${H.b.q}.`);
-    $('#legend-ps').replaceChildren(itemLegende(cle('k-pt ' + v), 'Une année'), itemLegende(cle('k-norme-v'), 'Normale 1991-2020'), itemLegende(cle('k-pt der'), `Hiver ${der}`));
-    // Une ligne par période. Échelle commune, en % de la normale : l'hiver et ses mois se comparent
-    const T = toile($('#chart-ps'), [96 * L.length + 34, 104 * L.length + 34], `${E.nom} de chaque année, par période`), et = T.etroit, svg = T.svg, g0 = et ? 14 : 150, d0 = T.W - (et ? 14 : 28), hl = et ? 104 : 96, R = L.map((r) => r.l.map((x) => ({ h: x.hiver, v: x.v, p: 100 * x.v / r.n.v }))), pm = Math.max(200, ...R.flat().map((x) => x.p)) * 1.04, pmin = v === 'so' ? Math.max(0, Math.min(40, ...R.flat().map((x) => x.p)) - 6) : 0, x = (p) => g0 + (d0 - g0) * (p - pmin) / (pm - pmin);
-    for (let p = Math.ceil(pmin / 50) * 50; p <= pm; p += et && pm > 260 ? 100 : 50) { el('line', { x1: x(p), x2: x(p), y1: 6, y2: hl * L.length + 4, class: p === 100 ? 'ps-cent' : 'grid' }, T.fond); txt('text', { x: x(p), y: T.H - 8, 'text-anchor': 'middle', class: 'tick' + (p === 100 ? ' fort' : '') }, p === 100 ? 'normale' : fmt(p) + '\u00a0%', svg); }
-    const pts = [];
-    L.forEach((r, i) => {
-      const y = hl * i + (et ? 66 : 52), q = R[i], lo = Math.min(...q.map((z) => z.p)), hi = Math.max(...q.map((z) => z.p)); if (i) el('line', { x1: et ? 0 : 0, x2: T.W, y1: hl * i, y2: hl * i, class: 'ps-sep' }, T.fond);
-      if (et) { txt('text', { x: g0, y: y - 42, class: 'ps-nom' }, r.nom, svg); txt('text', { x: d0, y: y - 42, 'text-anchor': 'end', class: 'ps-norme ' + v }, uni(r.n.v, v), svg); } else { txt('text', { x: 0, y: y - 4, class: 'ps-nom' }, r.nom, svg); txt('text', { x: 0, y: y + 20, class: 'ps-norme ' + v }, uni(r.n.v, v), svg); }
-      el('rect', { x: x(lo), y: y - 3, width: x(hi) - x(lo), height: 6, rx: 3, class: 'ps-piste ' + v }, svg);
-      const gp = el('g', null, svg); q.forEach((z) => { const c = el('circle', { cx: x(z.p), cy: y, r: et ? 4 : 5.5, class: 'ps-pt ' + v }, gp); pts.push({ i, k: r.k, nom: r.nom, h: z.h, v: z.v, p: z.p, x: x(z.p), y, c, n: q.length, r }); });
-      el('line', { x1: x(100), x2: x(100), y1: y - 15, y2: y + 15, class: 'ps-n' }, svg);
-      const z = pts.find((w) => w.i === i && w.h === der); if (z) { z.c.classList.add('der'); gp.appendChild(z.c); }
-      // Les deux records, sous la ligne ; s'ils se touchent, le plus haut passe au-dessus
-      const larg = (o) => (uni(o.v, v).length + 5) * (et ? 7.2 : 8), xb = Math.max(g0 - (et ? 6 : 8), x(lo) - 6), xh = Math.min(d0 + (et ? 8 : 20), x(hi) + 6), serre = xb + larg(r.b) > xh - larg(r.h);
-      for (const [o, xx, an] of [[r.b, xb, 'start'], [r.h, xh, 'end']]) { const t = txt('text', { x: xx, y: serre && an === 'end' ? y - (et ? 16 : 18) : y + (et ? 25 : 29), 'text-anchor': an, class: 'ps-rec' }, '', svg); txt('tspan', { class: 'v' }, uni(o.v, v), t); txt('tspan', null, `\u2002${r.k === 'dec' ? o.h - 1 : o.h}`, t); }
-    });
-    // Un point se choisit au doigt ou à la souris ; les flèches passent d'une année à l'autre, dans la même période
-    const ordre = L.flatMap((_, i) => pts.filter((p) => p.i === i).sort((a, b) => a.h - b.h)), anneau = el('circle', { r: et ? 8 : 10, class: 'ps-anneau' }, svg), id = (p) => p.k + p.h; if (!ordre.some((p) => id(p) === etat.sel.ps)) etat.sel.ps = 'djf' + der;
-    const montre = (i) => { const p = ordre[i]; anneau.setAttribute('cx', p.x); anneau.setAttribute('cy', p.y); }, rang = (p) => { const haut = p.p >= 100, k = rangDe(ordre.filter((q) => q.k === p.k).map((q) => q.v), p.v, haut); return `${k === 1 ? 'le ' : ordinal(k) + ' '}${E[haut ? 'plus' : 'moins'][1]} sur ${p.n}`; }, nomDe = (p) => (p.k === 'djf' ? `Hiver ${hiverLong(p.h)}` : `${p.nom} ${anMois(p.h, p.k)}`);
-    let sel = 0; piloter(T, { cle: 'ps', n: ordre.length, panneaux: true, sansTip: true, x: (i) => ordre[i].x, largeur: () => 0, zone: { t: 0, b: T.H - 30 }, id: (i) => id(ordre[i]), etiquette: () => '', noms: ['Année précédente', 'Année suivante'], cherche: (px, py) => ordre.reduce((a, p, i) => { const d = Math.hypot(p.x - px, (p.y - py) * 0.8); return d < a[0] ? [d, i] : a; }, [1e9, 0])[1],
-      marquer: (i) => { sel = i; montre(i); }, survoler: (i) => montre(i < 0 ? sel : i), lire: (i) => { const p = ordre[i]; return { titre: nomDe(p), sous: rang(p), vals: [{ v: uni(p.v, v), l: v === 'rr' ? 'Pluie' : 'Soleil', c: `var(--${v})` }, { v: pc0(p.p - 100), l: 'Écart à la normale', c: teinteEau(v, p.p - 100) }, { v: uni(p.r.n.v, v), l: 'Normale' }, ...(v === 'rr' && eau(s, 'nj', p.h, p.k) != null ? [{ v: uni(eau(s, 'nj', p.h, p.k), 'nj'), l: 'Jours de pluie' }] : [])] }; } });
-    $('#chart-ps .pill-fond').parentNode.remove();
-    const depuis = H.l[0].hiver, nj = normaleEau(s, 'nj', 'djf');
-    $('#note-ps').textContent = `Chaque point est une année, de l'hiver ${depuis} à ${der}. Échelle en % de la normale, commune à l'hiver et à ses trois mois. Records de la période affichée, pas records absolus de la station.` + (v === 'rr' && nj ? ` En moyenne, il pleut (1 mm ou plus) ${fmt(nj.v, 1)} jours par hiver.` : '') + (v === 'so' ? ' Durée d\'ensoleillement : heures où le soleil brille assez pour faire une ombre nette (rayonnement direct d\'au moins 120 W/m²).' : '');
+  // Les quatre tuiles de l'onglet Évolution, pour la pluie ou le soleil : les mêmes questions que pour la température
+  function tuilesEvolution(v) {
+    const s = etat.slug, E = EAU[v], D = serieEau(s, v, 'djf', 'pct'), l = D.serie.filter((r) => r.pct != null), t = D.tendance; $('#tiles-temp').hidden = !t; if (!t) return;
+    const ext = (q) => l.reduce((a, b) => (q * b.pct > q * a.pct ? b : a)), h1 = ext(1), h2 = ext(-1), der = l.slice(-10), c = (x) => tonEau(v, x), nom = v === 'rr' ? ['Hivers arrosés récents', "L'hiver le plus arrosé", "L'hiver le plus sec"] : ['Hivers ensoleillés récents', "L'hiver le plus ensoleillé", "L'hiver le plus gris"];
+    poserTuiles('#tiles-temp', [{ c: c(t.pente_decennie), l: 'Tendance des hivers', v: signe(t.pente_decennie, 1) + '\u00a0%', s: `par décennie depuis ${labelHiver(t.x_debut)}, ${estSig(t) ? 'significatif' : 'non significatif'}` }, { c: E.plus[0], l: nom[0], v: `${der.filter((r) => r.pct > 0).length} sur ${der.length}`, s: `${E.plus[2]} que la normale, sur les 10 derniers` },
+      { c: E.plus[0], l: nom[1], v: hiverLong(h1.hiver), s: `${uni(h1.val, v)}, soit ${pc0(h1.pct)}` }, { c: E.moins[0], l: nom[2], v: hiverLong(h2.hiver), s: `${uni(h2.val, v)}, soit ${pc0(h2.pct)}` }]);
   }
-  // La fiche mois par mois : normales, puis records
-  const FICHE_EAU = [['Pluie|normale, en mm', 'rr', 0], ['Jours de pluie|normale, 1 mm ou plus', 'nj', 0], ['Le plus arrosé|record, en mm', 'rr', 1], ['Le plus sec|record, en mm', 'rr', -1], ['Soleil|normale, en heures', 'so', 0], ['Le plus ensoleillé|record, en heures', 'so', 1], ['Le plus gris|record, en heures', 'so', -1]];
-  function valeurFicheEau(s, v, sens, k) { if (!aEau(s, v)) return null; if (sens) return recordEau(s, v, k, sens); const n = normaleEau(s, v, k); return n && { v: n.v }; }
+  // ---------- Les menus : chaque onglet à plusieurs affichages les ouvre en déroulant ----------
+  const IC = { courbe: 'M3 3.500V20.500H21M6.500 14.500l3.500-5 3 6 3.500-9 3 5', tableau: 'M3.500 6.500a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2zM3.500 9.700h17M3.500 14.800h17M9.500 9.700V20', carte: 'M3.500 6.500l5.500-2.500 6 2.500 5.500-2.500v13.500l-5.500 2.500-6-2.500-5.500 2.500zM9 4v13.500M15 6.500V20', barres: 'M3.500 20.500h17M6.500 17v-6M11 17V5M15.500 17v-8M20 17V7', calendrier: 'M6.500 5h11a3 3 0 0 1 3 3v9.500a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3.500 10h17M8 2.800v4M16 2.800v4', extremes: 'M12 3v18M12 3L8.500 6.500M12 3l3.500 3.500M12 21l-3.500-3.500M12 21l3.500-3.500M5 12h14' };
+  // Pour chaque affichage : sa clé, son nom, ce qu'on y trouve, son titre dans la page, son nom court sous l'onglet, son icône
+  const MENUS = {
+    normales: { cle: 'vn', nom: 'Normales', vues: [['norm', 'Les normales', "Ce qui est habituel, mois par mois et sur l'hiver", 'Les normales', 'les normales', IC.calendrier], ['rec', 'Les records', 'Le froid et la douceur, jour par jour', 'Les records', 'les records', IC.extremes], ['villes', 'Les stations comparées', 'Une carte et un classement', 'Les stations comparées', 'les stations', IC.carte]] },
+    hivers: { cle: 'vh', nom: 'Archives', vues: [['graphes', 'Graphiques', 'Tn, Tx et écarts de chaque jour', 'Un hiver en graphiques', 'graphiques', IC.courbe], ['tableau', 'Tableau', "Un mois jour par jour, et le bilan de l'hiver", 'Un hiver en tableau', 'tableau', IC.tableau], ['carte', 'Carte de France', 'Toutes les stations, un jour ou un mois', 'La France, jour par jour', 'carte', IC.carte]] },
+    tendances: { cle: 'vt', nom: 'Évolution', vues: [['stats', 'Statistiques', 'Les écarts et la tendance de la station', "L'évolution en chiffres", 'statistiques', IC.barres], ['cartes', 'Cartes', 'Toutes les stations, année par année', "L'évolution en cartes", 'cartes', IC.carte]] }
+  };
+  const vuesDe = (r) => MENUS[r].vues.filter(([v]) => etat.ordre.length > 1 || !/^carte|villes/.test(v)), vueCourante = (r) => vuesDe(r).find(([v]) => v === etat[MENUS[r].cle]) || vuesDe(r)[0];
+  const icone = (d, cl) => { const s = el('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', class: cl || '' }); el('path', { d }, s); return s; };
+  function preparerMenus() {
+    const P = h('div', { class: 'menu-rub', id: 'menu-rub', role: 'menu', hidden: '' }); document.body.appendChild(P);
+    for (const r in MENUS) {
+      // L'onglet, dans les deux barres
+      document.querySelectorAll(`[data-cible="${r}"]`).forEach((a) => { a.setAttribute('aria-haspopup', 'menu'); a.setAttribute('aria-expanded', 'false'); const p = a.querySelector('small'); if (p) p.dataset.repos = p.textContent; a.appendChild(icone('M6 9.500l6 6 6-6', 'fl')); });
+      // Le titre de la page ouvre le même menu
+      const t = $('#h-' + r), b = h('button', { type: 'button', class: 'titre-menu', 'aria-haspopup': 'menu', 'aria-expanded': 'false' }, [...t.childNodes]); b.appendChild(icone('M6 9.500l6 6 6-6', 'fl')); t.replaceChildren(b); b.addEventListener('click', () => ouvrirMenu(b, r));
+    }
+    addEventListener('pointerdown', (ev) => { if (!P.hidden && !P.contains(ev.target) && !(fermerMenu.par && fermerMenu.par.contains(ev.target))) fermerMenu(); }, true);
+    addEventListener('keydown', (ev) => { if (P.hidden) return; const l = [...P.querySelectorAll('button')], i = l.indexOf(document.activeElement);
+      if (ev.key === 'Escape') { const b = fermerMenu.par; fermerMenu(); if (b) b.focus({ preventScroll: true }); } else if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); l[(i + (ev.key === 'ArrowDown' ? 1 : -1) + l.length) % l.length].focus(); } else if (ev.key === 'Tab') fermerMenu(); });
+    let y0 = 0; addEventListener('scroll', () => { if (P.hidden) y0 = scrollY; else if (Math.abs(scrollY - y0) > 40) fermerMenu(); }, { passive: true }); addEventListener('resize', fermerMenu);
+  }
+  function fermerMenu() { const P = $('#menu-rub'); if (!P || P.hidden) return; P.hidden = true; if (fermerMenu.par) fermerMenu.par.setAttribute('aria-expanded', 'false'); fermerMenu.par = null; }
+  function ouvrirMenu(b, r) {
+    if (fermerMenu.par === b) return fermerMenu(); fermerMenu(); const P = $('#menu-rub'), M = MENUS[r], ici = etat.vue === r ? vueCourante(r)[0] : null;
+    P.dataset.cibleDe = r; P.setAttribute('aria-label', M.nom);
+    P.replaceChildren(h('strong', { class: 'mr-titre', text: M.nom }), ...vuesDe(r).map(([v, nom, quoi, , , ic]) => { const x = h('button', { type: 'button', role: 'menuitemradio', 'aria-checked': String(v === ici) }, [h('i', null, [icone(ic)]), h('span', null, [h('b', { text: nom }), h('small', { text: quoi })])]); x.addEventListener('click', () => allerVue(r, v)); return x; }));
+    P.hidden = false; const q = b.getBoundingClientRect(), l = P.offsetWidth; P.style.left = Math.max(10, Math.min(innerWidth - l - 10, q.left)) + 'px'; P.style.top = Math.min(q.bottom + 8, innerHeight - P.offsetHeight - 10) + 'px';
+    fermerMenu.par = b; b.setAttribute('aria-expanded', 'true'); const f = P.querySelector('[aria-checked="true"]') || P.querySelector('button'); f.focus({ preventScroll: true });
+  }
+  function allerVue(r, v) {
+    fermerMenu(); const haut = () => { const y = debutPage(); if (scrollY > y) scrollTo({ top: y, behavior: 'instant' }); };
+    if (etat.vue === r) { if (etat[MENUS[r].cle] !== v) { if (r === 'hivers') choisirVueHiver(v); else { etat[MENUS[r].cle] = v; etat.animeJusqua = performance.now() + 60; dessinerVue(); coller(true); ecrireAdresse(true); } } return haut(); }
+    if (r === 'hivers' && v === 'carte' && etat.vh !== 'carte') etat.dj = etat.sel.jour && hiverDe(etat.sel.jour) === etat.hiver ? etat.sel.jour : null;
+    if (r === 'hivers' && v !== 'carte' && etat.vh === 'carte') retourStation();
+    etat[MENUS[r].cle] = v; changerVue(r, true);
+  }
+  // L'onglet ouvert dit quel affichage est choisi, même en bas de page ; le titre aussi
+  function majMenus() {
+    for (const r in MENUS) { const [, nom, , titre, court] = vueCourante(r), ici = etat.vue === r; document.querySelectorAll(`[data-cible="${r}"]`).forEach((a) => { const p = a.querySelector('small'); if (p) p.textContent = ici ? court : p.dataset.repos; a.setAttribute('aria-label', MENUS[r].nom + (ici ? `, affichage : ${nom}` : '')); }); $(`#h-${r} .titre-menu > span`).textContent = titre; }
+    document.querySelectorAll('.seg-mes').forEach((s) => { s.hidden = !PS || (etat.vue === 'normales' && etat.vn === 'rec'); s.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === etat.mes))); });
+    $('#seg-cvp').hidden = etat.vn !== 'villes'; const o = document.querySelector('.opt[data-pour="normales"]'), op = $('#options'); if (etat.vue === 'normales') { o.hidden = ![...o.children].some((x) => !x.hidden); op.hidden = o.hidden; }
+  }
+
+  // ---- Le ruban des années : une rayure par hiver, à toucher ou à faire glisser. Le même dans Archives et dans ITN
+  function ruban(id, o) {   // o : ans, v(an), borne, courant, nom(an), texte(an), aller(an, enGlissant)
+    const R = $(id); if (!R._pret) {
+      R._pret = true; R.replaceChildren(h('div', { class: 'ra-fond' }), h('i', { class: 'ra-marque' }), h('em', { class: 'ra-bulle', hidden: '' }), h('div', { class: 'ra-ans', 'aria-hidden': 'true' })); R.setAttribute('role', 'slider'); R.tabIndex = 0;
+      const [, , bulle] = R.children, ou = (ev) => { const b = R.getBoundingClientRect(), n = R._o.ans.length; return R._o.ans[Math.max(0, Math.min(n - 1, Math.floor((ev.clientX - b.left) / b.width * n)))]; };
+      const dire = (a) => { const O = R._o, n = O.ans.length, i = O.ans.indexOf(a); bulle.hidden = false; bulle.replaceChildren(h('b', { text: String(a) }), ` ${O.texte(a)}`); const w = bulle.offsetWidth / 2, W = R.clientWidth; bulle.style.left = Math.max(w, Math.min(W - w, (i + 0.5) * W / n)) + 'px'; };
+      let tenu = false, vise = null, att = 0; const suivre = () => { att = 0; if (vise != null && vise !== R._o.courant) R._o.aller(vise, true); };
+      R.addEventListener('pointerdown', (ev) => { if (ev.button) return; tenu = true; try { R.setPointerCapture(ev.pointerId); } catch (e) { /* sans capture, le glissé s'arrête au bord */ } vise = ou(ev); dire(vise); if (!att) att = requestAnimationFrame(suivre); });
+      R.addEventListener('pointermove', (ev) => { if (!tenu && ev.pointerType !== 'mouse') return; const a = ou(ev); dire(a); if (tenu && a !== vise) { vise = a; if (!att) att = requestAnimationFrame(suivre); } });
+      const fin = () => { if (tenu) { tenu = false; cancelAnimationFrame(att); att = 0; if (vise != null) R._o.aller(vise, false); vise = null; } bulle.hidden = true; };
+      R.addEventListener('pointerup', fin); R.addEventListener('pointercancel', fin); R.addEventListener('pointerleave', () => { if (!tenu) bulle.hidden = true; });
+      R.addEventListener('keydown', (ev) => { const O = R._o, i = O.ans.indexOf(O.courant), k = { ArrowRight: i + 1, ArrowUp: i + 1, ArrowLeft: i - 1, ArrowDown: i - 1, Home: 0, End: O.ans.length - 1, PageUp: i + 10, PageDown: i - 10 }[ev.key]; if (k == null) return; ev.preventDefault(); O.aller(O.ans[Math.max(0, Math.min(O.ans.length - 1, k))], false); });
+    }
+    R._o = o; const n = o.ans.length, [fond, marque, , ans] = R.children, i = o.ans.indexOf(o.courant), pc = (k) => (100 * k / n).toFixed(3) + '%';
+    const cl = o.cle + clairOn(); if (R.dataset.cle !== cl) { R.dataset.cle = cl;
+      fond.style.background = `linear-gradient(90deg, ${o.ans.map((a, k) => { const v = o.v(a); return `${v == null ? 'transparent' : couleurRayure(Math.max(-1, Math.min(1, v / o.borne)))} ${pc(k)} ${pc(k + 1)}`; }).join(', ')})`;
+      ans.replaceChildren(...o.ans.map((a, k) => { if (a % 5) return null; const s = h('span', { text: String(a), class: a % 10 ? 'cinq' : '' }); s.style.left = pc(k + 0.5); return s; }).filter(Boolean)); }
+    marque.style.left = pc(i); marque.style.width = pc(1); marque.dataset.an = o.courant; const pr = o.ans[i]; ans.querySelectorAll('span').forEach((s) => { s.style.opacity = Math.abs(Number(s.textContent) - pr) < (R.clientWidth < 420 ? 6 : 4) ? 0 : ''; }); let e = ans.querySelector('b'); if (!e) e = ans.appendChild(h('b')); e.textContent = String(pr); e.style.left = pc(i + 0.5); e.style.transform = i < 2 ? 'translateX(-30%)' : i > n - 3 ? 'translateX(-70%)' : '';
+    R.setAttribute('aria-label', 'Choisir un hiver'); R.setAttribute('aria-valuemin', o.ans[0]); R.setAttribute('aria-valuemax', o.ans[n - 1]); R.setAttribute('aria-valuenow', o.courant); R.setAttribute('aria-valuetext', `Hiver ${hiverLong(o.courant)}, ${o.texte(o.courant)}`);
+  }
   // ---------- Indicateur thermique national (ITN), jour par jour -----------
   // Les 30 stations de Météo-France, sauf Reims (station ouverte en 2012 seulement)
   const ITN = ['agen', 'bastia', 'besancon', 'bordeaux', 'bourg-saint-maurice', 'brest', 'caen', 'chateauroux', 'clermont-ferrand', 'cognac', 'dijon', 'le-mans', 'lille', 'lyon', 'marseille', 'montelimar', 'nancy', 'nantes', 'nevers', 'nice', 'nimes', 'orleans', 'paris', 'pau', 'perpignan', 'poitiers', 'rennes', 'strasbourg', 'toulouse'];
@@ -3605,7 +3637,7 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
   function preparerItn() {
     document.querySelectorAll('[data-cible="itn"]').forEach((a) => { a.hidden = !avecItn(); });
     $('#itn-prev').appendChild(chevron('g')); $('#itn-next').appendChild(chevron('d'));
-    const aller = (n) => { if (!NAT || !NAT.ANS.includes(n)) return; etat.hi = n; delete etat.sel.itn; if (etat.ij) { const c = joursHiver(n), k = c.find((x) => x.slice(5) === etat.ij) || c[c.length - 1]; etat.sel.itn = k; } etat.animeJusqua = performance.now() + 60; const p = vueItn(); ecrireAdresse(false); return p; };
+    const aller = (n, glisse) => { if (!NAT || !NAT.ANS.includes(n)) return; if (n === etat.hi) { if (!glisse) ecrireAdresse(false); return; } etat.hi = n; delete etat.sel.itn; if (etat.ij) { const c = joursHiver(n), k = c.find((x) => x.slice(5) === etat.ij) || c[c.length - 1]; etat.sel.itn = k; } etat.animeJusqua = glisse ? 0 : performance.now() + 60; const p = vueItn(); if (!glisse) ecrireAdresse(false); return p; };
     preparerItn.aller = aller;
     $('#itn-prev').addEventListener('click', () => aller(etat.hi - 1)); $('#itn-next').addEventListener('click', () => aller(etat.hi + 1));
     const vaI = () => (etat.iva === 'duo' ? 't' : etat.iva), valI = (d) => { const i = JR.rang.get(d); return i == null ? null : NAT.V[vaI()][i]; }, ext = (s) => NAT.ANS.reduce((a, b) => (s * ecartItn(b, 'djf', vaI()) > s * ecartItn(a, 'djf', vaI()) ? b : a));
@@ -3657,6 +3689,7 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
     // Résumé de l'hiver
     const i0 = JR.rang.get(`${hv - 1}-12-01`), dates = joursHiver(hv), n = dates.length, P = dates.map((d, i) => ({ i, d, t: D.V.t[i0 + i], tn: D.V.tn[i0 + i], tx: D.V.tx[i0 + i], nt: normItn(d, 't'), ntn: normItn(d, 'tn'), ntx: normItn(d, 'tx') }));
     const val = (p) => p[va], nor = (p) => p['n' + va], ec = (p, c = va) => p[c] - p['n' + c], E = ANS.map((x) => ecartItn(x, 'djf', va)), e0 = E[hv - ANS[0]], egaux = ANS.filter((x, i) => x !== hv && memeEcart(E[i], e0));
+    ruban('#rb-itn', { cle: 'itn' + va + etat.iref, ans: ANS, v: (x) => E[x - ANS[0]], borne: 3, courant: hv, texte: (x) => ecartFin(E[x - ANS[0]]), aller: (x, g) => preparerItn.aller(x, g) });
     $('#titre-itn').textContent = `Hiver ${hiverLong(hv)} en France`;
     const ref = cen ? 'au climat centré' : 'à la normale 1991-2020', gros = $('#itn-gros'), bloc = (v, l, cl) => h('span', { class: cl }, [...(l ? [h('small', { text: l })] : []), h('b', { text: ecartFin(v) })]);
     $('#card-itn').className = 'card ' + ton(e0); if (duo) gros.replaceChildren(...['tn', 'tx'].map((c) => { const v = ecartItn(hv, 'djf', c); return bloc(v, VJ[c][0], ton(v)); })); else gros.replaceChildren(bloc(e0, '', ton(e0)));
@@ -3843,7 +3876,7 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
   const PERIODES = { djf: "l'hiver", dec: 'décembre', jan: 'janvier', fev: 'février' };
   const VUES = ['normales', 'hivers', 'tendances', 'frequence', 'gel', 'vagues', 'itn', 'methode'];
   // sel : la sélection de chaque graphique, indépendante des autres
-  const etat = { slug: null, vue: 'normales', sel: {}, metrique: 'jours_vdf', bul: (() => { try { return localStorage.getItem('portail-vagues') === '3d' ? '3d' : '2d'; } catch (e) { return '2d'; } })(), gel: 'n_gel', norm: 'temp', ref: 'fixe', tper: 'djf', fiche: 'norm', cadre: { norm: 'djf', rec: 'djf' }, compF: '', cv: 'temp', cvp: 'djf', cvv: { temp: 'tm', gel: 'gel', records: 'froid', eau: 'rr' }, relief: 'plaine', va: 't', vj: 't', vh: 'graphes', hTm: false, vt: 'stats', vc: 't', ta: 't', td: 't', up: 'pct', ps: 'rr', mr: null, cj: 'jour', rc: 'tout', iva: 't', iref: 'fixe', iCourbe: true, iTm: false, hi: null, hiver: null, tri: { cle: 'severite', sens: -1 },
+  const etat = { slug: null, vue: 'normales', sel: {}, metrique: 'jours_vdf', bul: (() => { try { return localStorage.getItem('portail-vagues') === '3d' ? '3d' : '2d'; } catch (e) { return '2d'; } })(), gel: 'n_gel', norm: 'temp', ref: 'fixe', tper: 'djf', fiche: 'norm', cadre: { norm: 'djf', rec: 'djf' }, compF: '', cv: 'temp', cvp: 'djf', cvv: { temp: 'tm', gel: 'gel', records: 'froid', eau: 'rr' }, relief: 'plaine', va: 't', vj: 't', vn: 'norm', vh: 'graphes', hTm: false, vt: 'stats', mes: 't', ta: 't', up: 'pct', mr: null, cj: 'jour', rc: 'tout', iva: 't', iref: 'fixe', iCourbe: true, iTm: false, hi: null, hiver: null, tri: { cle: 'severite', sens: -1 },
     ordre: [], periode: 'djf', dist: 'densite', comp: '', compV: null, compH: null, pct: 'periode', epTous: false };
   const villes = {};
   let C = null;
@@ -3916,17 +3949,14 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
     $('#next').addEventListener('click', () => ouvrirHiver(etat.hiver + 1));
     document.querySelectorAll('[data-cible]').forEach((a) => a.addEventListener('click', (ev) => {
       if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
-      ev.preventDefault(); changerVue(a.dataset.cible, true);
+      ev.preventDefault(); if (MENUS[a.dataset.cible]) ouvrirMenu(a, a.dataset.cible); else { fermerMenu(); changerVue(a.dataset.cible, true); }
     }));
 
     segment('#seg-ta', () => etat.ta, (v) => { etat.ta = v; });
-    segment('#seg-td', () => etat.td, (v) => { etat.td = v; });
-    segment('#seg-vc', () => etat.vc, (v) => { etat.vc = v; });
-    segment('#seg-ps', () => etat.ps, (v) => { etat.ps = v; });
-    for (const v of ['rr', 'so']) document.querySelectorAll(`#seg-u-${v} button`).forEach((b) => b.addEventListener('click', () => { if (b.dataset.v === etat.up) return; etat.up = b.dataset.v; etat.animeJusqua = performance.now() + 60; dessinerEau('rr'); dessinerEau('so'); typo(); }));
-    document.querySelectorAll('#menu-tend button').forEach((b) => b.addEventListener('click', () => { if (b.dataset.v === etat.vt) return; etat.vt = b.dataset.v; etat.animeJusqua = performance.now() + 60; dessinerVue(); ecrireAdresse(true); }));
-    preparerHivers(); preparerItn(); await eauP;
-    document.querySelectorAll('#seg-vc, #seg-fiche [data-v="eau"], #seg-cv [data-v="eau"], #seg-td [data-v="rr"], #seg-td [data-v="so"]').forEach((e) => { e.hidden = !PS; });
+    // La mesure (température, pluie, soleil) : un seul choix, gardé d'un onglet à l'autre
+    document.querySelectorAll('.seg-mes button').forEach((b) => b.addEventListener('click', () => { if (b.dataset.v === etat.mes) return; etat.mes = b.dataset.v; delete etat.sel.cv; etat.animeJusqua = performance.now() + 60; dessinerVue(); }));
+    for (const v of ['rr', 'so']) document.querySelectorAll(`#seg-u-${v} button`).forEach((b) => b.addEventListener('click', () => { if (b.dataset.v === etat.up) return; etat.up = b.dataset.v; etat.animeJusqua = performance.now() + 60; dessinerEau(v); typo(); }));
+    preparerMenus(); preparerHivers(); preparerItn(); await eauP;
     lireAdresse();
     addEventListener('scroll', coller, { passive: true });
     addEventListener('popstate', () => { lireAdresse(); });
@@ -3946,11 +3976,12 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
     if (etat.vue === 'itn') { if (hv) etat.hi = hv; } else if (hv) etat.hiver = hv;
     if (etat.vue === 'hivers') { const tb = /\/tableau(?:\/(12|01|02))?$/.exec(location.hash); etat.vh = cj ? 'carte' : tb ? 'tableau' : 'graphes'; if (tb && tb[1]) etat.mr = cleDe('0000-' + tb[1]); }
     if (etat.vue === 'tendances') etat.vt = b === 'cartes' ? 'cartes' : 'stats';
+    if (etat.vue === 'normales') etat.vn = b === 'records' ? 'rec' : b === 'stations' ? 'villes' : 'norm';
     if (cj) { etat.cj = cj[2] ? 'jour' : 'mois'; etat.vj = cj[3] || 't'; etat.jourLien = cj[1] + (cj[2] || '-01'); etat.hiver = hiverDe(etat.jourLien); }
     changerVille(INDEX[s] ? s : etat.slug || (INDEX.dijon ? 'dijon' : etat.ordre[0]), true);
   }
   function ecrireAdresse(empiler) {
-    const u = '#' + etat.slug + '/' + etat.vue + (etat.vue === 'itn' && etat.hi ? '/' + etat.hi : '') + (etat.vue === 'hivers' ? '/' + etat.hiver + (etat.vh === 'carte' && etat.dj ? '/carte/' + etat.dj.slice(0, etat.cj === 'jour' ? 10 : 7) + (etat.vj === 't' ? '' : '/' + etat.vj) : etat.vh === 'tableau' ? '/tableau/' + MOIS3[etat.mr || 'jan'].mm : '') : '') + (etat.vue === 'tendances' && etat.vt === 'cartes' ? '/cartes' : '');
+    const u = '#' + etat.slug + '/' + etat.vue + (etat.vue === 'itn' && etat.hi ? '/' + etat.hi : '') + (etat.vue === 'hivers' ? '/' + etat.hiver + (etat.vh === 'carte' && etat.dj ? '/carte/' + etat.dj.slice(0, etat.cj === 'jour' ? 10 : 7) + (etat.vj === 't' ? '' : '/' + etat.vj) : etat.vh === 'tableau' ? '/tableau/' + MOIS3[etat.mr || 'jan'].mm : '') : '') + (etat.vue === 'tendances' && etat.vt === 'cartes' ? '/cartes' : '') + (etat.vue === 'normales' && etat.vn !== 'norm' ? { rec: '/records', villes: '/stations' }[etat.vn] : '');
     if (u === location.hash) return;
     try { history[empiler ? 'pushState' : 'replaceState'](null, '', u); } catch (e) { /* page ouverte en file:// selon le navigateur */ }
   }
@@ -3990,7 +4021,7 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
   // Barre collante : dès qu'elle touche le haut de l'écran, elle se resserre pour laisser la place à la page.
   // La marge compense la hauteur perdue, donc le contenu ne saute pas.
   function coller(force) {
-    const b = $('#toolbar'), serre = scrollY > $('header').offsetHeight + 4;
+    const b = $('#toolbar'), h1 = $('header').offsetHeight, serre = scrollY > (b.classList.contains('compacte') ? h1 - 12 : h1 + 4);   // une marge entre l'aller et le retour : la barre ne peut pas clignoter au seuil
     if (serre === b.classList.contains('compacte') && force !== true) return;
     b.classList.remove('compacte'); b.style.marginBottom = '';
     const h0 = b.offsetHeight; if (serre) { b.classList.add('compacte'); b.style.marginBottom = (h0 - b.offsetHeight) + 'px'; }
@@ -4022,7 +4053,7 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
     itn: () => { vueItn(); },
     methode: () => {}
   };
-  function dessinerVue() { if (!C) return; cacherTip(); DESSINS[etat.vue](); typo(); }
+  function dessinerVue() { if (!C) return; cacherTip(); majMenus(); DESSINS[etat.vue](); typo(); }
 
   // ---------- En-tête -----------------------------------------------------
   const senNulle = (t) => t.pente_decennie === 0 && t.p != null && t.p < 0.05;
@@ -4094,24 +4125,28 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
   function pageNormales() {
     const m = C.meta, N = normalesDe(C), H = N.hiver, per = `${m.hiver_ref[0]}-${m.hiver_ref[1]}`, K = recordsDe(C), depuis = labelHiver(m.hiver_analyse[0]);
     const refs = C.hivers.filter((x) => x.hiver >= m.hiver_ref[0] && x.hiver <= m.hiver_ref[1]);
-    $('#intro-norm').textContent = `Ce qui est habituel en hiver ${aVille(m.ville)} (moyennes ${per}), et ce qui ne l'est pas : les records depuis l'hiver ${depuis}, mois par mois et sur l'hiver entier.`;
+    const vn = etat.ordre.length > 1 || etat.vn !== 'villes' ? etat.vn : 'norm', mes = PS ? etat.mes : 't', norm = vn === 'norm';
+    for (const [id, on] of [['#tiles-norm', norm], ['#card-norm', norm], ['#note-norm', norm && mes === 't'], ['#card-rec', vn === 'rec'], ['#card-fiche', vn !== 'villes'], ['#card-cv', vn === 'villes']]) $(id).hidden = !on;
+    $('#intro-norm').textContent = norm ? `Ce qui est habituel en hiver ${aVille(m.ville)} : les moyennes ${per}, mois par mois et sur l'hiver entier.` : vn === 'rec' ? `Ce qu'il y a eu de plus froid et de plus doux en hiver ${aVille(m.ville)}, depuis l'hiver ${depuis}.` : `Les normales et les records de toutes les stations, sur une carte et en classement.`;
+    if (vn === 'villes') return comparerVilles();
     poserTuiles('#tiles-norm', [
       { c: 'gel', l: 'Tn, minimale', v: fmtT(H.tn), s: "moyenne de l'hiver" }, { c: 'neutre', l: 'Tm, moyenne', v: fmtT(H.tm), s: "moyenne de l'hiver" }, { c: 'tx', l: 'Tx, maximale', v: fmtT(H.tx), s: "moyenne de l'hiver" },
       { c: 'gel', l: 'Jours de gel', v: fmt(H.gel, 1), s: 'par hiver' }, { c: 'gel', l: 'Sans dégel', v: fmt(H.sans_degel, 1), s: 'jours par hiver' }, { c: 'vdf', l: 'Vague de froid', v: fmt(moyenne(refs, 'jours_vdf'), 1), s: 'jours par hiver' }, ...['rr', 'so'].filter((v) => normaleEau(etat.slug, v, 'djf')).map((v) => ({ c: v, l: v === 'rr' ? 'Pluie' : 'Soleil', v: uni(normaleEau(etat.slug, v, 'djf').v, v), s: 'par hiver' }))]);
     $('#tiles-norm').className = 'tiles six' + ({ 7: ' sept', 8: ' huit' }[$('#tiles-norm').children.length] || '');
     const froid = N.mois.reduce((x, r) => (r.tm < x.tm ? r : x)), gele = N.mois.reduce((x, r) => (r.gel > x.gel ? r : x)), temp = etat.norm === 'temp', D = datesHiver(C), dix = (c) => D.filter((p) => depuisDix(p.r[c], p.md)).length, dd = dix('txHaut'), df = dix('tnBas');
-    essentiel('#ess-norm', temp ? `Le mois le plus froid est *${froid.nom.toLowerCase()}*, avec ${fmtT(froid.tm)} en moyenne. L'hiver entier est à *${fmtT(H.tm)}*.` : `*${fmt(H.gel, 1)} jours de gel* par hiver, surtout en ${gele.nom.toLowerCase()} (${fmt(gele.gel, 1)}), et *${fmt(H.sans_degel, 1)} jours sans dégel*. La courbe donne la part des années où il gèle à cette date.`);
-    essentiel('#ess-rec', `De *${fmtT(K.djf.tnBas.v)}* le ${K.djf.tnBas.q} à *${fmtT(K.djf.txHaut.v)}* le ${K.djf.txHaut.q}. Sur les ${D.length} dates de l'hiver, *${dd} records de douceur* datent des 10 derniers hivers, contre *${df} ${pluriel(df, 'record', 'records')} de froid*. Au hasard, on en attendrait environ ${fmt(D.length * 10 / C.hivers.length)} de chaque.`);
+    $('#seg-norm').hidden = mes !== 't'; for (const id of ['#legend-norm', '#chart-norm', '#lec-norm']) $(id).hidden = mes !== 't'; $('#h-norm').textContent = mes === 't' ? "Les normales, mois par mois et sur l'hiver" : `${EAU[mes].un}, mois par mois et sur l'hiver`;
+    if (norm && mes !== 't') normaleSimple(mes); else if (norm) essentiel('#ess-norm', temp ? `Le mois le plus froid est *${froid.nom.toLowerCase()}*, avec ${fmtT(froid.tm)} en moyenne. L'hiver entier est à *${fmtT(H.tm)}*.` : `*${fmt(H.gel, 1)} jours de gel* par hiver, surtout en ${gele.nom.toLowerCase()} (${fmt(gele.gel, 1)}), et *${fmt(H.sans_degel, 1)} jours sans dégel*. La courbe donne la part des années où il gèle à cette date.`);
+    if (!norm) essentiel('#ess-rec', `De *${fmtT(K.djf.tnBas.v)}* le ${K.djf.tnBas.q} à *${fmtT(K.djf.txHaut.v)}* le ${K.djf.txHaut.q}. Sur les ${D.length} dates de l'hiver, *${dd} records de douceur* datent des 10 derniers hivers, contre *${df} ${pluriel(df, 'record', 'records')} de froid*. Au hasard, on en attendrait environ ${fmt(D.length * 10 / C.hivers.length)} de chaque.`);
     $('#legend-norm').replaceChildren(...(temp ? [itemLegende(cle('k-ligne', 'var(--tx-2)'), 'Maximale (Tx)'), itemLegende(cle('k-ligne', 'var(--fort)'), 'Moyenne (Tm)'), itemLegende(cle('k-ligne', 'var(--gel)'), 'Minimale (Tn)')] : [itemLegende(cle('k-carre gel'), 'Gel (Tn sous 0 °C)'), itemLegende(cle('k-sd'), 'Sans dégel (Tx sous 0 °C)')]));
     $('#legend-rec').replaceChildren(itemLegende(h('i', { class: 'k-tige' }), 'Du record de froid (Tn) au record de douceur (Tx)'), itemLegende(h('i', { class: 'k-norme' }), 'Normale, de Tn à Tx'), itemLegende(h('i', { class: 'k-recent' }), 'Record des 10 derniers hivers'));
-    cartesMois('norm', etat.norm, N, K); grapheDates('norm', etat.norm, K); cartesMois('rec', 'records', N, K); grapheDates('rec', 'records', K); normalesEau();
-    const plusieurs = etat.ordre.length > 1; comparerVilles();
+    if (norm && mes === 't') { cartesMois('norm', etat.norm, N, K); grapheDates('norm', etat.norm, K); } if (!norm) { cartesMois('rec', 'records', N, K); grapheDates('rec', 'records', K); }
+    const plusieurs = etat.ordre.length > 1; if (norm) etat.fiche = 'norm'; else if (etat.fiche === 'norm') etat.fiche = 'froids'; $('#seg-fiche').hidden = norm; $('#seg-fiche [data-v="norm"]').hidden = true; document.querySelectorAll('#seg-fiche button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === etat.fiche)));
+    $('#h-fiche').textContent = norm ? 'Toutes les normales' : 'Tous les records';
     // Fiche complète : normales puis records, une colonne par mois et une pour l'hiver
     const COL4 = [...N.mois, H], dg = (v) => fmt(v, 1), G = [
-      ['norm', `Normales ${per}`, [['Maximale|Tx', 'tx', 0], ['Moyenne|Tm', 'tm', 0], ['Minimale|Tn', 'tn', 0], ['Jours de gel|Tn sous 0 °C', 'gel', 1], ['Fortes gelées|Tn de −5 °C ou moins', 'fortes', 1], ['Sans dégel|Tx sous 0 °C', 'sans_degel', 1], ['Plus de 10 °C|Tx au-dessus de 10 °C', 'dix', 2]]],
+      ['norm', `Normales ${per}`, [['Maximale|Tx', 'tx', 0], ['Moyenne|Tm', 'tm', 0], ['Minimale|Tn', 'tn', 0], ['Jours de gel|Tn sous 0 °C', 'gel', 1], ['Fortes gelées|Tn de −5 °C ou moins', 'fortes', 1], ['Sans dégel|Tx sous 0 °C', 'sans_degel', 1], ['Plus de 10 °C|Tx au-dessus de 10 °C', 'dix', 2], ...(PS ? [['Pluie|en mm', 'eau:rr', 3], ['Jours de pluie|1 mm ou plus', 'eau:nj', 3], ['Soleil|en heures', 'eau:so', 3]] : [])]],
       ['froids', `Records de froid depuis ${depuis}`, [['Nuit la plus froide|Tn la plus basse', 'tnBas', 0], ['Journée la plus froide|Tx la plus basse', 'txBas', 0], ['Jour le plus froid|Tm', 'tmBas', 0], ['Période la plus froide|Tm du mois ou de l\'hiver', 'froid', 0], ['Le plus de gel|jours, Tn sous 0 °C', 'gelMax', 1], ['Le plus sans dégel|jours, Tx sous 0 °C', 'sdMax', 1]]],
-      ['doux', `Records de douceur depuis ${depuis}`, [['Journée la plus douce|Tx la plus haute', 'txHaut', 0], ['Nuit la plus douce|Tn la plus haute', 'tnHaut', 0], ['Jour le plus doux|Tm', 'tmHaut', 0], ['Période la plus douce|Tm du mois ou de l\'hiver', 'doux', 0], ['Le moins de gel|jours, Tn sous 0 °C', 'gelMin', 1], ['Le moins sans dégel|jours, Tx sous 0 °C', 'sdMin', 1]]], ['eau', `Pluie et soleil, normales ${per} et records depuis ${depuis}`, []]];
-    if (etat.fiche === 'eau' && !PS) etat.fiche = 'norm';
+      ['doux', `Records de douceur depuis ${depuis}`, [['Journée la plus douce|Tx la plus haute', 'txHaut', 0], ['Nuit la plus douce|Tn la plus haute', 'tnHaut', 0], ['Jour le plus doux|Tm', 'tmHaut', 0], ['Période la plus douce|Tm du mois ou de l\'hiver', 'doux', 0], ['Le moins de gel|jours, Tn sous 0 °C', 'gelMin', 1], ['Le moins sans dégel|jours, Tx sous 0 °C', 'sdMin', 1]]]];
     // Un seul bloc à la fois, et une deuxième ville au choix sous chaque valeur
     if (INDEX[etat.compF] && !villes[etat.compF]) charger(etat.compF).then((ok) => { if (ok && etat.vue === 'normales') pageNormales(); });
     const sf = $('#comp-fiche'), autre = villes[etat.compF] && etat.compF !== etat.slug ? villes[etat.compF] : null, N2 = autre && normalesDe(autre), K2 = autre && recordsDe(autre);
@@ -4119,13 +4154,12 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
     $('#champ-fiche').hidden = !plusieurs;
     const [cl, titre, lignes] = G.find((g) => g[0] === etat.fiche);
     const nj = { dec: 31, jan: 31, fev: 28.25, djf: 90.25 }, tel = innerWidth <= 720;
-    if (cl === 'eau') return ficheEau(COL4, autre, tel, per);
     // Une valeur : sa pastille, teintée par la température ou par la part de jours concernés, et sa date
-    const val = (cls, f, jrs, r, k) => { const o = cl === 'norm' ? { v: r[f] } : k[r.cle][f], b = h('b', { class: 'vb', text: jrs ? fmt(o.v, cl === 'norm' ? 1 : 0) + (cl === 'norm' ? '' : '\u00a0j') : (f === 'tmBas' || f === 'tmHaut' ? fmtJ(o.v) : fmtT(o.v)).replace('\u00a0°C', '°') });
+    const val = (cls, f, jrs, r, k) => { if (jrs === 3) { const v = f.slice(4), x = normaleEau(cls === 'v1' ? etat.slug : etat.compF, v, r.cle); return h('div', { class: cls }, [h('b', { class: 'vb ' + (v === 'so' ? 'so' : 'rr'), text: x ? fmt(x.v, v === 'nj' ? 1 : 0) : '—' })]); } const o = cl === 'norm' ? { v: r[f] } : k[r.cle][f], b = h('b', { class: 'vb', text: jrs ? fmt(o.v, cl === 'norm' ? 1 : 0) + (cl === 'norm' ? '' : '\u00a0j') : (f === 'tmBas' || f === 'tmHaut' ? fmtJ(o.v) : fmtT(o.v)).replace('\u00a0°C', '°') });
       if (jrs) { b.classList.add(jrs === 2 ? 'dix' : 'nj'); b.style.setProperty('--p', Math.round(12 + 70 * Math.min(1, o.v / nj[r.cle])) + '%'); } else teinter(b, o.v); if (b.textContent.length > 6) b.classList.add('long'); return h('div', { class: cls }, [b, o.q ? h('span', { text: o.q }) : null]); };
     $('#fiche').className = 'fiche2 ' + cl + (autre ? ' deux' : '');
     $('#fiche').replaceChildren(h('thead', { role: 'rowgroup' }, [h('tr', { role: 'row' }, [h('th', { scope: 'col', role: 'columnheader', text: cl === 'norm' ? per : tel ? 'Records' : 'Depuis ' + depuis }), ...COL4.map((r) => h('th', { scope: 'col', role: 'columnheader', text: tel ? r.court[0].toUpperCase() + r.court.slice(1) : r.nom }))])]),
-      h('tbody', { role: 'rowgroup' }, lignes.map(([nom, f, jrs], q) => { const [t, s] = nom.split('|'); return h('tr', { role: 'row', class: jrs && !lignes[q - 1][2] ? 'coupe' : '' }, [h('th', { scope: 'row', role: 'rowheader' }, [h('strong', { text: t }), h('small', { text: s })]), ...COL4.map((r, i) => h('td', { role: 'cell' }, [val('v1', f, jrs, r, K), autre ? val('v2', f, jrs, i < 3 ? N2.mois[i] : N2.hiver, K2) : null]))]); })));
+      h('tbody', { role: 'rowgroup' }, lignes.map(([nom, f, jrs], q) => { const [t, s] = nom.split('|'); return h('tr', { role: 'row', class: (jrs && !lignes[q - 1][2]) || (jrs === 3 && lignes[q - 1][2] !== 3) ? 'coupe' : '' }, [h('th', { scope: 'row', role: 'rowheader' }, [h('strong', { text: t }), h('small', { text: s })]), ...COL4.map((r, i) => h('td', { role: 'cell' }, [val('v1', f, jrs, r, K), autre ? val('v2', f, jrs, i < 3 ? N2.mois[i] : N2.hiver, K2) : null]))]); })));
     $('#legend-fiche').replaceChildren(...(autre ? [itemLegende(cle('k-v1'), m.ville), itemLegende(cle('k-v2'), autre.meta.ville)] : []));
     const recents = (cles) => ['dec', 'jan', 'fev'].reduce((t, k) => t + cles.filter((x) => K[k][x].h > m.hiver_analyse[1] - 10).length, 0), enRec = cl !== 'norm';
     essentiel('#ess-fiche', enRec ? `Sur les 10 derniers hivers sont tombés *${recents(['txHaut', 'tnHaut', 'tmHaut', 'doux'])} des 12 records mensuels de douceur*, et *${recents(['tnBas', 'txBas', 'tmBas', 'froid'])} des 12 records de froid*.`
@@ -4136,17 +4170,13 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
       `Hivers ${labelHiver(m.hiver_ref[0])} à ${labelHiver(m.hiver_ref[1])} : les décembres vont donc de ${m.hiver_ref[0] - 1} à ${m.hiver_ref[1] - 1}, ce qui peut donner environ 0,1 °C d'écart avec la normale de décembre publiée par Météo-France.`;
   }
 
-  // La même fiche, pour la pluie et le soleil
-  function ficheEau(COL4, autre, tel, per) {
-    const m = C.meta, s = etat.slug, s2 = autre && etat.compF, vus = FICHE_EAU.filter(([, v]) => aEau(s, v) || (s2 && aEau(s2, v)));
-    const val = (cls, o, v) => h('div', { class: cls }, [h('b', { class: 'vb ' + (v === 'so' ? 'so' : 'rr'), text: o ? fmt(o.v, v === 'nj' ? 1 : 0) : '—' }), o && o.q ? h('span', { text: o.q }) : null]);
-    $('#fiche').className = 'fiche2 eau' + (autre ? ' deux' : '');
-    $('#fiche').replaceChildren(h('thead', { role: 'rowgroup' }, [h('tr', { role: 'row' }, [h('th', { scope: 'col', role: 'columnheader', text: tel ? 'Pluie, soleil' : 'Pluie et soleil' }), ...COL4.map((r) => h('th', { scope: 'col', role: 'columnheader', text: tel ? r.court[0].toUpperCase() + r.court.slice(1) : r.nom }))])]),
-      h('tbody', { role: 'rowgroup' }, vus.map(([nom, v, sens], q) => { const [t, sous] = nom.split('|'); return h('tr', { role: 'row', class: v === 'so' && q && vus[q - 1][1] !== 'so' ? 'coupe' : '' }, [h('th', { scope: 'row', role: 'rowheader' }, [h('strong', { text: t }), h('small', { text: sous })]), ...COL4.map((r) => h('td', { role: 'cell' }, [val('v1', valeurFicheEau(s, v, sens, r.cle), v), autre ? val('v2', valeurFicheEau(s2, v, sens, r.cle), v) : null]))]); })));
-    $('#legend-fiche').replaceChildren(...(autre ? [itemLegende(cle('k-v1'), m.ville), itemLegende(cle('k-v2'), autre.meta.ville)] : []));
-    const n = normaleEau(s, 'rr', 'djf'), o = normaleEau(s, 'so', 'djf');
-    essentiel('#ess-fiche', !vus.length ? `Ni la pluie ni le soleil ne sont mesurés ${aVille(m.ville)}.` : (n ? `${aVille(m.ville)[0].toUpperCase() + aVille(m.ville).slice(1)}, un hiver compte *${uni(n.v, 'rr')}* de pluie` + (o ? ` et *${uni(o.v, 'so')}* de soleil` : '') + ` en moyenne (${per}).` : '') + (o ? '' : aEau(s, 'so') ? ` L'ensoleillement n'y est mesuré que depuis l'hiver ${hiversEau(s, 'so', 'djf').find((x) => x.v != null)?.hiver || hiversEau(s, 'so', 'djf')[0].hiver} : c'est trop court pour une normale.` : " L'ensoleillement n'est pas mesuré à cette station."));
-    $('#note-fiche').hidden = false; $('#note-fiche').textContent = `Records des hivers ${labelHiver(m.hiver_analyse[0])} à ${labelHiver(m.hiver_analyse[1])}, ou depuis le début des mesures. Ce ne sont pas les records absolus de la station.` + (partielle(o) ? ` La normale d'ensoleillement est partielle : ${o.n} hivers sur 30.` : '');
+  // La pluie et le soleil : juste la normale de chaque période
+  function normaleSimple(v) {
+    const m = C.meta, s = etat.slug, E = EAU[v], L = [...CLES_MOIS.map((k) => [k, MOIS3[k].nom]), ['djf', 'Hiver']].map(([k, nom]) => ({ k, nom, n: normaleEau(s, v, k), nj: normaleEau(s, 'nj', k) })), H = L[3], M = L.slice(0, 3).filter((r) => r.n), J = { dec: 31, jan: 31, fev: 28.25, djf: 90.25 };
+    $('#mois-norm').hidden = !H.n; if (!H.n) return essentiel('#ess-norm', !aEau(s, v) ? (v === 'so' ? `La station ${deVille(m.ville)} ne mesure pas l'ensoleillement.` : `La pluie n'est pas disponible à la station ${deVille(m.ville)}.`) : `${E.nom} : la série est trop courte ${aVille(m.ville)} pour une normale 1991-2020.`);
+    const max = M.reduce((a, b) => (b.n.v > a.n.v ? b : a)), min = M.reduce((a, b) => (b.n.v < a.n.v ? b : a)), q = v === 'rr' ? ['le plus arrosé', 'le plus sec'] : ['le plus ensoleillé', 'le plus gris'];
+    essentiel('#ess-norm', `Un hiver compte *${uni(H.n.v, v)}* ${v === 'rr' ? 'de pluie' : 'de soleil'} en moenne${partielle(H.n)}. ${max.nom} est le mois ${q[0]}, ${min.nom.toLowerCase()} ${q[1]}.`.replace('moenne', 'moyenne'));
+    $('#mois-norm').replaceChildren(...L.map((r) => h('div', { class: 'cm seul ' + v + (r.k === 'djf' ? ' hiver' : '') }, [h('span', { class: 'cm-n', text: r.nom }), h('b', { class: 'cm-v', text: uni(r.n.v, v) }), h('span', { class: 'cm-d' }, [h('span', { text: v === 'rr' ? `${fmt(r.nj.v, 1)} jours de pluie` : `${fmt(r.n.v / J[r.k], 1)}\u00a0h par jour` })])])));
   }
 
   // ---------- Page Hivers et mois ------------------------------------------
@@ -4179,20 +4209,20 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
   }
   // Deux affichages : les graphiques de la station, ou les cartes de France
   function vueTendances() {
-    const cartes = etat.vt === 'cartes' && etat.ordre.length > 1, autre = cartes && etat.vc !== 't' && PS; if (!cartes) etat.vt = 'stats'; else etat.barres = null;
-    $('#menu-tend').hidden = etat.ordre.length < 2; $('#vue-stats').hidden = cartes; $('#vue-cartes').hidden = !cartes; document.querySelectorAll('#menu-tend button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === etat.vt)));
-    $('#mv-stats').textContent = PS ? 'Température, pluie et soleil' : `Écarts et tendances ${aVille(C.meta.ville)}`; $('#mv-cartes').textContent = `Les ${etat.ordre.length} stations, année par année`;
-    $('#seg-ref').hidden = $('#bloc-ref').hidden = !!autre; climatCentre();
-    if (autre) $('#intro-anom').textContent = `${EAU[etat.vc].nom} de chaque station, en écart à sa normale 1991-2020. La barre du haut choisit l'hiver entier ou un mois.`;
+    const cartes = etat.vt === 'cartes' && etat.ordre.length > 1, mes = PS ? etat.mes : 't', autre = mes !== 't'; if (!cartes) etat.vt = 'stats'; else etat.barres = null;
+    $('#vue-stats').hidden = cartes; $('#vue-cartes').hidden = !cartes;
+    $('#bloc-ref').hidden = autre; climatCentre();
+    if (autre) $('#intro-anom').textContent = `${EAU[mes].nom} ${cartes ? 'de chaque station' : aVille(C.meta.ville)}, en écart à la normale 1991-2020. La barre du haut choisit la mesure, puis l'hiver entier ou un mois.`;
     if (cartes) return carteEcarts();
-    tuilesTemp(); dessinerAnomalies(); dessinerEau('rr'); dessinerEau('so'); dessinerTendances();
+    $('#card-anom').hidden = autre; for (const v of ['rr', 'so']) $('#card-' + v).hidden = v !== mes;
+    if (autre) { tuilesEvolution(mes); dessinerEau(mes); etat.barres = null; } else { tuilesTemp(); dessinerAnomalies(); } dessinerTendances();
   }
   function climatCentre() {
     const m = C.meta, per = etat.tper, va = etat.vt === 'cartes' ? 't' : etat.ta, enV = va === 't' ? '' : `, en ${VJ[va][0]},`, X = per === 'djf' ? null : MOIS3[per], { serie } = serieTemp(C, per, va), R = rythmeDe(C, per, va), ref = `${m.hiver_ref[0]}-${m.hiver_ref[1]}`, der = serie.filter((x) => x.complet).slice(-1)[0], ec = decale(der.hiver, per, va), ans = der.hiver - R.milieu;
     const mois = (nom) => (/^[aeiouy]/i.test(nom) ? "d'" : 'de ') + nom.toLowerCase(), r10 = (p) => signe(10 * rythmeDe(C, p, va).an, 2) + '\u00a0°C', quoi = X ? `des mois ${mois(X.nom)}` : 'des hivers', cas = X ? `${X.nom.toLowerCase()} ${der.annee}` : `l'hiver ${der.label}`;
     $('#intro-anom').textContent = centre()
       ? `Chaque hiver est comparé au climat de son époque : la normale suit le réchauffement, année après année. Rouge, c'était plus doux que ce climat ; bleu, plus froid.`
-      : `L'écart à la normale ${ref} : rouge, c'était plus doux ; bleu, plus froid. La barre du haut choisit l'hiver entier ou un mois, et la référence.`;
+      : `L'écart à la normale ${ref} : rouge, c'était plus doux ; bleu, plus froid. La barre du haut choisit la mesure, puis l'hiver entier ou un mois.`;
     $('#aide-ref').replaceChildren(
       h('p', { text: `La normale ${ref} décrit le climat de son milieu, ${milieuTxt()}. Le climat centré la déplace jusqu'à chaque année, comme une fenêtre de 30 ans qui glisserait avec elle, au rythme du réchauffement ${quoi} ${aVille(m.ville)}${enV ? enV.slice(0, -1) : ''} : ${r10(per)} par décennie.` }),
       h('p', { text: `Chaque période a son propre rythme, constant de ${labelHiver(R.tendance.x_debut)} à ${labelHiver(R.tendance.x_fin)} : ${r10('djf')} par décennie pour l'hiver entier, ${r10('dec')} en décembre, ${r10('jan')} en janvier et ${r10('fev')} en février.` }),
@@ -4242,8 +4272,7 @@ i.eau { color: color-mix(in oklab, var(--t) 72%, var(--nav-clair)) !important; }
   // La tendance de l'hiver et de chaque mois, avec son intervalle à 95 %
   function dessinerTendances() {
     // La température en °C ; la pluie et le soleil en % de la normale, pour comparer l'hiver et ses mois
-    const q = PS || !EAU[etat.td] ? etat.td : 't', E1 = EAU[q], U = E1 ? '\u00a0%' : '\u00a0°C', dec = E1 ? 1 : 2, [cH, cB] = E1 ? [E1.plus[0], E1.moins[0]] : ['chaud', 'froid'], source = (p) => (E1 ? serieEau(etat.slug, q, p, 'pct') : serieTemp(C, p, q));
-    document.querySelectorAll('#seg-td button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === q)));
+    const q = PS && etat.mes !== 't' ? etat.mes : etat.ta, E1 = EAU[q], U = E1 ? '\u00a0%' : '\u00a0°C', dec = E1 ? 1 : 2, [cH, cB] = E1 ? [E1.plus[0], E1.moins[0]] : ['chaud', 'froid'], source = (p) => (E1 ? serieEau(etat.slug, q, p, 'pct') : serieTemp(C, p, q));
     const L = [['djf', 'Hiver', 'hiver'], ...Object.keys(MOIS3).map((k) => [k, MOIS3[k].nom, MOIS3[k].court])].map(([k, nom, court]) => [k, nom, court, source(k)])
       .filter((x) => x[3].tendance && x[3].tendance.pente_decennie != null).map(([cle0, nom, court, X]) => { const t = X.tendance, i = intervalleSen(X.serie); return { cle: cle0, nom, court, t, v: t.pente_decennie, bas: 10 * i.bas, haut: 10 * i.haut, ans: t.x_fin - t.x_debut }; });
     $('#h-tend').textContent = `La tendance, mois par mois : ${E1 ? E1.nom.toLowerCase() : `température (${VJ[q][0]})`}`; $('#chart-tend').hidden = $('#lec-tend').hidden = $('#legend-tend').hidden = !L.length;
