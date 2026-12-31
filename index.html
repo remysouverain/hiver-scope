@@ -1332,8 +1332,7 @@ dialog.cdate { padding: 0; border: 0; background: none; color: var(--ink); width
 .hv-tm { fill: none; stroke: var(--fort); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } .hv-tm.fond { stroke: var(--panneau); stroke-width: 5; stroke-opacity: .75; }
 .hv-ext { font: 750 16px/1 var(--titre); fill: color-mix(in oklab, var(--t) 70%, var(--nav-clair)); paint-order: stroke; stroke: var(--panneau); stroke-width: 4px; stroke-linejoin: round; } .etroit .hv-ext { font-size: 14px; }
 .hv-pt { fill: var(--t); stroke: var(--fort); stroke-width: 2; }
-.bulle-j rect { fill: color-mix(in srgb, var(--surface-2) 92%, var(--fort)); fill-opacity: .97; stroke: var(--border-2); filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .45)); } .bj-date { font-size: 12.5px; font-weight: 550; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
-.bj-val { font: 700 16.5px/1 var(--titre); font-variant-numeric: tabular-nums; fill: color-mix(in oklab, var(--t, var(--fort)) 66%, var(--nav-clair)); } .etroit .bj-val { font-size: 15px; }
+.etq rect { fill: var(--surface-2); fill-opacity: .86; stroke: color-mix(in srgb, var(--t, var(--fort)) 55%, transparent); stroke-width: 1; } .etq-v { font: 700 15.5px/1 var(--titre); font-variant-numeric: tabular-nums; fill: color-mix(in oklab, var(--t, var(--fort)) 60%, var(--nav-clair)); } .etroit .etq-v { font-size: 14px; }
 #chart-jour .trait-jour, #chart-ecj .trait-jour { stroke: var(--fort); stroke-opacity: .5; stroke-width: 1; }
 #legend-jour { margin-bottom: 10px; } #lec-jour .lec-vals, #lec-ecj .lec-vals { grid-template-columns: repeat(3, 1fr); } #lec-jour .voir { display: block; margin: 14px auto 0; } :is(#card-jour, #card-ecj) .aide { margin-top: 4px; }
 .ej-tete { fill: var(--t); fill-opacity: .13; } .ej-ec { font: 750 27px/1 var(--titre); letter-spacing: -.01em; font-variant-numeric: tabular-nums; fill: color-mix(in oklab, var(--t) 80%, var(--nav-clair)); } .etroit .ej-ec { font-size: 18.5px; }
@@ -1623,6 +1622,9 @@ body[data-groupe="france"] :is(main, .options, dialog) { --nav-itn: var(--nav-fr
 /* Version 42 : trois catégories dans Évolution */
 body[data-groupe="tendances"] .sous-onglets { --og: var(--nav-tendances); }
 @media (max-width: 720px) { .opt[data-pour="tendances"]:has(.seg-mes[hidden]) #seg-tper { flex: 1 1 100%; } .opt[data-pour="tendances"]:has(.seg-mes[hidden]) #seg-ta { flex: 1 1 auto; } }
+/* Version 43 : des étiquettes qu'on peut masquer, et le climat centré jour par jour */
+.th-droite { display: flex; flex-wrap: wrap; gap: 9px; } .regl-ecj { display: flex; flex-wrap: wrap; gap: 9px; }
+@media (max-width: 720px) { .th-droite .bascule { flex: 1 1 auto; justify-content: center; } .regl-ecj { flex-wrap: nowrap; gap: 7px; } .regl-ecj .seg { flex: 1 1 auto; } .regl-ecj .seg button { flex: 1 1 auto; padding-left: 9px; padding-right: 9px; } }
 </style>
 </head>
 <body>
@@ -2007,7 +2009,7 @@ body[data-groupe="tendances"] .sous-onglets { --og: var(--nav-tendances); }
           <h3 id="titre-jour"></h3>
           <p class="gros-ec"><b id="gros-jour"></b><span id="sub-jour"></span></p>
         </div>
-        <div class="th-droite"><button type="button" class="bascule" id="bt-tm" aria-pressed="false"><i aria-hidden="true"></i>Ajouter la Tm</button></div>
+        <div class="th-droite"><button type="button" class="bascule" id="bt-tm" aria-pressed="false"><i aria-hidden="true"></i>Ajouter la Tm</button><button type="button" class="bascule" id="bt-etq" aria-pressed="true"><i aria-hidden="true"></i>Étiquettes</button></div>
       </div>
       <div class="legend" id="legend-jour"></div>
       <div class="chart" id="chart-jour"></div>
@@ -2021,16 +2023,23 @@ body[data-groupe="tendances"] .sous-onglets { --og: var(--nav-tendances); }
         <h3 id="h-ecj">Écart à la normale, jour par jour</h3>
         <p class="essentiel" id="ess-ecj"></p>
       </div>
+        <div class="regl-ecj" id="regl-ecj">
         <div class="seg" role="group" aria-label="Température comparée à sa normale" id="seg-ve">
           <button type="button" data-v="tn" aria-label="Tn, minimale">Tn</button>
           <button type="button" data-v="t" aria-label="Tm, moyenne">Tm</button>
           <button type="button" data-v="tx" aria-label="Tx, maximale">Tx</button>
+        </div>
+        <div class="seg" role="group" aria-label="Référence des écarts" id="seg-eref">
+          <button type="button" data-v="fixe">1991-2020</button>
+          <button type="button" data-v="centre">Centré</button>
+        </div>
         </div>
       </div>
       <div class="chart" id="chart-ecj"></div>
       <div class="lecture jour" id="lec-ecj"></div>
       <details class="aide"><summary>Comprendre ce graphique</summary>
         <p>Une barre par jour : rouge, il a fait plus doux que la normale de ce jour ; bleu, plus froid. Plus l'écart est grand, plus la barre est lumineuse. Le grand chiffre est l'écart moyen de tout le mois, et le trait horizontal le reporte sur le graphique. Le jour choisi est le même que sur le graphique du dessus.</p>
+        <p id="aide-ecj"></p>
       </details>
     </section>
     <div class="tiles" id="tiles-hiver"></div>
@@ -3296,6 +3305,8 @@ body[data-groupe="tendances"] .sous-onglets { --og: var(--nav-tendances); }
   function preparerHivers() {
     document.querySelectorAll('#seg-mr button').forEach((b) => b.addEventListener('click', () => choisirMois(b.dataset.v)));
     document.querySelectorAll('#seg-ve button').forEach((b) => b.addEventListener('click', () => { if (b.dataset.v === etat.vj) return; etat.vj = b.dataset.v; etat.animeJusqua = performance.now() + 60; vueHivers(); typo(); }));
+    $('#bt-etq').addEventListener('click', () => { etat.hEt = !etat.hEt; try { localStorage.setItem('portail-etiquette', etat.hEt ? '1' : '0'); } catch (e) { /* stockage bloqué */ } vueHivers(); typo(); });
+    document.querySelectorAll('#seg-eref button').forEach((b) => b.addEventListener('click', () => { if (b.dataset.v === etat.eref) return; etat.eref = b.dataset.v; etat.animeJusqua = performance.now() + 60; vueHivers(); typo(); }));
     $('#bt-tm').addEventListener('click', () => { etat.hTm = !etat.hTm; vueHivers(); typo(); });
     const DG = $('#choix-date'); $('#fermer-date').addEventListener('click', () => DG.close()); DG.addEventListener('click', (ev) => { if (ev.target === DG) DG.close(); });
     for (const [id, s] of [['#cj-prev', 'g'], ['#cj-next', 'd']]) $(id).appendChild(chevron(s));
@@ -3522,18 +3533,16 @@ body[data-groupe="tendances"] .sous-onglets { --og: var(--nav-tendances); }
     if (va === 't') { const X = C.mois[k].serie.find((r) => r.hiver === hv); return X ? X.anomalie : null; }
     const X = hiversDe(C, va).find((r) => r.hiver === hv); return X ? X.mois[k] : null;
   }
-  // Une bulle au-dessus d'un graphique : une date, puis une ligne par valeur, chacune dans sa couleur
-  function bulleJour(T, M) {
-    const g = el('g', { class: 'bulle-j', 'pointer-events': 'none' }, T.svg), r = el('rect', { rx: 11 }, g), et = T.etroit, H = et ? 21 : 23;
-    return { cacher: () => g.setAttribute('visibility', 'hidden'), poser(xc, yc, haut, bas, date, lignes) {   // à côté du jour, pour ne rien cacher
-      g.setAttribute('visibility', 'visible'); [...g.querySelectorAll('text')].forEach((t) => t.remove());
-      const w = Math.max(date.length * 6.9, ...lignes.map(([a, , b]) => a.length * (et ? 8.6 : 9.4) + (b ? b.length * 6.3 + 10 : 0))) + 24, hb = 27 + lignes.length * H + 6, ga = xc + 16 + w > T.W - M.r - 3, x0 = ga ? Math.max(M.l + 3, xc - 16 - w) : xc + 16, y0 = Math.max(haut + 4, Math.min(bas - hb - 4, yc - hb / 2));
-      for (const [k, v] of [['x', x0], ['y', y0], ['width', w], ['height', hb]]) r.setAttribute(k, v);
-      txt('text', { x: x0 + 12, y: y0 + 19, class: 'bj-date' }, date, g);
-      lignes.forEach(([a, cl, b], i) => { const y = y0 + 27 + (i + 1) * H - 6; txt('text', { x: x0 + 12, y, class: 'bj-val ' + cl }, a, g); if (b) txt('text', { x: x0 + w - 12, y, 'text-anchor': 'end', class: 'bj-date' }, b, g); });
-      return [x0, y0, w, hb];
+  // L'étiquette d'un jour : le chiffre seul, posé juste au-delà des courbes ou des barres voisines, pour n'en cacher aucune
+  function etiquetteJour(T, M, L) {   // L : les points voisins à éviter, [x, y]
+    const g = el('g', { class: 'etq', 'pointer-events': 'none' }, T.svg), r = el('rect', { rx: 8 }, g), et = T.etroit, H = et ? 21 : 24, t = txt('text', { 'text-anchor': 'middle' }, '', g);
+    return { cacher() { g.setAttribute('visibility', 'hidden'); return [0, 0, 0, 0]; }, poser(xc, haut, bas, lib, cl, sens) {   // sens : 1 au-dessus, -1 au-dessous
+      const w = lib.length * (et ? 8 : 8.9) + 14, x0 = Math.max(M.l + 3, Math.min(T.W - M.r - w - 3, xc - w / 2)), Y = L.filter(([x]) => x >= x0 - 3 && x <= x0 + w + 3).map((q) => q[1]), y0 = Math.max(haut + 2, Math.min(bas - H - 3, sens > 0 ? Math.min(...Y) - 10 - H : Math.max(...Y) + 10));
+      g.setAttribute('visibility', 'visible'); for (const [k, v] of [['x', x0], ['y', y0], ['width', w], ['height', H]]) r.setAttribute(k, v); t.textContent = lib; t.setAttribute('x', x0 + w / 2); t.setAttribute('y', y0 + (et ? 15.5 : 17.5)); t.setAttribute('class', 'etq-v ' + cl); return [x0, y0, w, H];
     } };
   }
+  // Une échelle au plus près des valeurs, avec juste la place d'une étiquette (ph et pb pixels) en haut et en bas
+  const echelleSerree = (l, h, ph, pb, cible) => { const v = l.filter((x) => x != null && !isNaN(x)), a = Math.min(...v), b = Math.max(...v), u = ((b - a) || 1) / (h - ph - pb); return echelle([a - pb * u, b + ph * u], { cible, bas: 0, haut: 0 }); };
   const recouvre = ([a, b, c, d], [e, f, g, i]) => a < e + g && a + c > e && b < f + i && b + d > f;
   // Le cadre commun des deux graphiques d'un hiver : les jours en abscisse, les trois mois, les vagues de froid
   function cadreHiver(T, M, dates, eps) {
@@ -3583,11 +3592,11 @@ body[data-groupe="tendances"] .sous-onglets { --og: var(--nav-tendances); }
 
     // Le graphique principal : la Tn et la Tx de chaque jour, et leurs normales
     const nTn = normaleJour(C, 'tn'), nTx = normaleJour(C, 'tx'), P = dates.map((d, i) => { const r = C.parDate.get(d) || {}, md = d.slice(5); return { i, d, t: r.t == null ? null : r.t, tn: r.tn == null ? null : r.tn, tx: r.tx == null ? null : r.tx, e: r.e == null ? null : r.e, ntn: nTn.get(md), ntx: nTx.get(md), nt: C.normale.get(md) }; }), avec = P.filter((p) => p.tn != null && p.tx != null), tm = !!etat.hTm;
-    const bt = $('#bt-tm'); bt.setAttribute('aria-pressed', String(tm));
+    $('#bt-tm').setAttribute('aria-pressed', String(tm)); $('#bt-etq').setAttribute('aria-pressed', String(etat.hEt));
     $('#legend-jour').replaceChildren(itemLegende(cle('k-duo tx'), 'Tx, maximale'), itemLegende(cle('k-duo gel'), 'Tn, minimale'), ...(tm ? [itemLegende(cle('k-ligne', 'var(--fort)'), 'Tm, moyenne')] : []), itemLegende(cle('k-tirets', 'var(--ink-2)'), `Normales ${ref}`), ...(eps.length ? [itemLegende(cle('k-bande'), 'Vague de froid')] : []), ...(tm ? [itemLegende(cle('k-tirets', 'var(--vdf-vif)'), `Seuil P${m.percentile}`), ...(aPic(m) ? [itemLegende(cle('k-points', 'var(--vdf-vif)'), `Pic P${m.percentile_pic}`)] : [])] : []));
     if (!avec.length) { for (const c of ['#chart-jour', '#chart-ecj']) $(c).replaceChildren(h('p', { class: 'manque', text: 'Pas de données pour cet hiver.' })); $('#lec-jour').replaceChildren(); $('#lec-ecj').replaceChildren(); $('#ess-ecj').textContent = ''; return; }
     const T = toile($('#chart-jour'), [560, 460], `Tn et Tx de chaque jour, hiver ${hiverLong(hv)}`), et = T.etroit, M = { l: et ? 32 : 46, r: et ? 4 : 6, b: 38, h: 4, t: et ? 66 : 70 }, svg = T.svg, F = cadreHiver(T, M, dates, eps), { x, bas, haut } = F;
-    const Ech = echelle([...P.flatMap((p) => [p.tn, p.tx, p.ntn, p.ntx]), ...(tm ? [m.seuil, m.seuil_pic] : [])], { cible: et ? 6 : 8, bas: 0.09, haut: 0.08 }), y = ordonnees(T, M, Ech, (v) => fmt(v) + '°', '', 0);
+    const Ech = echelleSerree([...P.flatMap((p) => [p.tn, p.tx, p.ntn, p.ntx]), ...(tm ? [m.seuil, m.seuil_pic] : [])], T.H - M.t - M.b, et ? 33 : 36, et ? 35 : 38, et ? 6 : 8), y = ordonnees(T, M, Ech, (v) => fmt(v) + '°', '', 0);
     // Le titre de chaque mois, avec sa Tx et sa Tn moyennes
     for (const q of F.mois) {
       const l = avec.filter((p) => p.i >= q.i0 && p.i <= q.i1), xm = (q.x1 + q.x2) / 2; txt('text', { x: xm, y: M.h + (et ? 21 : 23), 'text-anchor': 'middle', class: 'hv-nom' }, nomMois(T, q.k, hv), svg); if (l.length < 20) continue;
@@ -3608,12 +3617,12 @@ body[data-groupe="tendances"] .sous-onglets { --og: var(--nav-tendances); }
     // La Tx la plus haute et la Tn la plus basse de l'hiver
     const pmin = avec.reduce((a, b) => (b.tn < a.tn ? b : a)), pmax = avec.reduce((a, b) => (b.tx > a.tx ? b : a)), fixes = [];
     for (const [p, v, dy, cl] of [[pmax, pmax.tx, -12, 'tx'], [pmin, pmin.tn, 23, 'gel']]) { const lib = fmt(v, 1) + '°', d = lib.length * 4.6, xx = Math.max(M.l + d + 4, Math.min(T.W - M.r - d - 4, x(p.i))); fixes.push([txt('text', { x: xx, y: y(v) + dy, 'text-anchor': 'middle', class: 'hv-ext ' + cl }, lib, svg), [xx - d, y(v) + dy - 14, 2 * d, 18], p.i]); }
-    // Le jour choisi : un trait, un point sur chaque courbe et une bulle. Les deux graphiques bougent ensemble
-    const traitJ = el('line', { y1: haut - 8, y2: bas, class: 'trait-jour' }, svg), points = ['tx', 'tn'].map((c) => [c, el('circle', { r: et ? 4.5 : 5.5, class: 'hv-pt ' + (c === 'tx' ? 'tx' : 'gel') }, svg)]), B = bulleJour(T, M);
+    // Le jour choisi : un trait, un point sur chaque courbe et, si on les veut, leurs deux valeurs. Les deux graphiques bougent ensemble
+    const traitJ = el('line', { y1: haut - 8, y2: bas, class: 'trait-jour' }, svg), points = ['tx', 'tn'].map((c) => [c, el('circle', { r: et ? 4.5 : 5.5, class: 'hv-pt ' + (c === 'tx' ? 'tx' : 'gel') }, svg)]), ETQ = ['tx', 'tn'].map((c) => etiquetteJour(T, M, avec.map((q) => [x(q.i), y(q[c])])));
     const placer = (i) => {
       const p = P[i], vu = p.tn != null && p.tx != null; traitJ.setAttribute('x1', x(i)); traitJ.setAttribute('x2', x(i)); points.forEach(([c, e]) => { e.setAttribute('visibility', vu ? 'visible' : 'hidden'); if (vu) { e.setAttribute('cx', x(i)); e.setAttribute('cy', y(p[c])); } });
-      if (!vu) return B.cacher(); const z = B.poser(x(i), (y(p.tn) + y(p.tx)) / 2, haut, bas, jourMois(p.d), [['Tx ' + fmtT(p.tx), 'tx', signe(p.tx - p.ntx, 1) + '°'], ...(tm ? [['Tm ' + fmtJ(p.t), 'fort', signe(p.t - p.nt, 1) + '°']] : []), ['Tn ' + fmtT(p.tn), 'gel', signe(p.tn - p.ntn, 1) + '°']]);
-      fixes.forEach(([e, b, k]) => e.setAttribute('visibility', k === i || recouvre(b, z) ? 'hidden' : 'visible'));
+      const Z = !vu || !etat.hEt ? ETQ.map((e) => e.cacher()) : [ETQ[0].poser(x(i), haut, bas, fmtT(p.tx), 'tx', 1), ETQ[1].poser(x(i), haut, bas, fmtT(p.tn), 'gel', -1)];
+      fixes.forEach(([e, b, k]) => e.setAttribute('visibility', etat.hEt && vu && (k === i || Z.some((z) => recouvre(b, z))) ? 'hidden' : 'visible'));
     };
     let sel = 0; vueGraphes.placer = placer; vueGraphes.ecarts = null;
     const lie = (i) => { if (vueGraphes.ecarts) vueGraphes.ecarts.aller(dates[i]); };
@@ -3627,11 +3636,13 @@ body[data-groupe="tendances"] .sous-onglets { --og: var(--nav-tendances); }
 
   // Le deuxième graphique : l'écart de chaque jour à sa normale, et celui de chaque mois en grand
   function ecartsJour(P, dates, eps, hv, ref) {
-    const va = etat.vj, ec = (p) => (p[va] == null || p['n' + va] == null ? null : p[va] - p['n' + va]), avec = P.filter((p) => ec(p) != null), nomV = VJ[va][0], fJ = va === 't' ? fmtJ : fmtT;
-    const doux = avec.filter((p) => ec(p) > 0).length, em = CLES_MOIS.map((k) => ({ k, v: ecartMoisV(hv, k, va) })), info = hiversDe(C, va).find((x) => x.hiver === hv);
-    essentiel('#ess-ecj', `En ${nomV}, l'hiver est à *${fmtEcart(info.anomalie)}* de la normale ${ref}. *${doux} jours sur ${avec.length}* ont été plus doux que d'habitude.`);
-    const T = toile($('#chart-ecj'), [420, 370], `Écart de la ${nomV} à la normale, jour par jour, hiver ${hiverLong(hv)}`), et = T.etroit, M = { l: et ? 32 : 46, r: et ? 4 : 6, b: 38, h: 4, t: et ? 74 : 82 }, svg = T.svg, F = cadreHiver(T, M, dates, eps), { x, bas, haut, pas } = F;
-    const y = ordonnees(T, M, echelle([0, ...avec.map(ec)], { cible: et ? 4 : 5, bas: 0.1, haut: 0.1 }), signe, '', 0), y0 = y(0);
+    const va = etat.vj, cen = etat.eref === 'centre', NC = Object.fromEntries(['tn', 't', 'tx'].map((c) => [c, cen ? normaleCentree(C, c, hv) : (md, n) => n])), nrm = (p, c) => NC[c](p.d.slice(5), p['n' + c]), ecC = (p, c) => (p[c] == null || nrm(p, c) == null ? null : p[c] - nrm(p, c)), ec = (p) => ecC(p, va), moinsC = (v, per) => (v == null ? null : v - (cen ? decale(hv, per, va) : 0)), avec = P.filter((p) => ec(p) != null), nomV = VJ[va][0], fJ = va === 't' ? fmtJ : fmtT;
+    const doux = avec.filter((p) => ec(p) > 0).length, em = CLES_MOIS.map((k) => ({ k, v: moinsC(ecartMoisV(hv, k, va), k) })), info = hiversDe(C, va).find((x) => x.hiver === hv);
+    document.querySelectorAll('#seg-eref button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === etat.eref))); $('#h-ecj').textContent = cen ? 'Écart au climat centré, jour par jour' : 'Écart à la normale, jour par jour';
+    essentiel('#ess-ecj', cen ? `En ${nomV}, l'hiver est à *${fmtEcart(moinsC(info.anomalie, 'djf'))}* du climat centré sur ${hv}. *${doux} jours sur ${avec.length}* ont été plus doux que d'habitude à cette époque.` : `En ${nomV}, l'hiver est à *${fmtEcart(info.anomalie)}* de la normale ${ref}. *${doux} jours sur ${avec.length}* ont été plus doux que d'habitude.`);
+    $('#aide-ecj').textContent = `Avec « Centré », la normale ${ref} est déplacée jusqu'au climat de l'hiver choisi, au rythme de chaque mois depuis ${C.hivers[0].label}. ${C.meta.ville} : ${CLES_MOIS.map((k) => `${signe(10 * rythmeDe(C, k, va).an, 2)}\u00a0°C par décennie en ${MOIS3[k].nom.toLowerCase()}`).join(', ')}. Pour l'hiver ${hv}, ce climat est connu à ${marge(hv, 'djf', va)} près.`;
+    const T = toile($('#chart-ecj'), [420, 370], `Écart de la ${nomV} ${cen ? 'au climat centré' : 'à la normale'}, jour par jour, hiver ${hiverLong(hv)}`), et = T.etroit, M = { l: et ? 32 : 46, r: et ? 4 : 6, b: 38, h: 4, t: et ? 74 : 82 }, svg = T.svg, F = cadreHiver(T, M, dates, eps), { x, bas, haut, pas } = F;
+    const y = ordonnees(T, M, echelleSerree([0, ...avec.map(ec)], T.H - M.t - M.b, et ? 34 : 37, et ? 35 : 38, et ? 4 : 5), signe, '', 0), y0 = y(0);
     // L'écart de chaque mois : le chiffre en tête, sur un bandeau de sa couleur, et son niveau sur le graphique
     const tetes = el('g', null, T.fond), clip = el('clipPath', { id: T.u + '-tete' }, T.defs); el('rect', { x: M.l, y: M.h, width: T.W - M.l - M.r, height: bas - M.h, rx: et ? 10 : 14 }, clip); tetes.setAttribute('clip-path', `url(#${T.u}-tete)`);
     F.mois.forEach((q, i) => { const v = em[i].v, xm = (q.x1 + q.x2) / 2; if (v != null) el('rect', { x: q.x1, y: M.h, width: q.x2 - q.x1, height: haut - 8.5 - M.h, class: 'ej-tete ' + ton(v) }, tetes);
@@ -3643,13 +3654,13 @@ body[data-groupe="tendances"] .sous-onglets { --og: var(--nav-tendances); }
     F.mois.forEach((q, i) => { const v = em[i].v; if (v == null) return; const yy = Math.round(y(v)) + 0.5; for (const c of ['fond', ton(v)]) el('line', { x1: q.x1 + 5, x2: q.x2 - 5, y1: yy, y2: yy, class: 'ej-niveau ' + c }, svg); });
     const fixes = [], marque = (p, s) => { const v = ec(p), lib = signe(v, 1) + '°', d = lib.length * 4.4, xx = Math.max(M.l + d + 3, Math.min(T.W - M.r - d - 3, x(p.i))), yy = y(v) + (s > 0 ? -8 : 18); fixes.push([txt('text', { x: xx, y: yy, 'text-anchor': 'middle', class: 'direct' }, lib, svg), [xx - d, yy - 13, 2 * d, 17]]); };
     const haute = avec.reduce((a, b) => (ec(b) > ec(a) ? b : a)), basse = avec.reduce((a, b) => (ec(b) < ec(a) ? b : a)); if (ec(haute) > 0) marque(haute, 1); if (ec(basse) < 0) marque(basse, -1);
-    const traitJ = el('line', { y1: haut - 8, y2: bas, class: 'trait-jour' }, T.fond), marquerBarre = marqueur(barres), B = bulleJour(T, M); let sel = 0;
-    const placer = (i) => { const p = P[i], v = ec(p); marquerBarre(i); traitJ.setAttribute('x1', x(i)); traitJ.setAttribute('x2', x(i)); if (v == null) return B.cacher(); const z = B.poser(x(i), y(v / 2), haut, bas, jourMois(p.d), [[fmtEcart(v), ton(v)]]); fixes.forEach(([e, b]) => e.setAttribute('visibility', recouvre(b, z) ? 'hidden' : 'visible')); };
+    const traitJ = el('line', { y1: haut - 8, y2: bas, class: 'trait-jour' }, T.fond), marquerBarre = marqueur(barres), E1 = etiquetteJour(T, M, avec.map((q) => [x(q.i), Math.min(y0, y(ec(q)))])), E2 = etiquetteJour(T, M, avec.map((q) => [x(q.i), Math.max(y0, y(ec(q)))])); let sel = 0;
+    const placer = (i) => { const p = P[i], v = ec(p); marquerBarre(i); traitJ.setAttribute('x1', x(i)); traitJ.setAttribute('x2', x(i)); E1.cacher(); E2.cacher(); const z = v == null || !etat.hEt ? [0, 0, 0, 0] : (v >= 0 ? E1 : E2).poser(x(i), haut, bas, fmtEcart(v), ton(v), v >= 0 ? 1 : -1); fixes.forEach(([e, b]) => e.setAttribute('visibility', recouvre(b, z) ? 'hidden' : 'visible')); };
     vueGraphes.voir = (i) => placer(i < 0 ? sel : i); etat.sel.ecj = etat.sel.jour;
-    const vals = (p) => [['tn', 'var(--gel)'], ['t', null], ['tx', 'var(--tx)']].map(([c, k]) => { const v = p[c] == null || p['n' + c] == null ? null : p[c] - p['n' + c]; return { v: fmtEcart(v), l: `Écart ${VJ[c][0]}`, c: teinte(v), actif: va === c, agir: () => { $(`#seg-ve [data-v="${c}"]`).click(); const b = $('#lec-ecj .choix[aria-pressed="true"]'); if (b) b.focus({ preventScroll: true }); } }; });
+    const vals = (p) => [['tn', 'var(--gel)'], ['t', null], ['tx', 'var(--tx)']].map(([c, k]) => { const v = ecC(p, c); return { v: fmtEcart(v), l: `Écart ${VJ[c][0]}`, c: teinte(v), actif: va === c, agir: () => { $(`#seg-ve [data-v="${c}"]`).click(); const b = $('#lec-ecj .choix[aria-pressed="true"]'); if (b) b.focus({ preventScroll: true }); } }; });
     vueGraphes.ecarts = piloter(T, { cle: 'ecj', n: F.n, trait: true, sansTip: true, x, zone: { t: haut - 8, b: bas }, id: (i) => dates[i], etiquette: (i) => jourMois(dates[i]), noms: ['Jour précédent', 'Jour suivant'], cherche: F.cherche,
       marquer: (i) => { sel = i; placer(i); if (vueGraphes.ecarts) vueGraphes.graphe.aller(dates[i]); }, survoler: (i) => { placer(i < 0 ? sel : i); vueGraphes.placer(i < 0 ? sel : i); },
-      lire: (i) => { const p = P[i]; return { titre: datePleine(p.d), sous: p[va] == null ? 'pas de données' : `${nomV} : ${fJ(p[va])}, normale ${fmtT(p['n' + va])}`, vals: vals(p) }; } });
+      lire: (i) => { const p = P[i]; return { titre: datePleine(p.d), sous: p[va] == null ? 'pas de données' : `${nomV} : ${fJ(p[va])}, ${cen ? 'climat centré' : 'normale'} ${fmtT(nrm(p, va))}`, vals: vals(p) }; } });
   }
 
   // ---- Le tableau : un mois, jour par jour, et son bilan
@@ -3944,7 +3955,7 @@ body[data-groupe="tendances"] .sous-onglets { --og: var(--nav-tendances); }
       if (ev.key === 'Escape') { const b = fermerMenu.par; fermerMenu(); if (b) b.focus({ preventScroll: true }); } else if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); l[(i + (ev.key === 'ArrowDown' ? 1 : -1) + l.length) % l.length].focus(); } else if (ev.key === 'Tab') fermerMenu(); });
     let y0 = 0; addEventListener('scroll', () => { if (P.hidden) y0 = scrollY; else if (Math.abs(scrollY - y0) > 40) fermerMenu(); }, { passive: true }); addEventListener('resize', fermerMenu);
   }
-  const SUIVENT = ['#seg-norm', '#seg-fiche', '#seg-cv', '#seg-cvp', '#seg-periode', '#seg-pct', '#seg-ve', '#seg-relief-cj', '#seg-relief-ecarts', '#seg-top', '#seg-metric', '#seg-risque', '#mois-risque', '#seg-gel', '#seg-u-rr', '#seg-u-so'];
+  const SUIVENT = ['#seg-norm', '#seg-fiche', '#seg-cv', '#seg-cvp', '#seg-periode', '#seg-pct', '#regl-ecj', '#seg-relief-cj', '#seg-relief-ecarts', '#seg-top', '#seg-metric', '#seg-risque', '#mois-risque', '#seg-gel', '#seg-u-rr', '#seg-u-so'];
   // Un fond uni glisse derrière les choix collés, pour que la page défile dessous sans se mélanger à eux
   function suivreChoix() {
     let bas = 0, carte = null; const sb = $('#toolbar').getBoundingClientRect().bottom, F = $('#fond-suit');
@@ -4018,11 +4029,7 @@ body[data-groupe="tendances"] .sous-onglets { --og: var(--nav-tendances); }
         const ok = (i) => p === 'djf' || K[i] === p, T = {}; J.forEach((_, i) => { if (ok(i)) (T[H[i]] || (T[H[i]] = [])).push(V[va][i]); });
         serie[va][p] = ANS.map((x) => moy(T[x])); norm[va][p] = moy(ANS.filter((x) => x >= a && x <= b).flatMap((x) => T[x])); rythme[va][p] = sen(ANS, serie[va][p]).pente_decennie / 10;
       }
-      // Climat centré : le rythme de chaque mois, relié d'un mois à l'autre sans marche, en gardant la moyenne exacte de chaque mois
-      const lim = [[0, 31], [31, 62], [62, cal.length]], c = [15, 46, 76], w = (x) => (x <= c[0] ? [1, 0, 0] : x >= c[2] ? [0, 0, 1] : x < c[1] ? [(c[1] - x) / (c[1] - c[0]), (x - c[0]) / (c[1] - c[0]), 0] : [0, (c[2] - x) / (c[2] - c[1]), (x - c[1]) / (c[2] - c[1])]);
-      const M = lim.map(([u, v], i) => { const l = Array.from({ length: v - u }, (_, q) => w(u + q)); return [0, 1, 2].map((k) => moy(l.map((x) => x[k]))).concat(rythme[va][CLES_MOIS[i]]); });
-      for (let i = 0; i < 3; i++) { const q = M[i][i]; M[i] = M[i].map((x) => x / q); for (let k = 0; k < 3; k++) if (k !== i) { const f = M[k][i]; M[k] = M[k].map((x, z) => x - f * M[i][z]); } }
-      rythme[va].jour = cal.map((_, i) => w(i).reduce((s, x, k) => s + x * M[k][3], 0));
+      rythme[va].jour = rythmesJour(CLES_MOIS.map((k) => rythme[va][k]), cal.length);   // le climat centré de chaque jour
     }
     return (NAT = { V, cal, rangC: new Map(cal.map((d, i) => [d, i])), ANS, jour, norm, serie, rythme, milieu: (a + b) / 2 });
   }
@@ -4733,7 +4740,7 @@ body[data-groupe="tendances"] .sous-onglets { --og: var(--nav-tendances); }
   const PERIODES = { djf: "l'hiver", dec: 'décembre', jan: 'janvier', fev: 'février' };
   const VUES = ['accueil', 'normales', 'hivers', 'tendances', 'frequence', 'gel', 'vagues', 'itn', 'methode'];
   // sel : la sélection de chaque graphique, indépendante des autres
-  const etat = { slug: null, vue: 'accueil', choixR: 'tout', sel: {}, metrique: 'jours_vdf', bul: (() => { try { return localStorage.getItem('portail-vagues') === '3d' ? '3d' : '2d'; } catch (e) { return '2d'; } })(), gel: 'n_gel', norm: 'temp', ref: 'fixe', tper: 'djf', fiche: 'norm', cadre: { norm: 'djf', rec: 'djf', risque: 'djf' }, risq: 'tout', compF: '', cv: 'temp', cvp: 'djf', cvv: { temp: 'tm', gel: 'gel', records: 'froid', eau: 'rr' }, relief: 'plaine', va: 't', vj: 't', vi: 'jour', ip: 'djf', imL: true, vf: 't', fe: 'jour', vg: 'tout', vh: 'graphes', hTm: false, vt: 'stats', mes: 't', ta: 't', up: 'pct', mr: null, cj: 'jour', rc: 'tout', iva: 't', iref: 'fixe', iCourbe: true, iTm: false, hi: null, hiver: null, tri: { cle: 'severite', sens: -1 },
+  const etat = { slug: null, vue: 'accueil', choixR: 'tout', eref: 'fixe', hEt: (() => { try { return localStorage.getItem('portail-etiquette') !== '0'; } catch (e) { return true; } })(), sel: {}, metrique: 'jours_vdf', bul: (() => { try { return localStorage.getItem('portail-vagues') === '3d' ? '3d' : '2d'; } catch (e) { return '2d'; } })(), gel: 'n_gel', norm: 'temp', ref: 'fixe', tper: 'djf', fiche: 'norm', cadre: { norm: 'djf', rec: 'djf', risque: 'djf' }, risq: 'tout', compF: '', cv: 'temp', cvp: 'djf', cvv: { temp: 'tm', gel: 'gel', records: 'froid', eau: 'rr' }, relief: 'plaine', va: 't', vj: 't', vi: 'jour', ip: 'djf', imL: true, vf: 't', fe: 'jour', vg: 'tout', vh: 'graphes', hTm: false, vt: 'stats', mes: 't', ta: 't', up: 'pct', mr: null, cj: 'jour', rc: 'tout', iva: 't', iref: 'fixe', iCourbe: true, iTm: false, hi: null, hiver: null, tri: { cle: 'severite', sens: -1 },
     ordre: [], periode: 'djf', dist: 'densite', comp: '', compV: null, compH: null, pct: 'periode', epTous: false };
   const villes = {};
   let C = null;
@@ -5080,6 +5087,19 @@ body[data-groupe="tendances"] .sous-onglets { --og: var(--nav-tendances); }
     const garde = V.rythmes || (V.rythmes = {}), c = va + per; if (garde[c]) return garde[c];
     const { serie, tendance: t } = serieTemp(V, per, va);
     return (garde[c] = Object.assign({ an: t.pente_decennie / 10, milieu: (V.meta.hiver_ref[0] + V.meta.hiver_ref[1]) / 2, tendance: t }, intervalleSen(serie)));
+  }
+  // Climat centré : le rythme de chaque mois, relié d'un mois à l'autre sans marche, en gardant la moyenne exacte de chaque mois
+  function rythmesJour(taux, n) {
+    const moy = (l) => l.reduce((p, q) => p + q, 0) / l.length;
+    const lim = [[0, 31], [31, 62], [62, n]], c = [15, 46, 76], w = (x) => (x <= c[0] ? [1, 0, 0] : x >= c[2] ? [0, 0, 1] : x < c[1] ? [(c[1] - x) / (c[1] - c[0]), (x - c[0]) / (c[1] - c[0]), 0] : [0, (c[2] - x) / (c[2] - c[1]), (x - c[1]) / (c[2] - c[1])]);
+    const M = lim.map(([u, v], i) => { const l = Array.from({ length: v - u }, (_, q) => w(u + q)); return [0, 1, 2].map((k) => moy(l.map((x) => x[k]))).concat(taux[i]); });
+    for (let i = 0; i < 3; i++) { const q = M[i][i]; M[i] = M[i].map((x) => x / q); for (let k = 0; k < 3; k++) if (k !== i) { const f = M[k][i]; M[k] = M[k].map((x, z) => x - f * M[i][z]); } }
+    return Array.from({ length: n }, (_, i) => w(i).reduce((s, x, k) => s + x * M[k][3], 0));
+  }
+  // La normale d'un jour, déplacée jusqu'au climat de son hiver
+  function normaleCentree(V, va, hv) {
+    const garde = V.jourC || (V.jourC = {}), r = garde[va] || (garde[va] = rythmesJour(CLES_MOIS.map((k) => rythmeDe(V, k, va).an), 91)), rg = new Map([...V.normale.keys()].map((d, i) => [d, i])), d0 = hv - rythmeDe(V, 'dec', va).milieu;
+    return (md, n) => (n == null || !rg.has(md) ? null : n + r[rg.get(md)] * d0);
   }
   const milieuTxt = () => String(rythmeDe(C).milieu).replace('.', ',');
   const decale = (hv, per, va) => { const r = rythmeDe(C, per, va); return r.an * (hv - r.milieu); };
